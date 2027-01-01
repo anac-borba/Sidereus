@@ -21,17 +21,20 @@ Quando um planeta passa na frente da estrela, a luz dela cai um pouco, sempre no
 |---|---|
 | Luz simulada: 40 planetas escondidos | achou o período certo nos 40 |
 | Luz simulada: 40 estrelas sem planeta | nenhum alarme falso |
-| Reencontro de três planetas reais, sem saber o período | ainda não rodou |
-| Planetas falsos plantados em estrelas reais | ainda não rodou |
+| Reencontro de WASP-18 b, WASP-121 b e Pi Mensae c, sem saber o período | achou os três |
+| Às cegas: 100 estrelas sorteadas com planeta confirmado, um mês de luz de cada | achou 80 (intervalo de 95%: 71 a 87) |
+| Às cegas: 100 estrelas sem candidato conhecido | 5 tiveram um sinal aprovado nos testes |
+| 400 planetas falsos plantados na luz real de Pi Mensae | achou 277; nenhum dos 81 menores que 1,5 raio da Terra |
 | Máquina do Tempo, só com o que se sabia até 2025 | ainda não rodou |
 
-Nada avança para planetas novos enquanto o reencontro não passar.
+Na primeira tentativa, Pi Mensae c não apareceu. O motivo e a correção estão em [docs/decisoes/0003](docs/decisoes/0003-ilhas-e-prova-as-cegas.md). Pi Mensae é muito brilhante, então em estrelas comuns a taxa dos plantados será menor. Os 5 sinais não são planetas descobertos: ninguém os conferiu, e podem ser ruído ou pares de estrelas.
 
 ## Como usar
 
 ```bash
 pip install -r requirements.txt
 python -m sidereus reencontro
+python -m sidereus cegas
 python -m sidereus procurar --tic 261136679 --setor 1 4
 python -m sidereus plantar --tic 261136679 --setor 1 --quantidade 200
 python -m sidereus conferir

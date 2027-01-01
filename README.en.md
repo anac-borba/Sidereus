@@ -16,11 +16,13 @@ It removes the star's own variability, searches thousands of periods for repeati
 |---|---|
 | Simulated light: 40 hidden planets | right period in all 40 |
 | Simulated light: 40 stars with no planet | no false alarms |
-| Blind recovery of WASP-18 b, WASP-121 b and Pi Mensae c | not run yet |
-| Injection and recovery in real stars | not run yet |
+| Blind recovery of WASP-18 b, WASP-121 b and Pi Mensae c | all three found |
+| 100 randomly drawn stars with a confirmed planet, one sector each | 80 found (95% interval: 71 to 87) |
+| 100 randomly drawn stars with no known candidate | 5 had a signal that passed every check |
+| 400 fake planets injected into the real light of Pi Mensae | 277 found; none of the 81 smaller than 1.5 Earth radii |
 | Time machine, trained only on what was known by 2025 | not run yet |
 
-No new candidate is published until the blind recovery passes.
+Pi Mensae c was missed on the first try; the cause and fix are in [docs/decisoes/0003](docs/decisoes/0003-ilhas-e-prova-as-cegas.md) (Portuguese). Pi Mensae is very bright, so expect lower injection rates on ordinary stars. The 5 signals are unvetted, not discoveries.
 
 ## Usage
 
