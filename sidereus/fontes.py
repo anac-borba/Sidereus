@@ -8,12 +8,16 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import UTC, datetime
+from functools import cache
 from pathlib import Path
+
+import numpy as np
 
 BALDE = "https://stpubdata.s3.us-east-1.amazonaws.com"
 ROTEIRO = "https://archive.stsci.edu/missions/tess/download_scripts/sector/tesscurl_sector_{setor}_lc.sh"
 ARQUIVO = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
 NOME = re.compile(r"tess(\d{13})-s(\d{4})-(\d{16})-(\d{4})-s_lc\.fits")
+INDICE = Path("dados/setores")
 AGENTE = "Sidereus/0.1 (+https://github.com/anac-borba/Sidereus)"
 
 
@@ -40,7 +44,7 @@ def _abrir(url, tentativas=4, espera=2.0, prazo=120):
         except (urllib.error.URLError, TimeoutError, ConnectionError) as erro:
             if vez == tentativas - 1:
                 raise SemAcesso(f"{url}: {erro}") from erro
-        time.sleep(espera * 2**vez)
+        time.sleep(espera * 4**vez)
     raise SemAcesso(url)
 
 
@@ -76,9 +80,61 @@ def conferir(pasta, origem):
     return ruins
 
 
-def arquivos_do_setor(setor, pasta, origem):
+def arquivos_do_setor(setor, pasta, origem, indice=INDICE):
+    guardado = _do_indice(setor, str(indice))
+    if guardado is not None:
+        return guardado
     roteiro = baixar(ROTEIRO.format(setor=setor), Path(pasta) / f"setor_{setor}.sh", origem)
     return {int(a.group(3)): a.group(0) for a in NOME.finditer(roteiro.read_text())}
+
+
+@cache
+def _do_indice(setor, indice):
+    caminho = Path(indice) / f"{setor:03d}.npz"
+    if not caminho.exists():
+        return None
+    with np.load(caminho) as z:
+        inicio, ajuste, tics = str(z["inicio"]), str(z["ajuste"]), np.cumsum(z["saltos"])
+    return {int(t): f"tess{inicio}-s{setor:04d}-{int(t):016d}-{ajuste}-s_lc.fits" for t in tics}
+
+
+def _listar_no_balde(setor):
+    nomes, marca = [], None
+    while True:
+        pedido = {"list-type": "2", "prefix": f"tess/public/tid/s{setor:04d}/", "max-keys": "1000"}
+        if marca:
+            pedido["continuation-token"] = marca
+        texto = _abrir(BALDE + "/?" + urllib.parse.urlencode(pedido)).decode()
+        nomes += [a.group(0) for a in NOME.finditer(texto)]
+        achado = re.search(r"<NextContinuationToken>([^<]+)</NextContinuationToken>", texto)
+        if not achado:
+            return nomes
+        marca = achado.group(1)
+
+
+def indexar(setores, pasta, origem, indice=INDICE):
+    Path(indice).mkdir(parents=True, exist_ok=True)
+    for setor in setores:
+        caminho = Path(indice) / f"{setor:03d}.npz"
+        if caminho.exists():
+            continue
+        try:
+            nomes = _listar_no_balde(setor)
+        except SemAcesso as erro:
+            print(setor, "sem lista no balde:", erro, flush=True)
+            nomes = []
+        try:
+            nomes = nomes or list(arquivos_do_setor(setor, pasta, origem, indice).values())
+        except SemAcesso as erro:
+            print(setor, "ficou de fora:", erro, flush=True)
+            continue
+        partes = [NOME.fullmatch(n).groups() for n in set(nomes)]
+        if not partes or len({(p[0], p[3]) for p in partes}) != 1:
+            print(setor, "fora do padrão", flush=True)
+            continue
+        tics = np.array(sorted(int(p[2]) for p in partes), dtype=np.int64)
+        np.savez_compressed(caminho, inicio=partes[0][0], ajuste=partes[0][3], saltos=np.diff(tics, prepend=0))
+        print(setor, len(tics), flush=True)
 
 
 def baixar_estrela(tic, setores, pasta, origem):
@@ -113,7 +169,9 @@ SERVICOS = {
 
 
 def perguntar(servico, adql):
-    texto = _abrir(SERVICOS[servico] + "?" + urllib.parse.urlencode({"request": "doQuery", "lang": "adql", "format": "csv", "query": " ".join(adql.split())}), tentativas=2, prazo=40).decode("utf-8")
+    texto = _abrir(
+        SERVICOS[servico] + "?" + urllib.parse.urlencode({"request": "doQuery", "lang": "adql", "format": "csv", "query": " ".join(adql.split())}), tentativas=2, prazo=40
+    ).decode("utf-8")
     if texto.lstrip().startswith("<"):
         raise SemAcesso(f"{servico} recusou a consulta: {' '.join(texto.split())[:400]}")
     return list(csv.DictReader(io.StringIO(texto)))

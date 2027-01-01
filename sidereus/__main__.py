@@ -10,7 +10,7 @@ from . import __version__
 from .busca import procurar
 from .curva import juntar, ler
 from .exemplos import coletar
-from .fontes import CANDIDATOS, PLANETAS, SemAcesso, baixar_estrela, consultar
+from .fontes import CANDIDATOS, PLANETAS, SemAcesso, baixar_estrela, consultar, indexar
 from .injecao import campanha, mapa
 from .investigacao import investigar
 from .previsoes import conferir, lacrar, proximos
@@ -154,6 +154,9 @@ def principal(argumentos=None):
     s.add_argument("--tic", type=int, nargs="+", required=True)
     s = novo("coletar", lambda a: coletar(CRU, ORIGEM, "dados/exemplos.jsonl.gz", limite=a.limite), "mede as estrelas que treinam o modelo")
     s.add_argument("--limite", type=int)
+    s = novo("indexar", lambda a: indexar(range(a.de, a.ate + 1), CRU, ORIGEM), "guarda quais estrelas cada setor observou")
+    s.add_argument("--de", type=int, default=1)
+    s.add_argument("--ate", type=int, default=96)
     novo("publicados", comando_publicados, "guarda as medidas publicadas que o site mostra")
     novo("catalogos", comando_catalogos, "baixa os catálogos da NASA")
     novo("conferir", comando_conferir, "confere os lacres das previsões")

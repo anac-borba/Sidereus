@@ -2,7 +2,7 @@ name: Coleta
 on:
   workflow_dispatch:
     inputs:
-      comando: {description: Comando do sidereus, required: true, type: choice, options: [coletar, investigar, plantar, publicados]}
+      comando: {description: Comando do sidereus, required: true, type: choice, options: [indexar, coletar, investigar, plantar, publicados]}
       argumentos: {description: Argumentos do comando, default: ""}
 permissions: {contents: read}
 jobs:
@@ -25,6 +25,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in resultados dados/exemplos.jsonl.gz; do [ ! -e "$f" ] || git add "$f"; done
+          for f in resultados dados/exemplos.jsonl.gz dados/setores; do [ ! -e "$f" ] || git add "$f"; done
           git diff --cached --quiet || { git commit -qm "Coleta: $COMANDO"; for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && break; sleep 5; done; }
         env: {COMANDO: "${{ inputs.comando }}"}

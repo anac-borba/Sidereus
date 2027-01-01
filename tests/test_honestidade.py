@@ -107,3 +107,10 @@ def test_linha_de_comando_de_ponta_a_ponta(tmp_path, monkeypatch, capsys):
     assert principal(["conferir"]) == 0
     assert principal(["plantar", "--arquivo", "estrela.fits", "--quantidade", "2"]) == 0
     assert json.loads((tmp_path / "resultados/plantados.json").read_text())["mapa"]
+
+
+def test_indice_devolve_o_mesmo_nome_de_arquivo(tmp_path, monkeypatch):
+    nomes = [f"tess2018206045859-s0001-{t:016d}-0120-s_lc.fits" for t in (261136679, 5, 99)]
+    monkeypatch.setattr(fontes, "_listar_no_balde", lambda s: nomes)
+    fontes.indexar([1], tmp_path, tmp_path / "o.jsonl", tmp_path / "indice")
+    assert sorted(fontes.arquivos_do_setor(1, tmp_path, tmp_path / "o.jsonl", tmp_path / "indice").values()) == sorted(nomes)
