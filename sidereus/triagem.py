@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from .busca import contar_transitos, medir
-from .curva import agrupar, dentro, limpar, ruido
+from .curva import agrupar, dentro, limpar, ruido, sem_ilhas
 from .transito import RAIO_TERRA_EM_SOL
 
 RAIO_JUPITER_EM_TERRAS = 11.209
@@ -120,6 +120,7 @@ def raio_em_terras(profundidade, raio_estrela, mistura=1.0):
 
 
 def triar(bruta, sinal, mistura=1.0):
+    bruta = sem_ilhas(bruta)
     mascara = dentro(bruta.tempo, sinal.periodo, sinal.t0, sinal.duracao, 1.6)
     limpa = agrupar(limpar(bruta, 1.0, mascara), 5.0)
     itens = profundidades(limpa, sinal)

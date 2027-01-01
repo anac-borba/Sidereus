@@ -1,7 +1,7 @@
 import { numero, pegar } from './mundos.js';
 const por = (id) => document.getElementById(id);
 const faltando = (id) => { por(id).className = 'espera'; por(id).textContent = 'Ainda não rodou com dados reais'; };
-const [r, p, m] = await Promise.all(['reencontro.json', 'plantados.json', 'maquina.json'].map(async (n) => JSON.parse(await pegar(n) ?? 'null')));
+const [r, p, m, c] = await Promise.all(['reencontro.json', 'plantados.json', 'maquina.json', 'cegas.json'].map(async (n) => JSON.parse(await pegar(n) ?? 'null')));
 if (r) {
   por('reencontro').textContent = `${r.planetas.filter((x) => x.achou).length} de ${r.planetas.length}`;
   por('reencontro-lista').textContent = r.planetas.map((x) => `${x.nome}: ${x.sinal ? `${numero(x.sinal.periodo, 4)} dias encontrados, ${numero(x.periodo_publicado, 4)} publicados` : 'não achou'}.`).join(' ');
@@ -14,3 +14,7 @@ if (p) {
   por('folha').hidden = false;
 } else faltando('plantados');
 if (m) por('maquina').textContent = `${m.acertos} de ${m.total}`; else faltando('maquina');
+if (c) {
+  por('cegas').textContent = `${c.achou} de ${c.com_planeta}`;
+  por('cegas-sem').textContent = `Em ${c.sem_planeta} estrelas sem planeta conhecido, ${c.sinais_aprovados} tiveram um sinal aprovado nos testes.`;
+} else faltando('cegas');

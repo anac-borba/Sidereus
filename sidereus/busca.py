@@ -3,7 +3,7 @@ from dataclasses import asdict, dataclass
 import numpy as np
 from astropy.timeseries import BoxLeastSquares
 
-from .curva import agrupar, dentro, limpar, ruido
+from .curva import agrupar, dentro, limpar, ruido, sem_ilhas
 from .transito import G_M_SOL
 from .transito import duracao as duracao_central
 
@@ -106,6 +106,7 @@ def medir(curva, periodo, t0, duracao):
 
 def procurar(bruta, menor=0.5, maior=None, quantos=1, limiar=7.0, janela=1.0):
     achados = []
+    bruta = sem_ilhas(bruta)
     estrela = bruta.estrela
     ocupado = np.zeros(len(bruta), dtype=bool)
     for _ in range(quantos):

@@ -13,7 +13,7 @@ from .fontes import CANDIDATOS, PLANETAS, SemAcesso, baixar_estrela, consultar
 from .injecao import campanha, mapa
 from .previsoes import conferir, lacrar, proximos
 from .previsoes import ler as ler_livro
-from .provas import guardar_amostras, prova_do_reencontro
+from .provas import guardar_amostras, prova_as_cegas, prova_do_reencontro
 from .triagem import nota_fisica, triar
 
 CRU, ORIGEM, RESULTADOS = Path("dados/cru"), Path("dados/origem.jsonl"), Path("resultados")
@@ -82,6 +82,12 @@ def comando_reencontro(a):
     return 0 if prova["passou"] else 1
 
 
+def comando_cegas(a):
+    prova = prova_as_cegas(CRU, ORIGEM, quantas=a.quantas, semente=a.semente)
+    gravar("cegas.json", prova)
+    print(f"com planeta: achou {prova['achou']} de {prova['com_planeta']}; sem planeta conhecido: {prova['sinais_aprovados']} sinais aprovados em {prova['sem_planeta']}")
+
+
 def comando_plantar(a):
     linhas = campanha([_curva(a)], a.quantidade, a.semente)
     gravar("plantados.json", {"semente": a.semente, "plantados": linhas, "mapa": mapa(linhas)})
@@ -116,6 +122,9 @@ def principal(argumentos=None):
     s.add_argument("--quantos", type=int, default=1)
     s.add_argument("--lacrar", action="store_true")
     novo("reencontro", comando_reencontro, "reencontra três planetas conhecidos sem saber o período")
+    s = novo("cegas", comando_cegas, "testa em estrelas sorteadas, com e sem planeta")
+    s.add_argument("--quantas", type=int, default=100)
+    s.add_argument("--semente", type=int, default=2027)
     novo("amostras", lambda a: guardar_amostras(CRU, ORIGEM, "tests/ceu_real"), "guarda as curvas reais usadas nos testes")
     s = novo("plantar", comando_plantar, "planta planetas falsos e mede quantos acha", True)
     s.add_argument("--quantidade", type=int, default=200)

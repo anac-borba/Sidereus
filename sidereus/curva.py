@@ -7,6 +7,7 @@ from scipy.ndimage import median_filter
 
 QUALIDADE_RUIM = 1 | 2 | 4 | 8 | 16 | 32 | 128 | 512 | 2048 | 4096 | 16384
 LACUNA = 0.5
+MENOR_TRECHO = 1.5
 
 
 @dataclass(frozen=True)
@@ -97,6 +98,11 @@ def juntar(curvas):
 def trechos(tempo, lacuna=LACUNA):
     cortes = np.flatnonzero(np.diff(tempo) > lacuna) + 1
     return np.split(np.arange(len(tempo)), cortes)
+
+
+def sem_ilhas(curva, menor=MENOR_TRECHO):
+    bons = [t for t in trechos(curva.tempo) if curva.tempo[t[-1]] - curva.tempo[t[0]] >= menor]
+    return curva.filtrar(np.concatenate(bons)) if bons else curva
 
 
 def agrupar(curva, minutos=10.0):
