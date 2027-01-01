@@ -58,12 +58,14 @@ def guardar(estrelas, caminho=ARQUIVO, trabalhadores=6):
             print(e["tic"], "sem resposta do Gaia:", str(erro)[:120], flush=True)
             return e["tic"], None
 
-    with ThreadPoolExecutor(trabalhadores) as grupo:
-        for n, (tic, achadas) in enumerate(grupo.map(uma, faltam), 1):
-            if achadas is not None:
-                tudo[tic] = achadas
-            if n % 200 == 0:
-                print(n, "de", len(faltam), flush=True)
+    for quantos in (trabalhadores, 3, 2):
+        faltam = [e for e in faltam if e["tic"] not in tudo]
+        with ThreadPoolExecutor(quantos) as grupo:
+            for n, (tic, achadas) in enumerate(grupo.map(uma, faltam), 1):
+                if achadas is not None:
+                    tudo[tic] = achadas
+                if n % 200 == 0:
+                    print(n, "de", len(faltam), flush=True)
     Path(caminho).parent.mkdir(parents=True, exist_ok=True)
     with gzip.GzipFile(caminho, "wb", mtime=0) as saida:
         saida.write(json.dumps(tudo, separators=(",", ":")).encode())
@@ -116,7 +118,7 @@ def outra_estrela(valores, explica=3.0):
     motivos = []
     if np.isfinite(valores[0]) and valores[0] > explica:
         motivos.append("uma vizinha explica melhor")
-    if valores[7]:
+    if valores[7] == 1:
         motivos.append("há uma dupla de estrelas com o mesmo ritmo")
     if np.isfinite(valores[6]) and valores[6] > 0:
         motivos.append("o Gaia diz que ela é dupla")

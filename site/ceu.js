@@ -1,15 +1,20 @@
 import { verDePerto } from './deperto.js';
+import { en, L, local, trazer } from './lingua.js';
+import { lugarGuardado, mudarLugar } from './lugar.js';
 import { corDaEstrela, duracao, fotografados, mundos as comTransito, numero } from './mundos.js';
+import { viajar } from './viagem.js';
+
 const mundos = [...comTransito, ...fotografados];
 const por = (id) => document.getElementById(id), R = Math.PI / 180;
-const dados = await (await fetch('dados/ceu.json')).json();
-const LAT = -16.69 * R, LON = -49.26, tela = por('ceu'), g = tela.getContext('2d');
+const dados = await (await trazer('dados/ceu.json')).json();
+let lugar = lugarGuardado(), LAT = lugar.lat * R, LON = lugar.lon;
+const tela = por('ceu'), g = tela.getContext('2d');
 const camada = { linhas: true, grade: true, zona: true, chao: true };
 const vetor = (ra, dec) => [Math.cos(dec * R) * Math.cos(ra * R), Math.cos(dec * R) * Math.sin(ra * R), Math.sin(dec * R)];
 const estrelas = [];
 for (let i = 0; i < dados.estrelas.length; i += 4) { const [ra, dec, m, b] = dados.estrelas.slice(i, i + 4); estrelas.push({ v: vetor(ra, dec), m, cor: b < 0.1 ? '#b4ceff' : b < 0.6 ? '#fff' : b < 1.1 ? '#ffebc4' : '#ffc48f' }); }
 const PT = { Sirius: 'Sírius', Arcturus: 'Arcturo', 'Rigil Kentaurus': 'Alfa Centauri', Procyon: 'Prócion', Betelgeuse: 'Betelgeuse', Spica: 'Espiga', Antares: 'Antares', Hadar: 'Hadar' };
-const nomes = dados.nomes.map(([n, ra, dec]) => ({ nome: PT[n] ?? n, ra, dec, v: vetor(ra, dec) }));
+const nomes = dados.nomes.map(([n, ra, dec]) => ({ nome: en ? n : PT[n] ?? n, ra, dec, v: vetor(ra, dec) }));
 const lista = (l) => l.map((s) => s.map(([ra, dec]) => vetor(ra, dec)));
 const linhas = lista(dados.linhas), via = lista(dados.via), constelacoes = dados.constelacoes.map(([n, ra, dec]) => ({ n, v: vetor(ra, dec) }));
 const grade = [];
@@ -66,7 +71,7 @@ function pintar() {
       g.beginPath(); borda.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p)));
       const u = borda.at(-1), q = borda[0]; g.lineTo(u[0] + larg, u[1] + 4 * alto); g.lineTo(q[0] - larg, q[1] + 4 * alto); g.closePath();
       g.fillStyle = 'rgba(13,21,38,.93)'; g.fill(); g.beginPath(); borda.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.strokeStyle = '#7d93b8'; g.lineWidth = 1.5; g.stroke();
-      for (let a = 0; a < 360; a += 15) { const v = [0, 1, 2].map((i) => Math.cos(a * R) * M.norte[i] + Math.sin(a * R) * M.leste[i]), p = proj(v); if (!visivel(p, -24)) continue; const n = { 0: 'Norte', 90: 'Leste', 180: 'Sul', 270: 'Oeste' }[a]; g.fillStyle = '#c5d1e8'; g.font = `${n ? 750 : 500} 14px Archivo`; g.textAlign = 'center'; g.fillText(n ?? `${a}°`, p[0], p[1] + 24); }
+      for (let a = 0; a < 360; a += 15) { const v = [0, 1, 2].map((i) => Math.cos(a * R) * M.norte[i] + Math.sin(a * R) * M.leste[i]), p = proj(v); if (!visivel(p, -24)) continue; const n = { 0: L('Norte', 'North'), 90: L('Leste', 'East'), 180: L('Sul', 'South'), 270: L('Oeste', 'West') }[a]; g.fillStyle = '#c5d1e8'; g.font = `${n ? 750 : 500} 14px Archivo`; g.textAlign = 'center'; g.fillText(n ?? `${a}°`, p[0], p[1] + 24); }
     }
   }
   for (const m of [escolhida, ...mundos.filter((x) => x !== escolhida)]) {
@@ -77,9 +82,9 @@ function pintar() {
   }
   for (const n of nomes) { const p = proj(n.v); if (visivel(p, -10) && acima(n.v)) texto(n.nome, p[0] + 10, p[1] + 5, '#d7e0f2', '550 14px Archivo'); }
   if (camada.linhas) for (const c of constelacoes) { const p = proj(c.v); if (visivel(p, -30) && acima(c.v)) texto(c.n.toUpperCase(), p[0], p[1], '#8499bd', '500 12px Archivo', 'center'); }
-  por('relogio').textContent = new Date(instante()).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
-  por('campo').textContent = `Campo de ${numero(campo)}°`;
-  const h = altura(escolhida.v), d = por('altura'); if (d) d.textContent = h > 0 ? `${numero(h)}° acima do horizonte` : 'Abaixo do horizonte';
+  por('relogio').textContent = new Date(instante()).toLocaleString(local, lugar.fuso ? { timeZone: lugar.fuso } : {});
+  por('campo').textContent = `${L('Campo de', 'Field of')} ${numero(campo)}°`;
+  const h = altura(escolhida.v), d = por('altura'); if (d) d.textContent = h > 0 ? `${numero(h)}° ${L('acima do horizonte', 'above the horizon')}` : L('Abaixo do horizonte', 'Below the horizon');
 }
 const pedir = () => { if (!marcado) { marcado = true; requestAnimationFrame(pintar); } };
 const sexagesimal = (v, u) => { const t = Math.round(Math.abs(v) * 60); return `${v < 0 ? '−' : ''}${String(Math.floor(t / 60)).padStart(2, '0')}${u[0]} ${String(t % 60).padStart(2, '0')}${u[1]}`; };
@@ -94,10 +99,10 @@ function voar(v) {
 }
 function escolher(m, mover = true) {
   escolhida = m; girar(); const n = m.planetas.length;
-  por('nome').textContent = m.nome; por('resumo').textContent = !m.planetas[0].periodo ? 'Um planeta que já foi fotografado' : n === 1 ? 'Um planeta que passa na frente dela' : `${['', '', 'Dois', 'Três', 'Quatro'][n]} planetas passam na frente dela`;
-  por('ficha').innerHTML = [['Ascensão reta', sexagesimal(m.ra / 15, ['h', 'm'])], ['Declinação', sexagesimal(m.dec, ['°', '′'])], ['Agora em Goiânia', '', 'altura'], ['Temperatura', `${numero(m.temp)} K`], ['Tamanho', `${numero(m.raio, 2)} do Sol`], ['Distância', `${numero(m.anos)} anos-luz`]].map(linha).join('');
-  por('planetas').innerHTML = m.planetas.map((p) => linha([`${m.nome} ${p.letra}`, p.periodo ? `${duracao(p.periodo)}, ${numero(p.raio, 1)} Terras` : 'Gigante de gás'])).join('');
-  por('fonte').textContent = 'Medidas do NASA Exoplanet Archive. Estrelas do mapa: d3-celestial.';
+  por('nome').textContent = m.nome; por('resumo').textContent = !m.planetas[0].periodo ? L('Um planeta que já foi fotografado', 'One planet that has been photographed') : n === 1 ? L('Um planeta que passa na frente dela', 'One planet crosses in front of it') : L(`${['', '', 'Dois', 'Três', 'Quatro'][n]} planetas passam na frente dela`, `${['', '', 'Two', 'Three', 'Four'][n]} planets cross in front of it`);
+  por('ficha').innerHTML = [[L('Ascensão reta', 'Right ascension'), sexagesimal(m.ra / 15, ['h', 'm'])], [L('Declinação', 'Declination'), sexagesimal(m.dec, ['°', '′'])], [lugar.fuso ? L(`Agora em ${lugar.nome}`, `Now in ${lugar.nome}`) : L('Agora, de onde você está', 'Now, from where you are'), '', 'altura'], [L('Temperatura', 'Temperature'), `${numero(m.temp)} K`], [L('Tamanho', 'Size'), `${numero(m.raio, 2)} ${L('do Sol', 'of the Sun')}`], [L('Distância', 'Distance'), `${numero(m.anos)} ${L('anos-luz', 'light-years')}`]].map(linha).join('');
+  por('planetas').innerHTML = m.planetas.map((p) => linha([`${m.nome} ${p.letra}`, p.periodo ? `${duracao(p.periodo)}, ${numero(p.raio, 1)} ${L('Terras', 'Earths')}` : L('Gigante de gás', 'Gas giant')])).join('');
+  por('fonte').textContent = L('Medidas do NASA Exoplanet Archive. Estrelas do mapa: d3-celestial. Estrelas da viagem: HYG.', 'Measurements from the NASA Exoplanet Archive. Map stars: d3-celestial. Journey stars: HYG.');
   history.replaceState(null, '', `#${encodeURIComponent(m.nome)}`);
   if (mover) voar(m.v); else pedir();
 }
@@ -115,7 +120,7 @@ function sistema(t) {
   corpos.filter((c) => !c.frente).forEach(planeta);
   s.fillStyle = corDaEstrela(escolhida.temp); s.beginPath(); s.arc(w / 2, h / 2, estrela, 0, 7); s.fill();
   corpos.filter((c) => c.frente).forEach(planeta);
-  por('escala').textContent = estrela > 4 ? 'Estrela e órbitas na mesma escala. Os planetas estão ampliados.' : 'Órbitas em escala. Estrela e planetas estão ampliados.';
+  por('escala').textContent = estrela > 4 ? L('Estrela e órbitas na mesma escala. Os planetas estão ampliados.', 'Star and orbits to scale. Planets are enlarged.') : L('Órbitas em escala. Estrela e planetas estão ampliados.', 'Orbits to scale. Star and planets are enlarged.');
   if (!calmo) requestAnimationFrame(sistema);
 }
 const medir = () => { const e = devicePixelRatio || 1; larg = tela.clientWidth; alto = tela.clientHeight; tela.width = larg * e; tela.height = alto * e; g.setTransform(e, 0, 0, e, 0, 0); pedir(); };
@@ -138,9 +143,13 @@ por('hora').oninput = ({ target }) => { if (aoVivo) base = Date.now(); aoVivo = 
 por('agora').onclick = () => { aoVivo = true; minutos = 0; por('hora').value = 0; pedir(); };
 por('nomes').innerHTML = [...mundos, ...nomes].map((n) => `<option value="${n.nome}">`).join('');
 const simples = (t) => t.normalize('NFD').replace(/[\u0300-\u036f\s-]/g, '').toLowerCase();
-por('busca').onchange = ({ target }) => { const q = simples(target.value); if (!q) return; const m = mundos.find((x) => simples(x.nome).startsWith(q)); if (m) return escolher(m); const n = nomes.find((x) => simples(x.nome).startsWith(q)); if (n) voar(n.v); target.setCustomValidity(n ? '' : 'Não encontrei essa estrela'); target.reportValidity(); };
+por('busca').onchange = ({ target }) => { const q = simples(target.value); if (!q) return; const m = mundos.find((x) => simples(x.nome).startsWith(q)); if (m) return escolher(m); const n = nomes.find((x) => simples(x.nome).startsWith(q)); if (n) voar(n.v); target.setCustomValidity(n ? '' : L('Não encontrei essa estrela', 'Star not found')); target.reportValidity(); };
 por('busca').oninput = ({ target }) => target.setCustomValidity('');
 por('perto').onclick = () => verDePerto(escolhida);
+por('viajar').onclick = () => viajar(escolhida);
+const escreverLugar = () => { por('lugar').textContent = `${L('Céu de', 'Sky over')} ${lugar.nome}`; };
+por('lugar').onclick = () => mudarLugar((novo) => { lugar = novo; LAT = lugar.lat * R; LON = lugar.lon; escreverLugar(); escolher(escolhida, false); girar(); if (camada.chao && altura(escolhida.v) < 0) { camada.chao = false; document.querySelector('[data-camada=chao]').setAttribute('aria-pressed', false); } voar(escolhida.v); });
+escreverLugar();
 setInterval(() => aoVivo && pedir(), 1000);
 await document.fonts.ready; medir();
 escolher(mundos.find((m) => m.nome === decodeURIComponent(location.hash.slice(1))) ?? mundos[0], false);

@@ -25,6 +25,7 @@ jobs:
       - run: ruff check . && ruff format --check .
       - run: python -m pytest -q
       - run: node --test tests/luz.test.mjs
+      - run: python ferramentas/ingles.py --conferir
       - run: python -m sidereus conferir
       - run: mkdir -p resultados && cp -R site _site && cp -R resultados _site/resultados
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1

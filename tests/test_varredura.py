@@ -100,3 +100,43 @@ def test_mais_setores_mostram_planeta_menor():
     um, tres = (sum(x["tentativas"][i]["achou"] for x in linhas) for i in (0, 1))
     assert tres >= um and tres >= 4
     assert all(x["tentativas"][1]["forca"] > x["tentativas"][0]["forca"] for x in linhas)
+
+
+def test_queda_tem_que_ser_igual_em_cada_setor():
+    def medidas(*quedas, forca=6.0):
+        return [{"setor": i, "queda_ppm": q, "sinal_ruido": forca * q / 300} for i, q in enumerate(quedas)]
+
+    assert varredura.constante(medidas(300, 320, 290))
+    assert not varredura.constante(medidas(900, 20, 15))
+    assert not varredura.constante(medidas(300, -40, 310))
+
+
+def test_peneira_inteira_com_planeta_impostor_e_controle(tmp_path, monkeypatch):
+    sorte, rotulados = np.random.default_rng(3), []
+    base = medir(curva_falsa())
+    for t in range(160):
+        planeta = bool(t % 2)
+        numeros = np.array(base["numeros"]) + sorte.normal(0, 0.1, len(base["numeros"]))
+        numeros[5] += 0 if planeta else 8
+        rotulados.append({"tic": t, "rotulo": {"planeta": planeta}, "numeros": numeros, "toda": base["toda"], "perto": base["perto"], "fonte": base["fonte"]})
+    for setor in range(1, 5):
+        gravar_fits(tmp_path / f"{setor}.fits", curva_falsa(inicio=1325.3 + 28 * (setor - 1), setor=setor, semente=setor))
+    monkeypatch.setattr(varredura, "caminho_no_balde", lambda a: a)
+    monkeypatch.setattr(varredura, "baixar", lambda url, destino, origem: tmp_path / "copia" / destino.name)
+    monkeypatch.setattr(varredura, "baixar_estrela", lambda tic, setores, pasta, origem: [tmp_path / f"{s}.fits" for s in setores])
+    monkeypatch.setattr(varredura, "_conhecidas", lambda *a: (set(), []))
+    monkeypatch.setattr(varredura, "carregar", lambda *a: rotulados)
+    monkeypatch.setattr(varredura, "guardar", lambda estrelas, arquivo: {e["tic"]: [SOZINHA] for e in estrelas})
+    linhas = []
+    for tic, extra in ((100, {}), (100, {"controle": [3.7]})):
+        (tmp_path / "copia").mkdir(exist_ok=True)
+        for s in (1, 2, 3):
+            (tmp_path / "copia" / f"{s}.fits").write_bytes((tmp_path / f"{s}.fits").read_bytes())
+        linhas.append(varredura.olhar(({"tic": tic, "setores": [1, 2, 3], "outros": [4], **extra}, ["1.fits", "2.fits", "3.fits"], str(tmp_path), "")))
+    linhas[1]["tic"] = 101
+    monkeypatch.setattr(varredura, "repetidos", lambda x: set())
+    with gzip.open(tmp_path / "v.gz", "wt") as saida:
+        saida.write("\n".join(json.dumps(x, default=float) for x in linhas))
+    r = varredura.peneirar([tmp_path / "v.gz"], tmp_path, None)
+    assert r["funil"]["aprovadas_na_fisica"] == 1 and r["funil"]["voltaram_em_dados_novos"] == 1
+    assert r["controle"]["voltaram_em_dados_novos"] == 1 and r["candidatos"][0]["tic"] == 100

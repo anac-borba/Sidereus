@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Catalogue, Sidereus</title>
+<meta name="description" content="Planets tracked by Sidereus.">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estilo.css">
+<script type="module" src="../catalogo.js"></script>
+</head>
+<body class="atlas">
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo"><a class="marca" href="index.html">Sidereus</a><nav aria-label="Main"><a href="index.html">Home</a><a href="ache.html">Find a Planet</a><a href="ceu.html">The Sky</a><a href="catalogo.html" aria-current="page">Catalogue</a><a href="candidatos.html">Candidates</a><a href="provas.html">Tests</a><a href="previsoes.html">Predictions</a><a href="../catalogo.html" lang="pt-BR" hreflang="pt-BR">Português</a></nav></header>
+<main id="conteudo"><div style="flex:1 1 400px;min-width:0"><h1>An Atlas of <em>Worlds</em> Nobody Can See</h1><p class="lide" style="max-width:460px;font-weight:400">Each mark is a star that loses light at equal intervals, because a planet passes in front of it.</p>
+<table><thead><tr><th scope="col">Planet</th><th scope="col">One Year Lasts</th><th scope="col">Size</th></tr></thead><tbody id="tabela"></tbody></table><p class="nota">Size in Earth radii. TOI-700, Pi Mensae, WASP-18, WASP-121 and LHS 3844: measurements from the NASA Exoplanet Archive. The others: measured by Sidereus.</p></div>
+<figure style="flex:1 1 480px;min-width:0"><svg id="mapa" viewBox="-330 -330 660 660" role="img" aria-label="Map of the southern sky with the planets marked"></svg><figcaption class="nota" style="text-align:center">Southern sky, with the pole at the centre. Positions are real.</figcaption></figure></main>
+<footer class="fim"><p>Inspired by ExoMiner++, the artificial intelligence from NASA’s Ames Research Center. Made with open data from the TESS telescope.</p><p>Independent project, not affiliated with NASA. <a href="https://github.com/anac-borba/Sidereus">Code on GitHub</a>.</p></footer>
+</body>
+</html>

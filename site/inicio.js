@@ -1,7 +1,9 @@
+import { L } from './lingua.js';
+
 const lista = [
-  { nome: 'TOI-700 d', temp: '3.460 K', ano: '37 dias', queda: '0,07%', razao: 0.0255, fundo: '#f0642f', estrela: '#ffb585' },
-  { nome: 'Pi Mensae c', temp: '6.000 K', ano: '6 dias', queda: '0,03%', razao: 0.0162, fundo: '#f3bd1d', estrela: '#fff1bd' },
-  { nome: 'KELT-9 b', temp: '9.270 K', ano: '1 dia e meio', queda: '0,7%', razao: 0.0822, fundo: '#7ea5ff', estrela: '#dbe7ff' },
+  { nome: 'TOI-700 d', temp: L('3.460 K', '3,460 K'), ano: L('37 dias', '37 days'), queda: L('0,07%', '0.07%'), razao: 0.0255, fundo: '#f0642f', estrela: '#ffb585' },
+  { nome: 'Pi Mensae c', temp: L('6.000 K', '6,000 K'), ano: L('6 dias', '6 days'), queda: L('0,03%', '0.03%'), razao: 0.0162, fundo: '#f3bd1d', estrela: '#fff1bd' },
+  { nome: 'KELT-9 b', temp: L('9.270 K', '9,270 K'), ano: L('1 dia e meio', '1.5 days'), queda: L('0,7%', '0.7%'), razao: 0.0822, fundo: '#7ea5ff', estrela: '#dbe7ff' },
 ];
 const por = (id) => document.getElementById(id);
 const botoes = lista.map((e, i) => {

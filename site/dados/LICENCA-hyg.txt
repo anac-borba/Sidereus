@@ -1,0 +1,5 @@
+perto.json: posições de estrelas em três dimensões, recortadas do HYG Database, de David Nash (https://github.com/astronexus/HYG-Database).
+Licença Creative Commons Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+Mudanças: só estrelas até magnitude 6,2 ou a menos de 12 parsecs, em anos-luz. Este arquivo segue a mesma licença.
+
+cidades.json: recorte do GeoNames (https://www.geonames.org), licença CC BY 4.0.

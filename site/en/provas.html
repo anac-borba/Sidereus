@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Tests, Sidereus</title>
+<meta name="description" content="How Sidereus is tested.">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estilo.css">
+<script type="module" src="../provas.js"></script>
+</head>
+<body class="provas">
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo"><a class="marca" href="index.html">Sidereus</a><nav aria-label="Main"><a href="index.html">Home</a><a href="ache.html">Find a Planet</a><a href="ceu.html">The Sky</a><a href="catalogo.html">Catalogue</a><a href="candidatos.html">Candidates</a><a href="provas.html" aria-current="page">Tests</a><a href="previsoes.html">Predictions</a><a href="../provas.html" lang="pt-BR" hreflang="pt-BR">Português</a></nav></header>
+<main class="conteudo" id="conteudo"><h1 class="grande">We Hide Planets to See If It Finds Them.</h1><p class="lide">Before pointing at any new planet, Sidereus has to pass these tests. The results appear here, good or bad.</p>
+<section class="colunas provas-grade" style="margin-top:40px"><div><h2 class="bloco">Reunion</h2><p class="numero" id="reencontro">…</p><p>Confirmed planets it found without being given the name or the period.</p><p id="reencontro-lista"></p></div><div><h2 class="bloco">Planted Planets</h2><p class="numero" id="plantados">…</p><p id="plantados-onde">Of the fake planets hidden in the light of Pi Mensae, a real star, how many were found.</p></div><div><h2 class="bloco">Time Machine</h2><p class="numero" id="maquina">…</p><p>Planets confirmed in 2026 that it already pointed to using only what was known until 2025.</p><p id="maquina-falsos"></p></div><div><h2 class="bloco">Blind</h2><p class="numero" id="cegas">…</p><p>Of 100 randomly drawn stars with planets, how many it found, looking at only one month of light from each.</p><p id="cegas-sem"></p></div><div><h2 class="bloco">The Judge</h2><p class="numero" id="juiz">…</p><p id="juiz-texto">Of everything it calls a planet, how much really is one, in stars it never saw.</p></div></section>
+<section class="folha"><h2 class="bloco">The Perfect Impostor</h2><p class="lide" style="margin:10px 0 20px;font-size:18px">In the first blind test, the star TIC 413162396 passed every check, with a dip every 2.67 days. It is not a planet. The Gaia telescope shows that it wobbles, pulled by a body of about 0.2 solar masses: a red dwarf star the size of a large planet. <a href="estrela.html?tic=413162396">See the star</a></p><canvas id="impostor" height="260" role="img" aria-label="Light dip of star TIC 413162396" style="width:100%;display:block"></canvas><p class="nota">Four other signals from the same test did not repeat in other months. They were noise.</p></section>
+<section class="folha" id="folha" hidden><h2 class="bloco">What It Cannot See</h2><p class="lide" style="margin:10px 0 20px;font-size:18px">Each square is a type of planet, with the share it found. In the pale ones, a planet could exist without Sidereus seeing it.</p><div class="rola"><table class="mapa" id="mapa"></table></div></section></main>
+<footer class="fim"><p>Inspired by ExoMiner++, the artificial intelligence from NASA’s Ames Research Center. Made with open data from the TESS telescope.</p><p>Independent project, not affiliated with NASA. <a href="https://github.com/anac-borba/Sidereus">Code on GitHub</a>.</p></footer>
+</body>
+</html>

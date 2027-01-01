@@ -1,11 +1,12 @@
 import { lerFits, simular } from './luz.js';
+import { en, L } from './lingua.js';
 import { duracao, numero } from './mundos.js';
 const por = (id) => document.getElementById(id);
 const estrelas = [
-  { nome: 'Estrela simulada 1', periodo: 3.7, razao: 0.045, semente: 11 },
-  { nome: 'Estrela simulada 2', periodo: 1.274, razao: 0.031, semente: 23 },
-  { nome: 'Estrela simulada 3', periodo: 8.36, razao: 0.04, semente: 37 },
-  { nome: 'Estrela simulada 4', periodo: 5, razao: 0, semente: 41 },
+  { nome: L('Estrela simulada 1', 'Simulated star 1'), periodo: 3.7, razao: 0.045, semente: 11 },
+  { nome: L('Estrela simulada 2', 'Simulated star 2'), periodo: 1.274, razao: 0.031, semente: 23 },
+  { nome: L('Estrela simulada 3', 'Simulated star 3'), periodo: 8.36, razao: 0.04, semente: 37 },
+  { nome: L('Estrela simulada 4', 'Simulated star 4'), periodo: 5, razao: 0, semente: 41 },
 ];
 let curva, resultado = null, trabalho = null, raio = 1, simulada = true;
 
@@ -31,7 +32,7 @@ function desenharLuz() {
     g.fillStyle = no ? '#1f3fff' : '#101114'; const r = no ? 3 : 1.6;
     g.fillRect(x(tempo[i]), y(fluxo[i]), r, r);
   }
-  g.fillStyle = '#101114'; g.fillText('dia 0', 0, a - 6); g.textAlign = 'right'; g.fillText(`dia ${numero(t1 - t0)}`, l, a - 6);
+  g.fillStyle = '#101114'; g.fillText(L('dia 0', 'day 0'), 0, a - 6); g.textAlign = 'right'; g.fillText(`${L('dia', 'day')} ${numero(t1 - t0)}`, l, a - 6);
 }
 function desenharDetalhes() {
   const { achado, espectro, limpa } = resultado;
@@ -40,7 +41,7 @@ function desenharDetalhes() {
     periodos.forEach((p, i) => { const c = Math.round(x(p)); colunas[c] = Math.max(colunas[c], forca[i]); });
     g.fillStyle = '#101114'; colunas.forEach((v, c) => g.fillRect(c, a - 28 - v / m * (a - 52), 1.2, v / m * (a - 52)));
     if (achado) { g.fillStyle = '#1f3fff'; const c = x(achado.periodo); g.fillRect(c - 2, 14, 4, a - 42); g.textAlign = c > l / 2 ? 'right' : 'left'; g.font = '600 16px "Host Grotesk", sans-serif'; g.fillText(duracao(achado.periodo), c + (c > l / 2 ? -10 : 10), 28); }
-    g.font = '15px "Host Grotesk", sans-serif'; g.fillStyle = '#101114'; g.textAlign = 'left'; g.fillText('12 horas', 0, a - 6); g.textAlign = 'right'; g.fillText(duracao(periodos[0]), l, a - 6); }
+    g.font = '15px "Host Grotesk", sans-serif'; g.fillStyle = '#101114'; g.textAlign = 'left'; g.fillText(L('12 horas', '12 hours'), 0, a - 6); g.textAlign = 'right'; g.fillText(duracao(periodos[0]), l, a - 6); }
   if (!achado) return;
   const { g, l, a } = medida('dobra'), faixa = Math.min(achado.duracao * 2.5, achado.periodo / 2), d = achado.queda;
   const y = (v) => 24 + (1 - v) / d * (a - 110) + 22, soma = new Float64Array(60), conta = new Float64Array(60);
@@ -57,40 +58,40 @@ function mostrar() {
   por('dobra').parentElement.hidden = !a;
   if (!resultado) return;
   desenharDetalhes();
-  por('titulo').textContent = a ? `A Luz Cai a Cada ${duracao(a.periodo)}.` : 'Nada Aqui. E Tudo Bem.';
-  por('aviso').textContent = a ? '' : 'Nenhuma queda se repete com força suficiente. A maioria das estrelas termina assim.';
-  if (a) por('achado').innerHTML = [['Período', `${numero(a.periodo, 3)} dias`], ['A Luz Cai', `${numero(a.queda * 100, 3)}%`], ['Tamanho', `${numero(Math.sqrt(a.queda) * raio / 0.0091577, 1)} Terras`], ['Quedas Vistas', numero(a.quedas)], ['Força do Sinal', `${numero(a.forca)} vezes o ruído`]].map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('');
+  por('titulo').textContent = a ? `${L('A Luz Cai a Cada', 'The Light Dips Every')} ${duracao(a.periodo)}.` : L('Nada Aqui. E Tudo Bem.', 'Nothing Here. And That Is Fine.');
+  por('aviso').textContent = a ? '' : L('Nenhuma queda se repete com força suficiente. A maioria das estrelas termina assim.', 'No dip repeats strongly enough. Most stars end up like this.');
+  if (a) por('achado').innerHTML = [[L('Período', 'Period'), `${numero(a.periodo, 3)} ${L('dias', 'days')}`], [L('A Luz Cai', 'The Light Dips'), `${numero(a.queda * 100, 3)}%`], [L('Tamanho', 'Size'), `${numero(Math.sqrt(a.queda) * raio / 0.0091577, 1)} ${L('Terras', 'Earths')}`], [L('Quedas Vistas', 'Dips Seen'), numero(a.quedas)], [L('Força do Sinal', 'Signal Strength'), `${numero(a.forca)} ${L('vezes o ruído', 'times the noise')}`]].map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('');
 }
 function abrir(nova, origem, r) {
   trabalho?.terminate(); trabalho = null;
   curva = nova; resultado = null; raio = r ?? 1;
-  por('procurar').disabled = false; por('procurar').textContent = 'Procurar'; por('aviso').textContent = '';
-  por('titulo').textContent = simulada ? 'Tem um Planeta Escondido Nesta Luz?' : 'Uma Estrela de Verdade.';
+  por('procurar').disabled = false; por('procurar').textContent = L('Procurar', 'Search'); por('aviso').textContent = '';
+  por('titulo').textContent = simulada ? L('Tem um Planeta Escondido Nesta Luz?', 'Is There a Planet Hidden in This Light?') : L('Uma Estrela de Verdade.', 'A Real Star.');
   por('origem').textContent = origem;
   mostrar();
 }
 function escolher() {
   const e = estrelas[por('estrela').value]; simulada = true;
-  abrir(simular(e), 'Luz criada por computador, com o mesmo formato e ruído de um mês do TESS. Para uma estrela real, abra um arquivo de curva de luz (lc.fits) do telescópio.');
+  abrir(simular(e), L('Luz criada por computador, com o mesmo formato e ruído de um mês do TESS. Para uma estrela real, abra um arquivo de curva de luz (lc.fits) do telescópio.', 'Computer-generated light, with the same format and noise as one month of TESS data. For a real star, open a light curve file (lc.fits) from the telescope.'));
 }
 estrelas.forEach((e, i) => por('estrela').add(new Option(e.nome, i)));
 por('estrela').onchange = escolher;
 por('procurar').onclick = () => {
   por('procurar').disabled = true;
-  trabalho = new Worker('trabalho.js', { type: 'module' });
+  trabalho = new Worker(new URL('trabalho.js', import.meta.url), { type: 'module' });
   trabalho.onmessage = ({ data }) => {
-    if (data.parte !== undefined) { por('procurar').textContent = data.parte === 1 ? 'Conferindo' : `Procurando, ${Math.floor(data.parte * 100)}%`; return; }
+    if (data.parte !== undefined) { por('procurar').textContent = data.parte === 1 ? L('Conferindo', 'Checking') : `${L('Procurando', 'Searching')}, ${Math.floor(data.parte * 100)}%`; return; }
     resultado = data; trabalho.terminate(); trabalho = null;
-    por('procurar').disabled = false; por('procurar').textContent = 'Procurar'; mostrar();
+    por('procurar').disabled = false; por('procurar').textContent = L('Procurar', 'Search'); mostrar();
   };
-  trabalho.onerror = () => { por('procurar').disabled = false; por('procurar').textContent = 'Procurar'; por('aviso').textContent = 'A busca parou. Tente de novo.'; };
+  trabalho.onerror = () => { por('procurar').disabled = false; por('procurar').textContent = L('Procurar', 'Search'); por('aviso').textContent = L('A busca parou. Tente de novo.', 'The search stopped. Try again.'); };
   trabalho.postMessage(curva);
 };
 por('arquivo').onchange = async ({ target }) => {
   const [arquivo] = target.files;
   if (!arquivo) return;
-  try { const c = lerFits(await arquivo.arrayBuffer()); simulada = false; abrir(c, `TIC ${c.tic}, setor ${c.setor}. O arquivo não sai do seu computador.${c.raio ? '' : ' O tamanho da estrela não está no arquivo, então usamos o do Sol.'}`, c.raio); }
-  catch (erro) { por('aviso').textContent = `Não consegui ler este arquivo: ${erro.message}.`; }
+  try { const c = lerFits(await arquivo.arrayBuffer()); simulada = false; abrir(c, L(`TIC ${c.tic}, setor ${c.setor}. O arquivo não sai do seu computador.${c.raio ? '' : ' O tamanho da estrela não está no arquivo, então usamos o do Sol.'}`, `TIC ${c.tic}, sector ${c.setor}. The file never leaves your computer.${c.raio ? '' : ' The file has no stellar size, so we used the Sun’s.'}`), c.raio); }
+  catch (erro) { por('aviso').textContent = en ? 'This file could not be read as a TESS light curve.' : `Não consegui ler este arquivo: ${erro.message}.`; }
   target.value = '';
 };
 addEventListener('resize', mostrar);

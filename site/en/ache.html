@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Find a Planet, Sidereus</title>
+<meta name="description" content="Look for planets in a star’s light, right in the browser.">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estilo.css">
+<script type="module" src="../ache.js"></script>
+</head>
+<body class="ache">
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo"><a class="marca" href="index.html">Sidereus</a><nav aria-label="Main"><a href="index.html">Home</a><a href="ache.html" aria-current="page">Find a Planet</a><a href="ceu.html">The Sky</a><a href="catalogo.html">Catalogue</a><a href="candidatos.html">Candidates</a><a href="provas.html">Tests</a><a href="previsoes.html">Predictions</a><a href="../ache.html" lang="pt-BR" hreflang="pt-BR">Português</a></nav></header>
+<main class="conteudo" id="conteudo">
+<h1 id="titulo">There Is a Planet Hidden in This Light.</h1>
+<p class="lide">The search runs here in your browser. It tests thousands of periods until the dips line up.</p>
+<div class="comandos"><label>Star<select id="estrela"></select></label><button class="acao" id="procurar">Search</button><label class="arquivo"><span>Open a TESS File</span><input class="fora" type="file" id="arquivo" accept=".fits"></label></div>
+<p class="nota" id="origem"></p>
+<figure class="grafico"><figcaption>The star’s light, day by day</figcaption><canvas id="luz" height="300" role="img" aria-label="Star brightness over the days"></canvas></figure>
+<div aria-live="polite"><p class="espera" id="aviso" style="margin-top:20px"></p><dl class="achado" id="achado" hidden></dl></div>
+<div class="pares" id="detalhes" hidden><figure class="grafico"><figcaption>Every period tested. The peak is the planet’s year</figcaption><canvas id="espectro" height="240" role="img" aria-label="Signal strength at each period tested"></canvas></figure>
+<figure class="grafico"><figcaption>All the dips, stacked</figcaption><canvas id="dobra" height="240" role="img" aria-label="Stacked light dips"></canvas></figure></div>
+<p class="nota" id="ressalva" hidden>This is the quick search. A signal here still has to pass the tests that separate planets from impostors, such as two stars eclipsing each other.</p>
+</main>
+<footer class="fim"><p>Inspired by ExoMiner++, the artificial intelligence from NASA’s Ames Research Center. Made with open data from the TESS telescope.</p><p>Independent project, not affiliated with NASA. <a href="https://github.com/anac-borba/Sidereus">Code on GitHub</a>.</p></footer>
+</body>
+</html>

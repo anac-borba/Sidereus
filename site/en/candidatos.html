@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Candidates, Sidereus</title>
+<meta name="description" content="The Sidereus search of stars with no known planet.">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../estilo.css">
+<script type="module" src="../candidatos.js"></script>
+</head>
+<body class="candidatos">
+<a class="pular" href="#conteudo">Skip to content</a>
+<header class="topo"><a class="marca" href="index.html">Sidereus</a><nav aria-label="Main"><a href="index.html">Home</a><a href="ache.html">Find a Planet</a><a href="ceu.html">The Sky</a><a href="catalogo.html">Catalogue</a><a href="candidatos.html" aria-current="page">Candidates</a><a href="provas.html">Tests</a><a href="previsoes.html">Predictions</a><a href="../candidatos.html" lang="pt-BR" hreflang="pt-BR">Português</a></nav></header>
+<main class="conteudo" id="conteudo"><h1 class="grande">Where Nobody Found Anything.</h1><p class="lide">Sidereus drew stars with no known planet at random and searched all of them. Each step throws out what looks like a planet and is not.</p>
+<p class="espera" id="estado" style="margin-top:40px"></p><ol class="funil" id="funil"></ol>
+<section id="achados" hidden><h2 class="bloco">What Was Left</h2><p class="lide" style="margin:10px 0 0;font-size:18px">They are candidates, not planets. They only become planets if other telescopes confirm them.</p><div id="lista"></div></section>
+<section class="folha"><h2 class="bloco">How the Sieve Works</h2><p class="lide" style="margin:10px 0 0;font-size:18px">The search looks at three months of light from each star and holds back the other months. At the end, the dip has to show up again in the held-back months, equally deep. The Gaia telescope helps discard dips that come from a neighbouring star.</p><p class="lide" id="controle" style="margin:14px 0 0;font-size:18px"></p></section></main>
+<footer class="fim"><p>Inspired by ExoMiner++, the artificial intelligence from NASA’s Ames Research Center. Made with open data from the TESS telescope.</p><p>Independent project, not affiliated with NASA. <a href="https://github.com/anac-borba/Sidereus">Code on GitHub</a>.</p></footer>
+</body>
+</html>

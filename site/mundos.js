@@ -1,3 +1,5 @@
+import { en, L, local, trazer } from './lingua.js';
+
 export const mundos = [
   { nome: 'TOI-700', ra: 97.096, dec: -65.579, temp: 3459, raio: 0.41, anos: 101.5, planetas: [
     { letra: 'b', periodo: 9.97722, raio: 0.96, eixo: 0.0678 },
@@ -21,12 +23,12 @@ export const mundos = [
 export const fotografados = [
   { nome: '59 Virginis', ra: 199.194, dec: 9.424, temp: 6200, raio: 1.35, anos: 57, planetas: [{ letra: 'b', eixo: 43.5 }] },
 ];
-export const numero = (v, casas = 0) => v.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+export const numero = (v, casas = 0) => v.toLocaleString(local, { minimumFractionDigits: casas, maximumFractionDigits: casas });
 export function duracao(dias) {
-  if (dias < 1) return `${numero(dias * 24)} horas`;
-  if (dias < 2) { const h = Math.round((dias - 1) * 24); return `1 dia e ${h} ${h === 1 ? 'hora' : 'horas'}`; }
+  if (dias < 1) return `${numero(dias * 24)} ${L('horas', 'hours')}`;
+  if (dias < 2) { const h = Math.round((dias - 1) * 24); return en ? `1 day and ${h} ${h === 1 ? 'hour' : 'hours'}` : `1 dia e ${h} ${h === 1 ? 'hora' : 'horas'}`; }
   const casas = dias < 10 && Math.abs(dias - Math.round(dias)) > 0.05 ? 1 : 0;
-  return `${numero(dias, casas)} dias`;
+  return `${numero(dias, casas)} ${L('dias', 'days')}`;
 }
 export function corDaEstrela(t) {
   if (t < 3800) return '#ffb585';
@@ -36,5 +38,5 @@ export function corDaEstrela(t) {
   return '#dbe7ff';
 }
 export async function pegar(nome) {
-  try { const r = await fetch(`resultados/${nome}`); return r.ok ? await r.text() : null; } catch { return null; }
+  try { const r = await trazer(`resultados/${nome}`); return r.ok ? await r.text() : null; } catch { return null; }
 }

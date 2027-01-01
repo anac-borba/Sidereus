@@ -1,3 +1,4 @@
+import { trazer } from './lingua.js';
 import { duracao, mundos, numero, pegar } from './mundos.js';
 const TICS = { 'WASP-18 b': 100100827, 'WASP-121 b': 22529346, 'Pi Mensae c': 261136679 };
 const livro = (await pegar('previsoes.jsonl') ?? '').split('\n').filter(Boolean).map((l) => JSON.parse(l).previsao);
@@ -7,7 +8,7 @@ const lista = [
   ...fichas.map((d) => ({ nome: d.nome, periodo: d.sinal.periodo, raio: d.raio_terras, url: `estrela.html?tic=${d.tic}` })),
 ].sort((x, y) => x.raio - y.raio);
 document.getElementById('tabela').innerHTML = lista.map((p) => `<tr><td><a href="${p.url}">${p.nome}</a></td><td>${duracao(p.periodo)}</td><td>${numero(p.raio, 1)}</td></tr>`).join('');
-const ceu = await (await fetch('dados/ceu.json')).json();
+const ceu = await (await trazer('dados/ceu.json')).json();
 const ponto = (ra, dec) => { const r = (90 + dec) / 60 * 312, t = ra * Math.PI / 180; return [r * Math.sin(t), -r * Math.cos(t)]; };
 let s = '<circle r="312" fill="#f6f9fc" stroke="#12305c" stroke-width="2"/><g fill="none" stroke="#b3c3d5"><circle r="104"/><circle r="208"/><path d="M-312 0H312M0-312V312"/></g><path fill="none" stroke="#8ca3bd" d="';
 for (const l of ceu.linhas) { let on = false; for (const [ra, dec] of l) { const [x, y] = ponto(ra, dec); if (dec > -30) { on = false; continue; } s += `${on ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; on = true; } }
