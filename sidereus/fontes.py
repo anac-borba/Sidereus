@@ -29,10 +29,10 @@ def caminho_no_balde(arquivo):
     return f"{BALDE}/tess/public/tid/s{setor}/{tic[:4]}/{tic[4:8]}/{tic[8:12]}/{tic[12:]}/{arquivo}"
 
 
-def _abrir(url, tentativas=4, espera=2.0):
+def _abrir(url, tentativas=4, espera=2.0, prazo=120):
     for vez in range(tentativas):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENTE}), timeout=120) as resposta:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENTE}), timeout=prazo) as resposta:
                 return resposta.read()
         except urllib.error.HTTPError as erro:
             if erro.code not in (429, 500, 502, 503, 504) or vez == tentativas - 1:
@@ -113,7 +113,7 @@ SERVICOS = {
 
 
 def perguntar(servico, adql):
-    texto = _abrir(SERVICOS[servico] + "?" + urllib.parse.urlencode({"request": "doQuery", "lang": "adql", "format": "csv", "query": " ".join(adql.split())})).decode("utf-8")
+    texto = _abrir(SERVICOS[servico] + "?" + urllib.parse.urlencode({"request": "doQuery", "lang": "adql", "format": "csv", "query": " ".join(adql.split())}), tentativas=2, prazo=40).decode("utf-8")
     if texto.lstrip().startswith("<"):
         raise SemAcesso(f"{servico} recusou a consulta: {' '.join(texto.split())[:400]}")
     return list(csv.DictReader(io.StringIO(texto)))
