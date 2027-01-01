@@ -70,6 +70,9 @@ def investigar(tic, pasta, origem, setores=None, quantos=8):
     e = curva.estrela
     saida = {"tic": tic, "magnitude": e.magnitude, "temperatura": e.temperatura, "raio_estrela": e.raio, "ra": e.ra, "dec": e.dec, "setores": vistos, "setores_usados": usados}
     saida["catalogos"] = catalogos(tic, e.ra, e.dec)
+    gaia = saida["catalogos"]["gaia"]
+    alvo = min(gaia, key=lambda g: float(g["segundos"])) if isinstance(gaia, list) and gaia else None
+    saida["dupla_no_gaia"] = bool(int(alvo["non_single_star"] or 0)) if alvo else None
     saida["cada_setor"] = []
     for c in curvas:
         achados = procurar(c)

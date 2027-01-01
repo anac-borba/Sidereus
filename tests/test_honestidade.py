@@ -103,7 +103,7 @@ def test_linha_de_comando_de_ponta_a_ponta(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     gravar_fits("estrela.fits", curva_falsa())
     assert principal(["procurar", "--arquivo", "estrela.fits", "--lacrar"]) == 0
-    assert "passou em 7 de 7" in capsys.readouterr().out
+    assert "passou em 8 de 8" in capsys.readouterr().out
     assert principal(["conferir"]) == 0
     assert principal(["plantar", "--arquivo", "estrela.fits", "--quantidade", "2"]) == 0
     assert json.loads((tmp_path / "resultados/plantados.json").read_text())["mapa"]

@@ -24,6 +24,7 @@ button,select{cursor:pointer}
 .lide{margin-top:24px;max-width:640px;font-size:clamp(18px,1.7vw,21px);line-height:1.42;font-weight:500}
 .fim{padding:22px var(--margem) 30px;font-family:Archivo,sans-serif;font-size:15px;line-height:1.5;border-top:2px solid currentColor}
 .fim p+p{margin-top:4px}
+.provas-grade{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
 .bloco{font-size:28px;line-height:1.1;font-weight:720;font-stretch:112%}
 .numero{font-size:clamp(36px,4.4vw,52px);line-height:1.1;font-weight:780;font-stretch:125%}
 .espera{font-size:22px;line-height:1.25;font-weight:700}

@@ -1,0 +1,2059 @@
+{
+  "feito_em": "2027-01-01T16:19:23+00:00",
+  "versao": "0.1.0",
+  "corte": "2025-12",
+  "treino": 1269,
+  "treino_planetas": 774,
+  "data_mais_recente_no_treino": "2025-12-11",
+  "total": 74,
+  "achados": 49,
+  "acertos": 44,
+  "impostores": 153,
+  "impostores_achados": 114,
+  "impostores_apontados": 29,
+  "candidatos": [
+    {
+      "tic": 2507547,
+      "toi": "6458.01",
+      "planeta": false,
+      "periodo": 9.7831931,
+      "data": "2026-12-09",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 2758565,
+      "toi": "287.01",
+      "planeta": false,
+      "periodo": 3.7815683,
+      "data": "2026-08-13",
+      "achou": true,
+      "nota": 0.40381917730389294
+    },
+    {
+      "tic": 9032368,
+      "toi": "373.01",
+      "planeta": false,
+      "periodo": 1.632,
+      "data": "2026-03-05",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 9100874,
+      "toi": "307.01",
+      "planeta": false,
+      "periodo": 6.1668344,
+      "data": "2026-08-13",
+      "achou": true,
+      "nota": 0.40096049149850543
+    },
+    {
+      "tic": 9828416,
+      "toi": "2114.01",
+      "planeta": true,
+      "periodo": 6.2099619,
+      "data": "2026-07",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 9989136,
+      "toi": "5734.01",
+      "planeta": true,
+      "periodo": 6.1841688,
+      "data": "2026-07",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 13023738,
+      "toi": "360.01",
+      "planeta": false,
+      "periodo": 8.0635,
+      "data": "2026-02-25",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 13574905,
+      "toi": "7905.01",
+      "planeta": false,
+      "periodo": 2.1983246,
+      "data": "2026-08-22",
+      "achou": true,
+      "nota": 0.18267884492845576
+    },
+    {
+      "tic": 16187321,
+      "toi": "3542.01",
+      "planeta": false,
+      "periodo": 4.2022082,
+      "data": "2026-08-18",
+      "achou": true,
+      "nota": 0.9279755118170968
+    },
+    {
+      "tic": 17385917,
+      "toi": "5543.01",
+      "planeta": true,
+      "periodo": 3.5424466,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.9329503066819532
+    },
+    {
+      "tic": 21291176,
+      "toi": "3800.01",
+      "planeta": false,
+      "periodo": 1.6667559,
+      "data": "2026-12-11",
+      "achou": true,
+      "nota": 0.022796521306275117
+    },
+    {
+      "tic": 22705558,
+      "toi": "1699.01",
+      "planeta": true,
+      "periodo": 4.5470055,
+      "data": "2026-11",
+      "achou": true,
+      "nota": 0.8670471285311676
+    },
+    {
+      "tic": 24364065,
+      "toi": "1195.01",
+      "planeta": false,
+      "periodo": 4.0502651,
+      "data": "2026-09-03",
+      "achou": true,
+      "nota": 0.017486154427312252
+    },
+    {
+      "tic": 27649847,
+      "toi": "521.01",
+      "planeta": true,
+      "periodo": 1.5428486,
+      "data": "2026-01",
+      "achou": true,
+      "nota": 0.9390882249884314
+    },
+    {
+      "tic": 29960109,
+      "toi": "393.01",
+      "planeta": false,
+      "periodo": 2.49221,
+      "data": "2026-03-05",
+      "achou": true,
+      "nota": 0.9117638243832189
+    },
+    {
+      "tic": 30499203,
+      "toi": "4294.01",
+      "planeta": false,
+      "periodo": 2.4330551,
+      "data": "2026-07-10",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 31553893,
+      "toi": "1058.01",
+      "planeta": false,
+      "periodo": 11.1296406,
+      "data": "2026-08-14",
+      "achou": true,
+      "nota": 0.07011023269818797
+    },
+    {
+      "tic": 32283946,
+      "toi": "845.01",
+      "planeta": false,
+      "periodo": 7.06181,
+      "data": "2026-04-15",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 34551972,
+      "toi": "3678.01",
+      "planeta": false,
+      "periodo": 4.8542878,
+      "data": "2026-09-02",
+      "achou": true,
+      "nota": 0.8990872150710884
+    },
+    {
+      "tic": 34737413,
+      "toi": "2998.01",
+      "planeta": false,
+      "periodo": 1.5297119,
+      "data": "2026-12-09",
+      "achou": true,
+      "nota": 0.029755352423983368
+    },
+    {
+      "tic": 35315453,
+      "toi": "4412.01",
+      "planeta": false,
+      "periodo": 2.0341073,
+      "data": "2026-07-16",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 38603673,
+      "toi": "459.01",
+      "planeta": false,
+      "periodo": 4.4291257,
+      "data": "2026-08-13",
+      "achou": true,
+      "nota": 0.4518645451676154
+    },
+    {
+      "tic": 38680052,
+      "toi": "2208.01",
+      "planeta": false,
+      "periodo": 0.6743498,
+      "data": "2026-08-14",
+      "achou": true,
+      "nota": 0.54478137842415
+    },
+    {
+      "tic": 39516274,
+      "toi": "5997.01",
+      "planeta": true,
+      "periodo": 5.655018,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.9461718166191945
+    },
+    {
+      "tic": 42883782,
+      "toi": "5788.02",
+      "planeta": true,
+      "periodo": 6.3346129,
+      "data": "2026-03",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 44647437,
+      "toi": "435.01",
+      "planeta": true,
+      "periodo": 3.352907,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.9341652983198057
+    },
+    {
+      "tic": 45465399,
+      "toi": "4879.01",
+      "planeta": false,
+      "periodo": 5.3763108,
+      "data": "2026-05-16",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 50120414,
+      "toi": "1588.01",
+      "planeta": false,
+      "periodo": 3.581083,
+      "data": "2026-12-09",
+      "achou": true,
+      "nota": 0.16356470566640255
+    },
+    {
+      "tic": 52204645,
+      "toi": "209.01",
+      "planeta": true,
+      "periodo": 4.3794298,
+      "data": "2026-05",
+      "achou": true,
+      "nota": 0.9744926080690757
+    },
+    {
+      "tic": 53498154,
+      "toi": "5624.02",
+      "planeta": true,
+      "periodo": 3.3903593,
+      "data": "2026-05",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 53498154,
+      "toi": "5624.03",
+      "planeta": true,
+      "periodo": 7.8854383,
+      "data": "2026-05",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 64531556,
+      "toi": "4477.01",
+      "planeta": false,
+      "periodo": 7.8127892,
+      "data": "2026-09-03",
+      "achou": true,
+      "nota": 0.38640613451234956
+    },
+    {
+      "tic": 64837857,
+      "toi": "6650.03",
+      "planeta": false,
+      "periodo": 8.9965133,
+      "data": "2026-07-31",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 66151343,
+      "toi": "2846.01",
+      "planeta": false,
+      "periodo": 2.6792695,
+      "data": "2026-09-10",
+      "achou": true,
+      "nota": 0.3273249758464458
+    },
+    {
+      "tic": 66497310,
+      "toi": "343.01",
+      "planeta": false,
+      "periodo": 1.7563116,
+      "data": "2026-08-13",
+      "achou": true,
+      "nota": 0.15993436419783422
+    },
+    {
+      "tic": 71347873,
+      "toi": "2293.01",
+      "planeta": true,
+      "periodo": 6.0683318,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.9274499163723207
+    },
+    {
+      "tic": 73244652,
+      "toi": "6396.01",
+      "planeta": false,
+      "periodo": 8.2100628,
+      "data": "2026-09-09",
+      "achou": true,
+      "nota": 0.4024412974223477
+    },
+    {
+      "tic": 73448352,
+      "toi": "1603.01",
+      "planeta": true,
+      "periodo": 4.7321735,
+      "data": "2026-07",
+      "achou": true,
+      "nota": 0.7678615570985616
+    },
+    {
+      "tic": 88114177,
+      "toi": "5531.01",
+      "planeta": true,
+      "periodo": 4.5352255,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.9301454647533808
+    },
+    {
+      "tic": 89759617,
+      "toi": "1335.01",
+      "planeta": false,
+      "periodo": 3.3295346,
+      "data": "2026-09-01",
+      "achou": true,
+      "nota": 0.01605529885592422
+    },
+    {
+      "tic": 89876424,
+      "toi": "3526.01",
+      "planeta": false,
+      "periodo": 1.5378739,
+      "data": "2026-09-03",
+      "achou": true,
+      "nota": 0.04843738690877945
+    },
+    {
+      "tic": 90504905,
+      "toi": "1234.01",
+      "planeta": false,
+      "periodo": 2.2686477,
+      "data": "2026-09-03",
+      "achou": true,
+      "nota": 0.09010003126086608
+    },
+    {
+      "tic": 96097215,
+      "toi": "728.01",
+      "planeta": false,
+      "periodo": 1.60245,
+      "data": "2026-07-25",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 96165095,
+      "toi": "5345.01",
+      "planeta": false,
+      "periodo": 1.1062164,
+      "data": "2026-11-11",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 97486178,
+      "toi": "2426.01",
+      "planeta": true,
+      "periodo": 4.08165,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.9735133719071355
+    },
+    {
+      "tic": 100099031,
+      "toi": "353.01",
+      "planeta": false,
+      "periodo": 1.2979921,
+      "data": "2026-08-13",
+      "achou": true,
+      "nota": 0.3243660438238156
+    },
+    {
+      "tic": 101497191,
+      "toi": "690.01",
+      "planeta": false,
+      "periodo": 3.64376,
+      "data": "2026-04-15",
+      "achou": true,
+      "nota": 0.01708103498591953
+    },
+    {
+      "tic": 102283403,
+      "toi": "896.01",
+      "planeta": false,
+      "periodo": 3.52985,
+      "data": "2026-08-31",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 104022675,
+      "toi": "3110.01",
+      "planeta": false,
+      "periodo": 0.7428708,
+      "data": "2026-08-04",
+      "achou": true,
+      "nota": 0.046848369783176344
+    },
+    {
+      "tic": 110428269,
+      "toi": "1138.01",
+      "planeta": false,
+      "periodo": 0.6499595,
+      "data": "2026-09-03",
+      "achou": true,
+      "nota": 0.006383048465353066
+    },
+    {
+      "tic": 115242351,
+      "toi": "297.01",
+      "planeta": false,
+      "periodo": 5.6748327,
+      "data": "2026-06-26",
+      "achou": true,
+      "nota": 0.5348290711425177
+    },
+    {
+      "tic": 117979694,
+      "toi": "424.01",
+      "planeta": false,
+      "periodo": 1.9784257,
+      "data": "2026-09-01",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 122617317,
+      "toi": "4311.02",
+      "planeta": true,
+      "periodo": 0.9902892,
+      "data": "2026-07",
+      "achou": true,
+      "nota": 0.7668399245065313
+    },
+    {
+      "tic": 123958679,
+      "toi": "893.01",
+      "planeta": false,
+      "periodo": 5.6148305,
+      "data": "2026-09-23",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 135100529,
+      "toi": "5628.01",
+      "planeta": true,
+      "periodo": 4.3415097,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.40124032440095353
+    },
+    {
+      "tic": 137284119,
+      "toi": "1315.01",
+      "planeta": false,
+      "periodo": 2.571698,
+      "data": "2026-09-01",
+      "achou": true,
+      "nota": 0.007114535983700103
+    },
+    {
+      "tic": 138017750,
+      "toi": "1608.01",
+      "planeta": false,
+      "periodo": 2.4727494,
+      "data": "2026-09-03",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 138820713,
+      "toi": "5730.01",
+      "planeta": true,
+      "periodo": 1.9271225,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.9701231815508873
+    },
+    {
+      "tic": 141205978,
+      "toi": "3862.01",
+      "planeta": true,
+      "periodo": 1.5574603,
+      "data": "2026-02",
+      "achou": true,
+      "nota": 0.9730416034855944
+    },
+    {
+      "tic": 141527965,
+      "toi": "1216.01",
+      "planeta": false,
+      "periodo": 4.5541831,
+      "data": "2026-12-09",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 142090065,
+      "toi": "1715.01",
+      "planeta": false,
+      "periodo": 2.8269456,
+      "data": "2026-09-03",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 142739544,
+      "toi": "3851.01",
+      "planeta": true,
+      "periodo": 3.383466,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.9518462177737776
+    },
+    {
+      "tic": 143032776,
+      "toi": "4863.01",
+      "planeta": false,
+      "periodo": 12.4856615,
+      "data": "2026-04-05",
+      "achou": true,
+      "nota": 0.12716589309074341
+    },
+    {
+      "tic": 144441148,
+      "toi": "1837.01",
+      "planeta": false,
+      "periodo": 5.8182239,
+      "data": "2026-07-24",
+      "achou": true,
+      "nota": 0.36502861517492374
+    },
+    {
+      "tic": 145027461,
+      "toi": "604.01",
+      "planeta": false,
+      "periodo": 1.07242,
+      "data": "2026-05-18",
+      "achou": true,
+      "nota": 0.0350359227065016
+    },
+    {
+      "tic": 147340931,
+      "toi": "1992.01",
+      "planeta": false,
+      "periodo": 4.3114812,
+      "data": "2026-05-07",
+      "achou": true,
+      "nota": 0.6830223959292896
+    },
+    {
+      "tic": 147660201,
+      "toi": "670.01",
+      "planeta": false,
+      "periodo": 0.579398,
+      "data": "2026-05-07",
+      "achou": true,
+      "nota": 0.018882881682959964
+    },
+    {
+      "tic": 149282072,
+      "toi": "4461.01",
+      "planeta": false,
+      "periodo": 3.7006003,
+      "data": "2026-09-03",
+      "achou": true,
+      "nota": 0.23416171774298591
+    },
+    {
+      "tic": 149349867,
+      "toi": "2392.03",
+      "planeta": true,
+      "periodo": 9.1696498,
+      "data": "2026-08",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 150271680,
+      "toi": "735.01",
+      "planeta": false,
+      "periodo": 2.593694,
+      "data": "2026-04-23",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 153896150,
+      "toi": "4123.01",
+      "planeta": false,
+      "periodo": 2.787945,
+      "data": "2026-08-07",
+      "achou": true,
+      "nota": 0.7126523195255585
+    },
+    {
+      "tic": 153976959,
+      "toi": "1435.01",
+      "planeta": true,
+      "periodo": 0.6858178,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.5819345520024113
+    },
+    {
+      "tic": 154867950,
+      "toi": "1652.01",
+      "planeta": false,
+      "periodo": 0.6664882,
+      "data": "2026-09-03",
+      "achou": true,
+      "nota": 0.012179709254507117
+    },
+    {
+      "tic": 158555987,
+      "toi": "4594.01",
+      "planeta": false,
+      "periodo": 5.5460893,
+      "data": "2026-02-25",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 160077104,
+      "toi": "2287.01",
+      "planeta": true,
+      "periodo": 11.8120707,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.8076400409617929
+    },
+    {
+      "tic": 160222069,
+      "toi": "854.01",
+      "planeta": false,
+      "periodo": 5.8508237,
+      "data": "2026-08-14",
+      "achou": true,
+      "nota": 0.030422852135187323
+    },
+    {
+      "tic": 161223358,
+      "toi": "2415.01",
+      "planeta": false,
+      "periodo": 0.5153654,
+      "data": "2026-08-14",
+      "achou": true,
+      "nota": 0.4851772763030876
+    },
+    {
+      "tic": 166648874,
+      "toi": "1806.02",
+      "planeta": true,
+      "periodo": 8.1960758,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.9606400164359649
+    },
+    {
+      "tic": 166648874,
+      "toi": "1806.03",
+      "planeta": true,
+      "periodo": 0.5019031,
+      "data": "2026-08",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 167009792,
+      "toi": "1941.01",
+      "planeta": false,
+      "periodo": 1.133052,
+      "data": "2026-02-23",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 167754523,
+      "toi": "409.01",
+      "planeta": false,
+      "periodo": 6.7992776,
+      "data": "2026-03-05",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 174599051,
+      "toi": "970.01",
+      "planeta": false,
+      "periodo": 4.9857808,
+      "data": "2026-12-09",
+      "achou": true,
+      "nota": 0.1416488528895104
+    },
+    {
+      "tic": 176778112,
+      "toi": "408.01",
+      "planeta": false,
+      "periodo": 1.3392341,
+      "data": "2026-12-02",
+      "achou": true,
+      "nota": 0.02759754514137581
+    },
+    {
+      "tic": 183979262,
+      "toi": "183.01",
+      "planeta": false,
+      "periodo": 3.4308072,
+      "data": "2026-09-04",
+      "achou": true,
+      "nota": 0.6898183018093194
+    },
+    {
+      "tic": 185226925,
+      "toi": "5257.01",
+      "planeta": false,
+      "periodo": 3.1979589,
+      "data": "2026-09-18",
+      "achou": true,
+      "nota": 0.23049011983557213
+    },
+    {
+      "tic": 189013224,
+      "toi": "426.01",
+      "planeta": true,
+      "periodo": 1.3205037,
+      "data": "2026-09",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 189620016,
+      "toi": "2372.01",
+      "planeta": false,
+      "periodo": 1.1793395,
+      "data": "2026-06-09",
+      "achou": true,
+      "nota": 0.08743299269064128
+    },
+    {
+      "tic": 198616607,
+      "toi": "4116.01",
+      "planeta": false,
+      "periodo": 3.6311362,
+      "data": "2026-09-03",
+      "achou": true,
+      "nota": 0.49999204786467943
+    },
+    {
+      "tic": 200593988,
+      "toi": "526.01",
+      "planeta": false,
+      "periodo": 7.6787462,
+      "data": "2026-03-05",
+      "achou": true,
+      "nota": 0.3238890140983048
+    },
+    {
+      "tic": 201793781,
+      "toi": "248.01",
+      "planeta": true,
+      "periodo": 5.9910773,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.9773378756770977
+    },
+    {
+      "tic": 207468071,
+      "toi": "1836.02",
+      "planeta": false,
+      "periodo": 1.7727581,
+      "data": "2026-08-27",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 210337597,
+      "toi": "7324.01",
+      "planeta": false,
+      "periodo": 0.5257499,
+      "data": "2026-09-09",
+      "achou": true,
+      "nota": 0.6469269312255135
+    },
+    {
+      "tic": 219175972,
+      "toi": "2441.01",
+      "planeta": true,
+      "periodo": 12.8900899,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.889798619006872
+    },
+    {
+      "tic": 219338557,
+      "toi": "133.01",
+      "planeta": false,
+      "periodo": 8.1996639,
+      "data": "2026-08-13",
+      "achou": true,
+      "nota": 0.9740376238761762
+    },
+    {
+      "tic": 219401954,
+      "toi": "765.01",
+      "planeta": false,
+      "periodo": 0.861484,
+      "data": "2026-07-25",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 219698776,
+      "toi": "1243.01",
+      "planeta": true,
+      "periodo": 4.6595169,
+      "data": "2026-03",
+      "achou": true,
+      "nota": 0.8709772038128429
+    },
+    {
+      "tic": 219875976,
+      "toi": "5728.01",
+      "planeta": true,
+      "periodo": 11.4974559,
+      "data": "2026-02",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 224245334,
+      "toi": "333.01",
+      "planeta": true,
+      "periodo": 3.7852328,
+      "data": "2026-01",
+      "achou": true,
+      "nota": 0.8716083624368511
+    },
+    {
+      "tic": 224298134,
+      "toi": "2079.01",
+      "planeta": true,
+      "periodo": 1.4923179,
+      "data": "2026-11",
+      "achou": true,
+      "nota": 0.9038780461418623
+    },
+    {
+      "tic": 229770036,
+      "toi": "1348.01",
+      "planeta": false,
+      "periodo": 2.1403498,
+      "data": "2026-09-18",
+      "achou": true,
+      "nota": 0.07069482946814606
+    },
+    {
+      "tic": 229781583,
+      "toi": "1245.01",
+      "planeta": true,
+      "periodo": 4.8204512,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.9470812249912152
+    },
+    {
+      "tic": 230017325,
+      "toi": "1363.01",
+      "planeta": false,
+      "periodo": 9.6926509,
+      "data": "2026-12-03",
+      "achou": true,
+      "nota": 0.777508543243941
+    },
+    {
+      "tic": 231076038,
+      "toi": "2618.01",
+      "planeta": false,
+      "periodo": 8.2500143,
+      "data": "2026-08-14",
+      "achou": true,
+      "nota": 0.07765079426350782
+    },
+    {
+      "tic": 231077395,
+      "toi": "2238.01",
+      "planeta": true,
+      "periodo": 3.3904897,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.7184067269351093
+    },
+    {
+      "tic": 232971294,
+      "toi": "1281.01",
+      "planeta": true,
+      "periodo": 6.390888,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.9508603746417377
+    },
+    {
+      "tic": 233503636,
+      "toi": "1871.01",
+      "planeta": false,
+      "periodo": 3.4058493,
+      "data": "2026-09-18",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 233681149,
+      "toi": "1340.01",
+      "planeta": false,
+      "periodo": 8.5865509,
+      "data": "2026-09-30",
+      "achou": true,
+      "nota": 0.1697245039547843
+    },
+    {
+      "tic": 237101326,
+      "toi": "4051.01",
+      "planeta": false,
+      "periodo": 1.5374024,
+      "data": "2026-09-18",
+      "achou": true,
+      "nota": 0.6039085945555123
+    },
+    {
+      "tic": 237920046,
+      "toi": "873.01",
+      "planeta": true,
+      "periodo": 5.9312003,
+      "data": "2026-08",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 239541449,
+      "toi": "5962.01",
+      "planeta": false,
+      "periodo": 1.9259663,
+      "data": "2026-09-18",
+      "achou": true,
+      "nota": 0.645255365525733
+    },
+    {
+      "tic": 242083025,
+      "toi": "1964.01",
+      "planeta": false,
+      "periodo": 0.6466988,
+      "data": "2026-12-09",
+      "achou": true,
+      "nota": 0.019367875335964305
+    },
+    {
+      "tic": 243153196,
+      "toi": "5321.01",
+      "planeta": false,
+      "periodo": 10.1392267,
+      "data": "2026-09-03",
+      "achou": true,
+      "nota": 0.29808879571301483
+    },
+    {
+      "tic": 243333538,
+      "toi": "4453.01",
+      "planeta": false,
+      "periodo": 2.9985531,
+      "data": "2026-09-25",
+      "achou": true,
+      "nota": 0.7738194646487171
+    },
+    {
+      "tic": 251878904,
+      "toi": "366.01",
+      "planeta": false,
+      "periodo": 1.7025848,
+      "data": "2026-08-13",
+      "achou": true,
+      "nota": 0.9229221647278593
+    },
+    {
+      "tic": 253990973,
+      "toi": "1061.01",
+      "planeta": false,
+      "periodo": 0.5407427,
+      "data": "2026-09-09",
+      "achou": true,
+      "nota": 0.10955077637930413
+    },
+    {
+      "tic": 255918903,
+      "toi": "4292.01",
+      "planeta": false,
+      "periodo": 1.7201092,
+      "data": "2026-05-07",
+      "achou": true,
+      "nota": 0.8045611420592313
+    },
+    {
+      "tic": 256783784,
+      "toi": "1432.01",
+      "planeta": true,
+      "periodo": 6.1095756,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.9822209918729407
+    },
+    {
+      "tic": 258776466,
+      "toi": "7391.01",
+      "planeta": true,
+      "periodo": 7.4108495,
+      "data": "2026-08",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 258796169,
+      "toi": "4616.01",
+      "planeta": true,
+      "periodo": 1.5538188,
+      "data": "2026-09",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 258871793,
+      "toi": "1843.01",
+      "planeta": false,
+      "periodo": 9.1468355,
+      "data": "2026-08-18",
+      "achou": true,
+      "nota": 0.9314778816904064
+    },
+    {
+      "tic": 259099556,
+      "toi": "6069.01",
+      "planeta": false,
+      "periodo": 1.6290926,
+      "data": "2026-09-09",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 259701242,
+      "toi": "401.01",
+      "planeta": false,
+      "periodo": 2.4854887,
+      "data": "2026-04-18",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 260043723,
+      "toi": "217.01",
+      "planeta": false,
+      "periodo": 3.1385856,
+      "data": "2026-12-03",
+      "achou": true,
+      "nota": 0.01250412871111401
+    },
+    {
+      "tic": 260304296,
+      "toi": "187.01",
+      "planeta": false,
+      "periodo": 1.0251822,
+      "data": "2026-12-03",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 262689575,
+      "toi": "5961.01",
+      "planeta": true,
+      "periodo": 1.617487,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.907874069797041
+    },
+    {
+      "tic": 269238073,
+      "toi": "1520.01",
+      "planeta": false,
+      "periodo": 6.1464067,
+      "data": "2026-09-25",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 269269740,
+      "toi": "3549.01",
+      "planeta": false,
+      "periodo": 1.8639525,
+      "data": "2026-09-25",
+      "achou": true,
+      "nota": 0.017641268724888366
+    },
+    {
+      "tic": 269859655,
+      "toi": "3053.01",
+      "planeta": true,
+      "periodo": 2.9919962,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.9824539530951959
+    },
+    {
+      "tic": 271596225,
+      "toi": "797.01",
+      "planeta": true,
+      "periodo": 1.8007935,
+      "data": "2026-08",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 274662200,
+      "toi": "1285.01",
+      "planeta": false,
+      "periodo": 1.2292558,
+      "data": "2026-09-18",
+      "achou": true,
+      "nota": 0.27335984937664426
+    },
+    {
+      "tic": 278415929,
+      "toi": "2245.01",
+      "planeta": true,
+      "periodo": 3.7981107,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.9415066611225784
+    },
+    {
+      "tic": 278866211,
+      "toi": "189.01",
+      "planeta": false,
+      "periodo": 2.1940618,
+      "data": "2026-09-04",
+      "achou": true,
+      "nota": 0.075793469955408
+    },
+    {
+      "tic": 279769094,
+      "toi": "4047.01",
+      "planeta": false,
+      "periodo": 4.5029619,
+      "data": "2026-09-16",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 279982557,
+      "toi": "2097.01",
+      "planeta": false,
+      "periodo": 1.7891177,
+      "data": "2026-09-18",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 280830734,
+      "toi": "188.01",
+      "planeta": false,
+      "periodo": 1.1619448,
+      "data": "2026-08-13",
+      "achou": true,
+      "nota": 0.16565341935429675
+    },
+    {
+      "tic": 280857321,
+      "toi": "3231.01",
+      "planeta": false,
+      "periodo": 2.1738256,
+      "data": "2026-12-09",
+      "achou": true,
+      "nota": 0.02706636519668021
+    },
+    {
+      "tic": 281979481,
+      "toi": "274.01",
+      "planeta": false,
+      "periodo": 0.5417947,
+      "data": "2026-02-25",
+      "achou": true,
+      "nota": 0.13994788828455273
+    },
+    {
+      "tic": 283015592,
+      "toi": "4000.01",
+      "planeta": false,
+      "periodo": 3.7027214,
+      "data": "2026-09-14",
+      "achou": true,
+      "nota": 0.6409622717206824
+    },
+    {
+      "tic": 283621618,
+      "toi": "5806.01",
+      "planeta": true,
+      "periodo": 3.1856488,
+      "data": "2026-07",
+      "achou": true,
+      "nota": 0.1884618307007065
+    },
+    {
+      "tic": 286355915,
+      "toi": "1637.01",
+      "planeta": false,
+      "periodo": 4.0766821,
+      "data": "2026-09-25",
+      "achou": true,
+      "nota": 0.929515283674346
+    },
+    {
+      "tic": 287139872,
+      "toi": "1752.01",
+      "planeta": true,
+      "periodo": 0.9351891,
+      "data": "2026-05",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 287329267,
+      "toi": "595.01",
+      "planeta": false,
+      "periodo": 7.6434423,
+      "data": "2026-12-03",
+      "achou": true,
+      "nota": 0.03878407133081322
+    },
+    {
+      "tic": 287591638,
+      "toi": "3585.01",
+      "planeta": true,
+      "periodo": 3.5410781,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.9738463407551745
+    },
+    {
+      "tic": 294179389,
+      "toi": "1310.01",
+      "planeta": false,
+      "periodo": 2.6794129,
+      "data": "2026-09-18",
+      "achou": true,
+      "nota": 0.868972527155311
+    },
+    {
+      "tic": 294283951,
+      "toi": "6084.01",
+      "planeta": false,
+      "periodo": 4.3722447,
+      "data": "2026-09-18",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 298074836,
+      "toi": "5716.01",
+      "planeta": true,
+      "periodo": 6.7662729,
+      "data": "2026-02",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 298495970,
+      "toi": "2157.01",
+      "planeta": false,
+      "periodo": 8.4249241,
+      "data": "2026-09-18",
+      "achou": true,
+      "nota": 0.33287770312779924
+    },
+    {
+      "tic": 298666530,
+      "toi": "1729.01",
+      "planeta": false,
+      "periodo": 0.5732797,
+      "data": "2026-05-28",
+      "achou": true,
+      "nota": 0.062179658573723984
+    },
+    {
+      "tic": 299780329,
+      "toi": "1869.01",
+      "planeta": false,
+      "periodo": 1.6024582,
+      "data": "2026-12-09",
+      "achou": true,
+      "nota": 0.15533628830736
+    },
+    {
+      "tic": 300710077,
+      "toi": "789.01",
+      "planeta": true,
+      "periodo": 5.4470648,
+      "data": "2026-08",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 300810086,
+      "toi": "385.01",
+      "planeta": false,
+      "periodo": 0.6680063,
+      "data": "2026-08-12",
+      "achou": true,
+      "nota": 0.056940960098330204
+    },
+    {
+      "tic": 300871545,
+      "toi": "184.01",
+      "planeta": false,
+      "periodo": 4.8170687,
+      "data": "2026-09-04",
+      "achou": true,
+      "nota": 0.5109296828386531
+    },
+    {
+      "tic": 304130406,
+      "toi": "3278.01",
+      "planeta": true,
+      "periodo": 3.2464257,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.9277576735119049
+    },
+    {
+      "tic": 305943739,
+      "toi": "4498.01",
+      "planeta": false,
+      "periodo": 5.3075286,
+      "data": "2026-09-18",
+      "achou": true,
+      "nota": 0.6404412000679641
+    },
+    {
+      "tic": 308396509,
+      "toi": "2625.01",
+      "planeta": false,
+      "periodo": 2.1481182,
+      "data": "2026-08-14",
+      "achou": true,
+      "nota": 0.044311083352699066
+    },
+    {
+      "tic": 309133240,
+      "toi": "7338.01",
+      "planeta": false,
+      "periodo": 3.3847215,
+      "data": "2026-08-26",
+      "achou": true,
+      "nota": 0.06276236152560241
+    },
+    {
+      "tic": 310537530,
+      "toi": "2896.01",
+      "planeta": false,
+      "periodo": 1.3475728,
+      "data": "2026-12-09",
+      "achou": true,
+      "nota": 0.03575298868227031
+    },
+    {
+      "tic": 313408643,
+      "toi": "3533.01",
+      "planeta": false,
+      "periodo": 4.3167817,
+      "data": "2026-10-26",
+      "achou": true,
+      "nota": 0.6475130024298289
+    },
+    {
+      "tic": 316236118,
+      "toi": "3212.01",
+      "planeta": false,
+      "periodo": 4.1943867,
+      "data": "2026-12-09",
+      "achou": true,
+      "nota": 0.38442793436392947
+    },
+    {
+      "tic": 318022259,
+      "toi": "1730.01",
+      "planeta": true,
+      "periodo": 6.2262315,
+      "data": "2026-02",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 318022259,
+      "toi": "1730.02",
+      "planeta": true,
+      "periodo": 2.1555232,
+      "data": "2026-02",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 318022259,
+      "toi": "1730.03",
+      "planeta": true,
+      "periodo": 12.5739572,
+      "data": "2026-02",
+      "achou": true,
+      "nota": 0.9839896390212891
+    },
+    {
+      "tic": 318828309,
+      "toi": "1960.01",
+      "planeta": false,
+      "periodo": 5.3418199,
+      "data": "2026-12-09",
+      "achou": true,
+      "nota": 0.2242665644271046
+    },
+    {
+      "tic": 324609476,
+      "toi": "5041.01",
+      "planeta": false,
+      "periodo": 0.733892,
+      "data": "2026-08-27",
+      "achou": true,
+      "nota": 0.2867696712412209
+    },
+    {
+      "tic": 327011842,
+      "toi": "1576.01",
+      "planeta": false,
+      "periodo": 0.7840121,
+      "data": "2026-09-02",
+      "achou": true,
+      "nota": 0.037747618436101436
+    },
+    {
+      "tic": 328934980,
+      "toi": "5739.01",
+      "planeta": true,
+      "periodo": 8.4306162,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.7480621357763195
+    },
+    {
+      "tic": 329277372,
+      "toi": "1421.01",
+      "planeta": false,
+      "periodo": 2.8879375,
+      "data": "2026-09-25",
+      "achou": true,
+      "nota": 0.11602317005887079
+    },
+    {
+      "tic": 329864959,
+      "toi": "1385.01",
+      "planeta": false,
+      "periodo": 4.5228781,
+      "data": "2026-09-18",
+      "achou": true,
+      "nota": 0.26904411753395885
+    },
+    {
+      "tic": 329888006,
+      "toi": "1976.01",
+      "planeta": false,
+      "periodo": 7.6943096,
+      "data": "2026-12-09",
+      "achou": true,
+      "nota": 0.2619307128996583
+    },
+    {
+      "tic": 331691841,
+      "toi": "5947.01",
+      "planeta": true,
+      "periodo": 6.9341584,
+      "data": "2026-08",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 334597566,
+      "toi": "6020.01",
+      "planeta": false,
+      "periodo": 9.1098507,
+      "data": "2026-09-25",
+      "achou": true,
+      "nota": 0.6325798577875573
+    },
+    {
+      "tic": 339733013,
+      "toi": "417.01",
+      "planeta": false,
+      "periodo": 5.6215458,
+      "data": "2026-09-04",
+      "achou": true,
+      "nota": 0.026570298055957325
+    },
+    {
+      "tic": 345143460,
+      "toi": "1533.01",
+      "planeta": true,
+      "periodo": 3.6458046,
+      "data": "2026-09",
+      "achou": true,
+      "nota": 0.966405885228129
+    },
+    {
+      "tic": 346418409,
+      "toi": "1423.01",
+      "planeta": false,
+      "periodo": 2.7563941,
+      "data": "2026-09-18",
+      "achou": true,
+      "nota": 0.04486935933297813
+    },
+    {
+      "tic": 349786918,
+      "toi": "2246.01",
+      "planeta": false,
+      "periodo": 2.9663389,
+      "data": "2026-04-28",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 349986198,
+      "toi": "5165.01",
+      "planeta": true,
+      "periodo": 3.577501,
+      "data": "2026-08",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 350033870,
+      "toi": "5177.01",
+      "planeta": true,
+      "periodo": 2.2085904,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.7991534605546582
+    },
+    {
+      "tic": 350043412,
+      "toi": "5131.01",
+      "planeta": false,
+      "periodo": 9.4813433,
+      "data": "2026-12-09",
+      "achou": true,
+      "nota": 0.6426229455833955
+    },
+    {
+      "tic": 354442783,
+      "toi": "3712.01",
+      "planeta": false,
+      "periodo": 1.5224706,
+      "data": "2026-03-15",
+      "achou": true,
+      "nota": 0.17088753719871017
+    },
+    {
+      "tic": 354518617,
+      "toi": "2540.01",
+      "planeta": true,
+      "periodo": 12.7187255,
+      "data": "2026-08",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 355636844,
+      "toi": "146.01",
+      "planeta": false,
+      "periodo": 6.30556,
+      "data": "2026-06-26",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 356919658,
+      "toi": "1863.01",
+      "planeta": false,
+      "periodo": 1.4260766,
+      "data": "2026-09-18",
+      "achou": true,
+      "nota": 0.044640592834417035
+    },
+    {
+      "tic": 362709886,
+      "toi": "4420.01",
+      "planeta": false,
+      "periodo": 4.7259317,
+      "data": "2026-08-27",
+      "achou": true,
+      "nota": 0.28611884872460214
+    },
+    {
+      "tic": 369864738,
+      "toi": "1112.01",
+      "planeta": false,
+      "periodo": 2.7817956,
+      "data": "2026-07-15",
+      "achou": true,
+      "nota": 0.021551585936098315
+    },
+    {
+      "tic": 372264750,
+      "toi": "1355.01",
+      "planeta": true,
+      "periodo": 2.1702725,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.4858854269904825
+    },
+    {
+      "tic": 372913430,
+      "toi": "861.01",
+      "planeta": false,
+      "periodo": 6.7391601,
+      "data": "2026-03-11",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 374200604,
+      "toi": "4838.01",
+      "planeta": false,
+      "periodo": 0.760019,
+      "data": "2026-02-25",
+      "achou": true,
+      "nota": 0.020419178779603718
+    },
+    {
+      "tic": 375059587,
+      "toi": "786.01",
+      "planeta": true,
+      "periodo": 12.6694002,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.9351893679346434
+    },
+    {
+      "tic": 375850439,
+      "toi": "2051.01",
+      "planeta": false,
+      "periodo": 1.1633325,
+      "data": "2026-12-09",
+      "achou": true,
+      "nota": 0.030407093800375422
+    },
+    {
+      "tic": 376353509,
+      "toi": "1648.01",
+      "planeta": true,
+      "periodo": 7.3315684,
+      "data": "2026-07",
+      "achou": true,
+      "nota": 0.9835684474923267
+    },
+    {
+      "tic": 378291076,
+      "toi": "1620.01",
+      "planeta": false,
+      "periodo": 1.5982014,
+      "data": "2026-12-09",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 381714186,
+      "toi": "1839.01",
+      "planeta": true,
+      "periodo": 1.4238067,
+      "data": "2026-05",
+      "achou": true,
+      "nota": 0.39676945197145047
+    },
+    {
+      "tic": 382474101,
+      "toi": "349.01",
+      "planeta": false,
+      "periodo": 2.6520851,
+      "data": "2026-02-25",
+      "achou": true,
+      "nota": 0.19108398825595993
+    },
+    {
+      "tic": 383806208,
+      "toi": "3014.01",
+      "planeta": false,
+      "periodo": 1.7946783,
+      "data": "2026-12-09",
+      "achou": true,
+      "nota": 0.014365881652187096
+    },
+    {
+      "tic": 384888319,
+      "toi": "4529.01",
+      "planeta": true,
+      "periodo": 5.8795752,
+      "data": "2026-03",
+      "achou": true,
+      "nota": 0.9724120209505716
+    },
+    {
+      "tic": 391821647,
+      "toi": "708.01",
+      "planeta": false,
+      "periodo": 1.995837,
+      "data": "2026-04-15",
+      "achou": true,
+      "nota": 0.3391820117228801
+    },
+    {
+      "tic": 394657039,
+      "toi": "159.01",
+      "planeta": true,
+      "periodo": 3.7628372,
+      "data": "2026-07",
+      "achou": true,
+      "nota": 0.9398276942883088
+    },
+    {
+      "tic": 395514100,
+      "toi": "3137.01",
+      "planeta": false,
+      "periodo": 1.8823821,
+      "data": "2026-08-14",
+      "achou": true,
+      "nota": 0.02733670770830477
+    },
+    {
+      "tic": 400515645,
+      "toi": "5443.01",
+      "planeta": false,
+      "periodo": 1.6757659,
+      "data": "2026-10-23",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 403693875,
+      "toi": "528.01",
+      "planeta": false,
+      "periodo": 3.5248693,
+      "data": "2026-03-05",
+      "achou": true,
+      "nota": 0.8371661203876901
+    },
+    {
+      "tic": 404610583,
+      "toi": "5966.01",
+      "planeta": false,
+      "periodo": 3.5382324,
+      "data": "2026-09-18",
+      "achou": true,
+      "nota": 0.889202927172852
+    },
+    {
+      "tic": 405904232,
+      "toi": "1312.01",
+      "planeta": false,
+      "periodo": 11.0765081,
+      "data": "2026-09-02",
+      "achou": true,
+      "nota": 0.7218165399594788
+    },
+    {
+      "tic": 406941612,
+      "toi": "912.01",
+      "planeta": true,
+      "periodo": 4.6780659,
+      "data": "2026-01",
+      "achou": true,
+      "nota": 0.9881668281342852
+    },
+    {
+      "tic": 408416746,
+      "toi": "4324.01",
+      "planeta": true,
+      "periodo": 6.2509468,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.6560542135079499
+    },
+    {
+      "tic": 418133917,
+      "toi": "3991.01",
+      "planeta": false,
+      "periodo": 2.2774846,
+      "data": "2026-09-03",
+      "achou": true,
+      "nota": 0.10868165138744981
+    },
+    {
+      "tic": 418959198,
+      "toi": "1424.01",
+      "planeta": false,
+      "periodo": 4.8962769,
+      "data": "2026-09-25",
+      "achou": true,
+      "nota": 0.7943764508174675
+    },
+    {
+      "tic": 420108587,
+      "toi": "4164.01",
+      "planeta": false,
+      "periodo": 3.522843,
+      "data": "2026-09-04",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 420112587,
+      "toi": "1760.01",
+      "planeta": false,
+      "periodo": 11.0618987,
+      "data": "2026-09-18",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 424196109,
+      "toi": "5007.01",
+      "planeta": true,
+      "periodo": 2.5432595,
+      "data": "2026-04",
+      "achou": true,
+      "nota": 0.23529495755187763
+    },
+    {
+      "tic": 426032475,
+      "toi": "6729.01",
+      "planeta": true,
+      "periodo": 7.837455,
+      "data": "2026-08",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 426032475,
+      "toi": "6729.02",
+      "planeta": true,
+      "periodo": 3.8638303,
+      "data": "2026-08",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 431810418,
+      "toi": "5968.02",
+      "planeta": true,
+      "periodo": 9.2152386,
+      "data": "2026-08",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 432008938,
+      "toi": "643.01",
+      "planeta": false,
+      "periodo": 9.653456,
+      "data": "2026-04-15",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 436764867,
+      "toi": "5958.01",
+      "planeta": true,
+      "periodo": 2.3062125,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.9613267088587338
+    },
+    {
+      "tic": 441763252,
+      "toi": "4468.01",
+      "planeta": true,
+      "periodo": 2.7708487,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.987493140913007
+    },
+    {
+      "tic": 441763252,
+      "toi": "4468.02",
+      "planeta": true,
+      "periodo": 7.0138694,
+      "data": "2026-08",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 445496795,
+      "toi": "3644.01",
+      "planeta": false,
+      "periodo": 1.831733,
+      "data": "2026-09-09",
+      "achou": true,
+      "nota": 0.022971611911207772
+    },
+    {
+      "tic": 445822015,
+      "toi": "689.01",
+      "planeta": false,
+      "periodo": 1.66402,
+      "data": "2026-04-15",
+      "achou": true,
+      "nota": 0.03454665296163163
+    },
+    {
+      "tic": 449050247,
+      "toi": "951.01",
+      "planeta": false,
+      "periodo": 2.9683937,
+      "data": "2026-11-13",
+      "achou": true,
+      "nota": 0.4969613641758011
+    },
+    {
+      "tic": 451645081,
+      "toi": "783.01",
+      "planeta": true,
+      "periodo": 8.1125147,
+      "data": "2026-08",
+      "achou": true,
+      "nota": 0.9698725133473062
+    },
+    {
+      "tic": 454038613,
+      "toi": "4340.01",
+      "planeta": false,
+      "periodo": 2.6680587,
+      "data": "2026-11-11",
+      "achou": true,
+      "nota": 0.016618259317433895
+    },
+    {
+      "tic": 458856474,
+      "toi": "1978.01",
+      "planeta": false,
+      "periodo": 6.081043,
+      "data": "2026-02-18",
+      "achou": true,
+      "nota": 0.020672877363284315
+    },
+    {
+      "tic": 462072242,
+      "toi": "2960.01",
+      "planeta": false,
+      "periodo": 2.0916623,
+      "data": "2026-12-09",
+      "achou": true,
+      "nota": 0.23840331538233536
+    },
+    {
+      "tic": 463754499,
+      "toi": "4874.01",
+      "planeta": false,
+      "periodo": 2.2866856,
+      "data": "2026-11-11",
+      "achou": true,
+      "nota": 0.08251018450175038
+    },
+    {
+      "tic": 464326872,
+      "toi": "2955.01",
+      "planeta": false,
+      "periodo": 0.5542332,
+      "data": "2026-12-09",
+      "achou": true,
+      "nota": 0.016544109631295992
+    },
+    {
+      "tic": 466113537,
+      "toi": "1954.01",
+      "planeta": false,
+      "periodo": 4.9064175,
+      "data": "2026-12-09",
+      "achou": false,
+      "nota": null
+    },
+    {
+      "tic": 468472950,
+      "toi": "1395.01",
+      "planeta": false,
+      "periodo": 0.9872436,
+      "data": "2026-09-18",
+      "achou": true,
+      "nota": 0.018002017366998285
+    }
+  ]
+}

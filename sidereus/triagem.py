@@ -133,6 +133,7 @@ def triar(bruta, sinal, mistura=1.0):
     suspeita = sigma2 if np.isfinite(razao2) and razao2 > 0.1 else (0.0 if np.isfinite(sigma2) else np.nan)
     testes = [
         _acima("sinal", "A queda é mais forte que o ruído?", sn, 7.1, "sinal/ruído"),
+        _acima("destaque", "O período se destaca de todos os outros testados?", sinal.destaque, 6.0, "vezes o fundo"),
         _acima("repeticao", "A queda foi vista pelo menos três vezes?", float(len(itens)), 3, "quedas"),
         _abaixo("pares_impares", "As quedas têm todas a mesma profundidade?", pares_e_impares(itens), 4.0),
         _abaixo("segunda_queda", "Falta uma segunda queda no resto da órbita?", suspeita, 7.0),
