@@ -24,9 +24,8 @@ def _numero(v):
 def buscar(ra, dec):
     linhas = perguntar(
         "gaia",
-        f"""SELECT g.ra, g.dec, g.phot_rp_mean_mag, g.phot_g_mean_mag, g.ruwe, g.rv_amplitude_robust, g.non_single_star, b.frequency, g.parallax, g.bp_rp
-        FROM gaiadr3.gaia_source AS g LEFT OUTER JOIN gaiadr3.vari_eclipsing_binary AS b ON g.source_id = b.source_id
-        WHERE CONTAINS(POINT('ICRS', g.ra, g.dec), CIRCLE('ICRS', {ra}, {dec}, {RAIO / 3600})) = 1""",
+        f"""SELECT source_id, ra, dec, phot_rp_mean_mag, phot_g_mean_mag, ruwe, rv_amplitude_robust, non_single_star, parallax, bp_rp
+        FROM gaiadr3.gaia_source WHERE CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra}, {dec}, {RAIO / 3600})) = 1""",
     )
     saida = []
     for x in linhas:
@@ -35,8 +34,18 @@ def buscar(ra, dec):
             continue
         leste = (_numero(x["ra"]) - ra) * np.cos(np.radians(dec)) * 3600 / PIXEL
         norte = (_numero(x["dec"]) - dec) * 3600 / PIXEL
-        resto = [_numero(x[c]) for c in ("ruwe", "rv_amplitude_robust", "non_single_star", "frequency", "parallax", "bp_rp")]
-        saida.append([None if v is None else round(v, 5) for v in (leste, norte, brilho, *resto)])
+        ruwe, velocidade, dupla, paralaxe, cor = (_numero(x[c]) for c in ("ruwe", "rv_amplitude_robust", "non_single_star", "parallax", "bp_rp"))
+        numeros = [None if v is None else round(v, 5) for v in (leste, norte, brilho, ruwe, velocidade, dupla, None, paralaxe, cor)]
+        saida.append([x["source_id"], numeros])
+    return saida
+
+
+def ritmos(codigos, quantos=400):
+    saida = {}
+    for i in range(0, len(codigos), quantos):
+        lista = ",".join(codigos[i : i + quantos])
+        for x in perguntar("gaia", f"SELECT source_id, frequency FROM gaiadr3.vari_eclipsing_binary WHERE source_id IN ({lista})", corpo=True):
+            saida[x["source_id"]] = _numero(x["frequency"])
     return saida
 
 
@@ -58,14 +67,18 @@ def guardar(estrelas, caminho=ARQUIVO, trabalhadores=6):
             print(e["tic"], "sem resposta do Gaia:", str(erro)[:120], flush=True)
             return e["tic"], None
 
+    novas = {}
     for quantos in (trabalhadores, 3, 2):
-        faltam = [e for e in faltam if e["tic"] not in tudo]
+        faltam = [e for e in faltam if e["tic"] not in novas]
         with ThreadPoolExecutor(quantos) as grupo:
             for n, (tic, achadas) in enumerate(grupo.map(uma, faltam), 1):
                 if achadas is not None:
-                    tudo[tic] = achadas
+                    novas[tic] = achadas
                 if n % 200 == 0:
                     print(n, "de", len(faltam), flush=True)
+    duplas = ritmos(sorted({codigo for estrela in novas.values() for codigo, _ in estrela}))
+    for tic, achadas in novas.items():
+        tudo[tic] = [[*v[:6], duplas.get(codigo), *v[7:]] for codigo, v in achadas]
     Path(caminho).parent.mkdir(parents=True, exist_ok=True)
     with gzip.GzipFile(caminho, "wb", mtime=0) as saida:
         saida.write(json.dumps(tudo, separators=(",", ":")).encode())

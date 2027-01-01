@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 
 import numpy as np
 
-from sidereus import varredura, vigilia
+from sidereus import varredura, vigilia, vizinhas
 from sidereus.atributos import VIZINHAS, extrair
 from sidereus.busca import procurar
 from sidereus.injecao import comparar_setores
@@ -140,3 +140,25 @@ def test_peneira_inteira_com_planeta_impostor_e_controle(tmp_path, monkeypatch):
     r = varredura.peneirar([tmp_path / "v.gz"], tmp_path, None)
     assert r["funil"]["aprovadas_na_fisica"] == 1 and r["funil"]["voltaram_em_dados_novos"] == 1
     assert r["controle"]["voltaram_em_dados_novos"] == 1 and r["candidatos"][0]["tic"] == 100
+
+
+def test_consulta_ao_gaia_junta_as_duas_tabelas(tmp_path, monkeypatch):
+    estrela = {
+        "source_id": "7",
+        "ra": "84.3",
+        "dec": "-80.5",
+        "phot_rp_mean_mag": "10",
+        "phot_g_mean_mag": "10.4",
+        "ruwe": "1",
+        "rv_amplitude_robust": "",
+        "non_single_star": "0",
+        "parallax": "5",
+        "bp_rp": "0.8",
+    }
+
+    def perguntar(servico, adql, corpo=False):
+        return [{"source_id": "7", "frequency": "0.25"}] if "eclipsing" in adql else [estrela]
+
+    monkeypatch.setattr(vizinhas, "perguntar", perguntar)
+    r = vizinhas.guardar([{"tic": 9, "ra": 84.3, "dec": -80.5}], tmp_path / "v.gz")
+    assert r[9] == [[0.0, 0.0, 10.0, 1.0, None, 0.0, 0.25, 5.0, 0.8]] == vizinhas.ler(tmp_path / "v.gz")[9]
