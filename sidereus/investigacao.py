@@ -2,7 +2,7 @@ import numpy as np
 
 from .busca import medir, procurar
 from .curva import agrupar, dentro, juntar, ler, limpar
-from .fontes import SemAcesso, arquivos_do_setor, baixar_estrela, perguntar
+from .fontes import INDICE, SemAcesso, arquivos_do_setor, baixar_estrela, perguntar
 from .triagem import nota_fisica, triar
 
 PIXEL = 21.0
@@ -61,7 +61,8 @@ def dobrada(limpa, sinal, caixas=80, largura=2.5):
     return saida
 
 
-def investigar(tic, pasta, origem, setores=range(1, 97), quantos=8):
+def investigar(tic, pasta, origem, setores=None, quantos=8):
+    setores = setores or sorted(int(c.stem) for c in INDICE.glob("*.npz"))
     vistos = setores_da_estrela(tic, setores, pasta, origem)
     usados = vistos[:quantos]
     curvas = [ler(a) for a in baixar_estrela(tic, usados, pasta, origem)]
