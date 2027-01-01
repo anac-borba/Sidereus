@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>O Céu, Sidereus</title>
+<meta name="description" content="O céu com as estrelas que têm planetas.">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<script type="module" src="ceu.js"></script>
+</head>
+<body class="operacoes">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><a class="marca" href="index.html">Sidereus</a><nav aria-label="Principal"><a href="index.html">Início</a><a href="ache.html">Ache um Planeta</a><a href="ceu.html" aria-current="page">O Céu</a><a href="catalogo.html">Catálogo</a><a href="provas.html">Provas</a><a href="previsoes.html">Previsões</a></nav></header>
+<div class="mesa"><main class="visor" id="conteudo"><div class="barra"><label class="fora" for="busca">Buscar estrela</label><input type="search" id="busca" list="nomes" placeholder="Nome da estrela" autocomplete="off"><datalist id="nomes"></datalist>
+<button type="button" data-camada="linhas" aria-pressed="true">Constelações</button><button type="button" data-camada="grade" aria-pressed="true">Grade</button><button type="button" data-camada="zona" aria-pressed="true">Zona do TESS</button><button type="button" data-camada="chao" aria-pressed="true">Horizonte</button></div>
+<div class="ceu"><canvas id="ceu" tabindex="0" role="application" aria-label="Mapa do céu. Use as setas para mover e mais ou menos para aproximar."></canvas></div>
+<div class="barra baixo"><button type="button" id="agora">Agora</button><label class="fora" for="hora">Hora</label><input type="range" id="hora" min="-720" max="720" value="0" step="1"><strong id="relogio"></strong><span>Goiânia, 16,69° S, 49,26° O</span><span id="campo"></span></div></main>
+<aside class="lado" aria-label="Estrela escolhida"><div><h1 id="nome"></h1><p class="sub" id="resumo"></p></div><dl class="dados" id="ficha"></dl>
+<div><h2>O Sistema</h2><canvas id="sistema" height="250" role="img" aria-label="Planetas em volta da estrela"></canvas><p class="miudo" id="escala" style="margin-top:8px"></p></div>
+<div><h2>Planetas</h2><dl class="dados" id="planetas"></dl></div><p class="miudo" id="fonte" style="margin-top:auto"></p></aside></div>
+
+</body>
+</html>

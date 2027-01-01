@@ -1,0 +1,97 @@
+import { lerFits, simular } from './luz.js';
+import { duracao, numero } from './mundos.js';
+const por = (id) => document.getElementById(id);
+const estrelas = [
+  { nome: 'Estrela simulada 1', periodo: 3.7, razao: 0.045, semente: 11 },
+  { nome: 'Estrela simulada 2', periodo: 1.274, razao: 0.031, semente: 23 },
+  { nome: 'Estrela simulada 3', periodo: 8.36, razao: 0.04, semente: 37 },
+  { nome: 'Estrela simulada 4', periodo: 5, razao: 0, semente: 41 },
+];
+let curva, resultado = null, trabalho = null, raio = 1, simulada = true;
+
+function medida(id) {
+  const c = por(id);
+  c.dataset.base ??= c.getAttribute('height');
+  const a = Number(c.dataset.base), e = devicePixelRatio || 1, l = c.clientWidth;
+  c.width = l * e; c.height = a * e; c.style.height = `${a}px`;
+  const g = c.getContext('2d');
+  g.scale(e, e); g.font = '15px "Host Grotesk", sans-serif';
+  return { g, l, a };
+}
+const fase = (t, a) => ((t - a.t0 + a.periodo / 2) % a.periodo + a.periodo) % a.periodo - a.periodo / 2;
+function limites(v) { const o = Float64Array.from(v).sort(); return [o[Math.floor(o.length * 0.002)], o[Math.floor(o.length * 0.998)]]; }
+
+function desenharLuz() {
+  const { g, l, a } = medida('luz'), { tempo, fluxo } = curva, achado = resultado?.achado;
+  const [b, t] = limites(fluxo), t0 = tempo[0], t1 = tempo.at(-1), passo = Math.max(1, Math.floor(tempo.length / 9000));
+  const x = (v) => (v - t0) / (t1 - t0) * l, y = (v) => 16 + (1 - (v - b) / (t - b)) * (a - 56);
+  if (achado) { g.fillStyle = '#dfe5ff'; for (let k = Math.ceil((t0 - achado.t0) / achado.periodo); achado.t0 + k * achado.periodo < t1; k++) { const m = Math.max(achado.duracao, (t1 - t0) * 0.004); g.fillRect(x(achado.t0 + k * achado.periodo - m), 0, x(t0 + 2 * m), a - 28); } }
+  for (let i = 0; i < tempo.length; i += passo) {
+    const no = achado && Math.abs(fase(tempo[i], achado)) < achado.duracao / 2;
+    g.fillStyle = no ? '#1f3fff' : '#101114'; const r = no ? 3 : 1.6;
+    g.fillRect(x(tempo[i]), y(fluxo[i]), r, r);
+  }
+  g.fillStyle = '#101114'; g.fillText('dia 0', 0, a - 6); g.textAlign = 'right'; g.fillText(`dia ${numero(t1 - t0)}`, l, a - 6);
+}
+function desenharDetalhes() {
+  const { achado, espectro, limpa } = resultado;
+  { const { g, l, a } = medida('espectro'), { periodos, forca } = espectro, m = Math.max(...forca, 9);
+    const x = (p) => Math.log(p / 0.5) / Math.log(periodos[0] / 0.5) * l, colunas = new Float32Array(Math.ceil(l) + 1);
+    periodos.forEach((p, i) => { const c = Math.round(x(p)); colunas[c] = Math.max(colunas[c], forca[i]); });
+    g.fillStyle = '#101114'; colunas.forEach((v, c) => g.fillRect(c, a - 28 - v / m * (a - 52), 1.2, v / m * (a - 52)));
+    if (achado) { g.fillStyle = '#1f3fff'; const c = x(achado.periodo); g.fillRect(c - 2, 14, 4, a - 42); g.textAlign = c > l / 2 ? 'right' : 'left'; g.font = '600 16px "Host Grotesk", sans-serif'; g.fillText(duracao(achado.periodo), c + (c > l / 2 ? -10 : 10), 28); }
+    g.font = '15px "Host Grotesk", sans-serif'; g.fillStyle = '#101114'; g.textAlign = 'left'; g.fillText('12 horas', 0, a - 6); g.textAlign = 'right'; g.fillText(duracao(periodos[0]), l, a - 6); }
+  if (!achado) return;
+  const { g, l, a } = medida('dobra'), faixa = Math.min(achado.duracao * 2.5, achado.periodo / 2), d = achado.queda;
+  const y = (v) => 24 + (1 - v) / d * (a - 110) + 22, soma = new Float64Array(60), conta = new Float64Array(60);
+  g.fillStyle = '#9aa1b4';
+  limpa.tempo.forEach((t, i) => { const f = fase(t, achado); if (Math.abs(f) > faixa) return; const p = (f + faixa) / (2 * faixa); g.fillRect(p * l, y(limpa.fluxo[i]), 2, 2); const k = Math.min(59, Math.floor(p * 60)); soma[k] += limpa.fluxo[i]; conta[k]++; });
+  g.fillStyle = '#1f3fff'; soma.forEach((s, k) => { if (conta[k]) { g.beginPath(); g.arc((k + 0.5) / 60 * l, y(s / conta[k]), 4, 0, 7); g.fill(); } });
+  g.fillStyle = '#101114'; g.fillText(`${numero(-faixa * 24, 1)} h`, 0, a - 6); g.textAlign = 'right'; g.fillText(`${numero(faixa * 24, 1)} h`, l, a - 6);
+}
+function mostrar() {
+  desenharLuz();
+  const a = resultado?.achado;
+  for (const id of ['detalhes', 'ressalva']) por(id).hidden = !resultado;
+  por('achado').hidden = !a;
+  por('dobra').parentElement.hidden = !a;
+  if (!resultado) return;
+  desenharDetalhes();
+  por('titulo').textContent = a ? `A Luz Cai a Cada ${duracao(a.periodo)}.` : 'Nada Aqui. E Tudo Bem.';
+  por('aviso').textContent = a ? '' : 'Nenhuma queda se repete com força suficiente. A maioria das estrelas termina assim.';
+  if (a) por('achado').innerHTML = [['Período', `${numero(a.periodo, 3)} dias`], ['A Luz Cai', `${numero(a.queda * 100, 3)}%`], ['Tamanho', `${numero(Math.sqrt(a.queda) * raio / 0.0091577, 1)} Terras`], ['Quedas Vistas', numero(a.quedas)], ['Força do Sinal', `${numero(a.forca)} vezes o ruído`]].map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('');
+}
+function abrir(nova, origem, r) {
+  trabalho?.terminate(); trabalho = null;
+  curva = nova; resultado = null; raio = r ?? 1;
+  por('procurar').disabled = false; por('procurar').textContent = 'Procurar'; por('aviso').textContent = '';
+  por('titulo').textContent = simulada ? 'Tem um Planeta Escondido Nesta Luz?' : 'Uma Estrela de Verdade.';
+  por('origem').textContent = origem;
+  mostrar();
+}
+function escolher() {
+  const e = estrelas[por('estrela').value]; simulada = true;
+  abrir(simular(e), 'Luz criada por computador, com o mesmo formato e ruído de um mês do TESS. Para uma estrela real, abra um arquivo de curva de luz (lc.fits) do telescópio.');
+}
+estrelas.forEach((e, i) => por('estrela').add(new Option(e.nome, i)));
+por('estrela').onchange = escolher;
+por('procurar').onclick = () => {
+  por('procurar').disabled = true;
+  trabalho = new Worker('trabalho.js', { type: 'module' });
+  trabalho.onmessage = ({ data }) => {
+    if (data.parte !== undefined) { por('procurar').textContent = `Procurando, ${Math.round(data.parte * 100)}%`; return; }
+    resultado = data; trabalho.terminate(); trabalho = null;
+    por('procurar').disabled = false; por('procurar').textContent = 'Procurar'; mostrar();
+  };
+  trabalho.onerror = () => { por('procurar').disabled = false; por('procurar').textContent = 'Procurar'; por('aviso').textContent = 'A busca parou. Tente de novo.'; };
+  trabalho.postMessage(curva);
+};
+por('arquivo').onchange = async ({ target }) => {
+  const [arquivo] = target.files;
+  if (!arquivo) return;
+  try { const c = lerFits(await arquivo.arrayBuffer()); simulada = false; abrir(c, `TIC ${c.tic}, setor ${c.setor}. O arquivo não sai do seu computador.${c.raio ? '' : ' O tamanho da estrela não está no arquivo, então usamos o do Sol.'}`, c.raio); }
+  catch (erro) { por('aviso').textContent = `Não consegui ler este arquivo: ${erro.message}.`; }
+  target.value = '';
+};
+addEventListener('resize', mostrar);
+document.fonts.ready.then(escolher);

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Sidereus, procurando planetas em outras estrelas</title>
+<meta name="description" content="O Sidereus lê a luz das estrelas observadas pelo TESS e procura planetas.">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<script type="module" src="inicio.js"></script>
+</head>
+<body class="">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="inicio" id="pagina" style="background-color:#f0642f;--estrela:#ffb585">
+<div class="sol" aria-hidden="true"><div class="planeta" id="planeta" style="width:27px;height:27px"></div></div>
+<header class="topo"><a class="marca" href="index.html">Sidereus</a><nav aria-label="Principal"><a href="index.html" aria-current="page">Início</a><a href="ache.html">Ache um Planeta</a><a href="ceu.html">O Céu</a><a href="catalogo.html">Catálogo</a><a href="provas.html">Provas</a><a href="previsoes.html">Previsões</a></nav></header>
+<main id="conteudo">
+<h1 class="grande">O Ponto Preto<br>É um Planeta.</h1>
+<p class="lide" style="max-width:460px">Quando ele passa na frente da estrela, a luz cai <strong id="queda">0,05%</strong>. O Sidereus lê a luz das estrelas e procura essa queda.</p>
+<div class="vazio"></div>
+<div class="linha"><dl class="ficha"><div><dt>Planeta</dt><dd id="nome">TOI-700 d</dd></div><div><dt>Temperatura da Estrela</dt><dd id="temp">3.460 K</dd></div><div><dt>Um Ano Dura</dt><dd id="ano">37 dias</dd></div></dl>
+<a class="acao" href="ache.html">Procurar um Planeta</a></div>
+<div class="trocar" role="group" aria-label="Trocar de estrela" id="trocar"></div>
+<p class="nota">Estrela e planeta em escala real, com medidas publicadas. A cor da página vem da temperatura da estrela.</p>
+<p class="inspira">Inspirado no ExoMiner++, a inteligência artificial do Centro Ames, da NASA. Feito com os dados abertos do telescópio TESS.</p>
+<p class="nota" style="margin-top:8px">Projeto independente, sem vínculo com a NASA. <a href="https://github.com/anac-borba/Sidereus">Código no GitHub</a>.</p>
+</main></div>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Catálogo, Sidereus</title>
+<meta name="description" content="Planetas acompanhados pelo Sidereus.">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<script type="module" src="catalogo.js"></script>
+</head>
+<body class="atlas">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><a class="marca" href="index.html">Sidereus</a><nav aria-label="Principal"><a href="index.html">Início</a><a href="ache.html">Ache um Planeta</a><a href="ceu.html">O Céu</a><a href="catalogo.html" aria-current="page">Catálogo</a><a href="provas.html">Provas</a><a href="previsoes.html">Previsões</a></nav></header>
+<main id="conteudo"><div style="flex:1 1 400px;min-width:0"><h1>Um Atlas de <em>Mundos</em> Que Ninguém Vê</h1><p class="lide" style="max-width:460px;font-weight:400">Cada marca é uma estrela que perde luz em intervalos iguais, porque um planeta passa na frente dela.</p>
+<table><thead><tr><th scope="col">Planeta</th><th scope="col">Um Ano Dura</th><th scope="col">Tamanho</th></tr></thead><tbody id="tabela"></tbody></table><p class="nota">Tamanho em raios da Terra. Valores publicados por outros pesquisadores. As medidas do Sidereus entram quando a prova do reencontro passar.</p></div>
+<figure style="flex:1 1 480px;min-width:0"><svg id="mapa" viewBox="-330 -330 660 660" role="img" aria-label="Mapa do céu do sul com os planetas marcados"></svg><figcaption class="nota" style="text-align:center">Céu do sul, com o polo no centro. As posições são reais.</figcaption></figure></main>
+<footer class="fim"><p>Inspirado no ExoMiner++, a inteligência artificial do Centro Ames, da NASA. Feito com os dados abertos do telescópio TESS.</p><p>Projeto independente, sem vínculo com a NASA. <a href="https://github.com/anac-borba/Sidereus">Código no GitHub</a>.</p></footer>
+</body>
+</html>

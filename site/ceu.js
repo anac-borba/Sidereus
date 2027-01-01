@@ -1,0 +1,145 @@
+import { corDaEstrela, duracao, mundos, numero } from './mundos.js';
+const por = (id) => document.getElementById(id), R = Math.PI / 180;
+const dados = await (await fetch('dados/ceu.json')).json();
+const LAT = -16.69 * R, LON = -49.26, tela = por('ceu'), g = tela.getContext('2d');
+const camada = { linhas: true, grade: true, zona: true, chao: true };
+const vetor = (ra, dec) => [Math.cos(dec * R) * Math.cos(ra * R), Math.cos(dec * R) * Math.sin(ra * R), Math.sin(dec * R)];
+const estrelas = [];
+for (let i = 0; i < dados.estrelas.length; i += 4) { const [ra, dec, m, b] = dados.estrelas.slice(i, i + 4); estrelas.push({ v: vetor(ra, dec), m, cor: b < 0.1 ? '#b4ceff' : b < 0.6 ? '#fff' : b < 1.1 ? '#ffebc4' : '#ffc48f' }); }
+const PT = { Sirius: 'Sírius', Arcturus: 'Arcturo', 'Rigil Kentaurus': 'Alfa Centauri', Procyon: 'Prócion', Betelgeuse: 'Betelgeuse', Spica: 'Espiga', Antares: 'Antares', Hadar: 'Hadar' };
+const nomes = dados.nomes.map(([n, ra, dec]) => ({ nome: PT[n] ?? n, ra, dec, v: vetor(ra, dec) }));
+const lista = (l) => l.map((s) => s.map(([ra, dec]) => vetor(ra, dec)));
+const linhas = lista(dados.linhas), via = lista(dados.via), constelacoes = dados.constelacoes.map(([n, ra, dec]) => ({ n, v: vetor(ra, dec) }));
+const grade = [];
+for (let ra = 0; ra < 360; ra += 30) grade.push(Array.from({ length: 41 }, (_, i) => vetor(ra, -80 + i * 4)));
+for (let dec = -80; dec <= 80; dec += 20) grade.push(Array.from({ length: 91 }, (_, i) => vetor(i * 4, dec)));
+const zona = Array.from({ length: 73 }, (_, i) => {
+  const d0 = -66.56 * R, r = 12 * R, t = i * 5 * R, de = Math.asin(Math.sin(d0) * Math.cos(r) + Math.cos(d0) * Math.sin(r) * Math.cos(t));
+  return vetor(90 + Math.atan2(Math.sin(t) * Math.sin(r) * Math.cos(d0), Math.cos(r) - Math.sin(d0) * Math.sin(de)) / R, de / R);
+});
+for (const m of mundos) m.v = vetor(m.ra, m.dec);
+let base = Date.now(), minutos = 0, aoVivo = true, olhar = { alt: 40 * R, az: 180 * R }, campo = 90, escolhida = mundos[0], larg = 0, alto = 0, M, E, voo = null, marcado = false;
+const instante = () => (aoVivo ? Date.now() : base) + minutos * 60000;
+
+function girar() {
+  const dj = instante() / 86400000 + 2440587.5, lst = (((280.46061837 + 360.98564736629 * (dj - 2451545) + LON) % 360) + 360) % 360 * R;
+  const cl = Math.cos(lst), sl = Math.sin(lst), sf = Math.sin(LAT), cf = Math.cos(LAT);
+  const norte = [-sf * cl, -sf * sl, cf], leste = [-sl, cl, 0], cima = [cf * cl, cf * sl, sf];
+  const ca = Math.cos(olhar.alt), sa = Math.sin(olhar.alt), cz = Math.cos(olhar.az), sz = Math.sin(olhar.az);
+  const mistura = (a, b, c) => [0, 1, 2].map((i) => a * norte[i] + b * leste[i] + c * cima[i]);
+  M = { frente: mistura(ca * cz, ca * sz, sa), direita: mistura(-sz, cz, 0), topo: mistura(-sa * cz, -sa * sz, ca), norte, leste, cima };
+  E = Math.max(larg, alto) / 2 / (2 * Math.tan(campo * R / 4));
+}
+const ponto = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+function proj(v) { const c = ponto(v, M.frente); if (c < -0.5) return null; const k = 2 * E / (1 + c); return [larg / 2 + k * ponto(v, M.direita), alto / 2 - k * ponto(v, M.topo)]; }
+const visivel = (p, m = 20) => p && p[0] > -m && p[0] < larg + m && p[1] > -m && p[1] < alto + m;
+const altura = (v) => Math.asin(Math.max(-1, Math.min(1, ponto(v, M.cima)))) / R;
+function tracar(pontos) { let on = false, ant; for (const v of pontos) { const p = proj(v); if (!p || (ant && Math.hypot(p[0] - ant[0], p[1] - ant[1]) > larg)) { on = false; ant = p; continue; } if (on) g.lineTo(...p); else g.moveTo(...p); on = true; ant = p; } }
+let ocupado = [];
+function texto(t, x, y, cor, fonte, lado = 'left') {
+  g.font = fonte; g.textAlign = lado;
+  const w = g.measureText(t).width, x0 = lado === 'center' ? x - w / 2 : x, c = [x0 - 4, y - 15, x0 + w + 4, y + 5];
+  if (c[2] > larg || ocupado.some((o) => c[0] < o[2] && c[2] > o[0] && c[1] < o[3] && c[3] > o[1])) return;
+  ocupado.push(c); g.lineWidth = 4; g.strokeStyle = '#050810'; g.strokeText(t, x, y); g.fillStyle = cor; g.fillText(t, x, y);
+}
+
+function pintar() {
+  marcado = false; ocupado = []; girar(); const acima = (v) => !camada.chao || ponto(v, M.cima) > 0; g.clearRect(0, 0, larg, alto); g.lineJoin = 'round';
+  g.fillStyle = 'rgba(120,150,205,.10)';
+  for (const a of via) { g.beginPath(); tracar(a); g.fill(); }
+  if (camada.grade) { g.strokeStyle = '#1e2c46'; g.lineWidth = 1; g.beginPath(); grade.forEach(tracar); g.stroke(); }
+  if (camada.linhas) { g.strokeStyle = '#4a628b'; g.lineWidth = 1.1; g.beginPath(); linhas.forEach(tracar); g.stroke(); }
+  if (camada.zona) { g.beginPath(); tracar(zona); g.fillStyle = 'rgba(255,138,76,.07)'; g.fill(); g.strokeStyle = '#ff8a4c'; g.lineWidth = 1.5; g.setLineDash([7, 6]); g.stroke(); g.setLineDash([]); }
+  const limite = 7 - Math.log2(campo / 20) * 0.45, zoom = Math.min(1.7, (90 / campo) ** 0.25);
+  for (const e of estrelas) {
+    if (e.m > limite) break;
+    const p = proj(e.v); if (!visivel(p)) continue;
+    const r = Math.max(0.6, (4.1 - 0.66 * e.m) * zoom);
+    g.globalAlpha = Math.min(1, 1.35 - e.m * 0.13); g.fillStyle = e.cor; g.beginPath(); g.arc(p[0], p[1], r, 0, 7); g.fill();
+  }
+  g.globalAlpha = 1;
+  if (camada.chao) {
+    const borda = []; for (let a = -120; a <= 120; a += 3) { const z = olhar.az + a * R, v = [0, 1, 2].map((i) => Math.cos(z) * M.norte[i] + Math.sin(z) * M.leste[i]), p = proj(v); if (p) borda.push(p); }
+    if (borda.length > 1) {
+      g.beginPath(); borda.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p)));
+      const u = borda.at(-1), q = borda[0]; g.lineTo(u[0] + larg, u[1] + 4 * alto); g.lineTo(q[0] - larg, q[1] + 4 * alto); g.closePath();
+      g.fillStyle = 'rgba(13,21,38,.93)'; g.fill(); g.beginPath(); borda.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.strokeStyle = '#7d93b8'; g.lineWidth = 1.5; g.stroke();
+      for (let a = 0; a < 360; a += 15) { const v = [0, 1, 2].map((i) => Math.cos(a * R) * M.norte[i] + Math.sin(a * R) * M.leste[i]), p = proj(v); if (!visivel(p, -24)) continue; const n = { 0: 'Norte', 90: 'Leste', 180: 'Sul', 270: 'Oeste' }[a]; g.fillStyle = '#c5d1e8'; g.font = `${n ? 750 : 500} 14px Archivo`; g.textAlign = 'center'; g.fillText(n ?? `${a}°`, p[0], p[1] + 24); }
+    }
+  }
+  for (const m of [escolhida, ...mundos.filter((x) => x !== escolhida)]) {
+    const p = proj(m.v); if (!visivel(p)) continue; const e = m === escolhida;
+    g.strokeStyle = e ? '#ff8a4c' : '#ffd34d'; g.lineWidth = e ? 2.5 : 1.8;
+    if (e) { g.beginPath(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { g.moveTo(p[0] + a * 14, p[1] + b * 14); g.lineTo(p[0] + a * 34, p[1] + b * 34); } g.stroke(); g.fillStyle = '#ff8a4c'; g.beginPath(); g.arc(p[0], p[1], 3.5, 0, 7); g.fill(); texto(m.nome, p[0] + 40, p[1] - 10, '#fff', '750 20px Archivo'); }
+    else { g.strokeRect(p[0] - 6, p[1] - 6, 12, 12); texto(m.nome, p[0] + 13, p[1] + 5, '#ffd34d', '600 14px Archivo'); }
+  }
+  for (const n of nomes) { const p = proj(n.v); if (visivel(p, -10) && acima(n.v)) texto(n.nome, p[0] + 10, p[1] + 5, '#d7e0f2', '550 14px Archivo'); }
+  if (camada.linhas) for (const c of constelacoes) { const p = proj(c.v); if (visivel(p, -30) && acima(c.v)) texto(c.n.toUpperCase(), p[0], p[1], '#8499bd', '500 12px Archivo', 'center'); }
+  por('relogio').textContent = new Date(instante()).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+  por('campo').textContent = `Campo de ${numero(campo)}°`;
+  const h = altura(escolhida.v), d = por('altura'); if (d) d.textContent = h > 0 ? `${numero(h)}° acima do horizonte` : 'Abaixo do horizonte';
+}
+const pedir = () => { if (!marcado) { marcado = true; requestAnimationFrame(pintar); } };
+const sexagesimal = (v, u) => { const t = Math.round(Math.abs(v) * 60); return `${v < 0 ? '−' : ''}${String(Math.floor(t / 60)).padStart(2, '0')}${u[0]} ${String(t % 60).padStart(2, '0')}${u[1]}`; };
+const linha = ([a, b, id]) => `<div><dt>${a}</dt><dd${id ? ` id="${id}"` : ''}>${b}</dd></div>`;
+function onde(v) { const n = ponto(v, M.norte), l = ponto(v, M.leste); return { alt: altura(v) * R, az: Math.atan2(l, n) }; }
+function voar(v) {
+  girar(); const para = onde(v), de = { ...olhar }, dz = Math.atan2(Math.sin(para.az - de.az), Math.cos(para.az - de.az)), inicio = performance.now(), tempo = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 900;
+  if (para.alt < 0 && camada.chao) { camada.chao = false; document.querySelector('[data-camada=chao]').setAttribute('aria-pressed', false); }
+  cancelAnimationFrame(voo);
+  const passo = (t) => { const f = Math.min(1, (t - inicio) / tempo), e = f < 0.5 ? 2 * f * f : 1 - 2 * (1 - f) ** 2; olhar = { alt: de.alt + (para.alt - de.alt) * e, az: de.az + dz * e }; pintar(); if (f < 1) voo = requestAnimationFrame(passo); };
+  voo = requestAnimationFrame(passo);
+}
+function escolher(m, mover = true) {
+  escolhida = m; girar(); const n = m.planetas.length;
+  por('nome').textContent = m.nome; por('resumo').textContent = n === 1 ? 'Um planeta que passa na frente dela' : `${['', '', 'Dois', 'Três', 'Quatro'][n]} planetas passam na frente dela`;
+  por('ficha').innerHTML = [['Ascensão reta', sexagesimal(m.ra / 15, ['h', 'm'])], ['Declinação', sexagesimal(m.dec, ['°', '′'])], ['Agora em Goiânia', '', 'altura'], ['Temperatura', `${numero(m.temp)} K`], ['Tamanho', `${numero(m.raio, 2)} do Sol`], ['Distância', `${numero(m.anos)} anos-luz`]].map(linha).join('');
+  por('planetas').innerHTML = m.planetas.map((p) => linha([`${m.nome} ${p.letra}`, `${duracao(p.periodo)}, ${numero(p.raio, 1)} Terras`])).join('');
+  por('fonte').textContent = `Valores publicados por ${m.fonte}. Estrelas do mapa: d3-celestial.`;
+  history.replaceState(null, '', `#${encodeURIComponent(m.nome)}`);
+  if (mover) voar(m.v); else pedir();
+}
+const sis = por('sistema'), s = sis.getContext('2d');
+function sistema(t) {
+  const e = devicePixelRatio || 1, w = sis.clientWidth, h = 250;
+  if (sis.width !== Math.round(w * e)) { sis.width = Math.round(w * e); sis.height = h * e; sis.style.height = `${h}px`; }
+  s.setTransform(e, 0, 0, e, 0, 0); s.clearRect(0, 0, w, h);
+  const maior = Math.max(...escolhida.planetas.map((p) => p.eixo)), k = Math.min(w / 2 - 26, 190) / maior, calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const estrela = Math.max(4, escolhida.raio * 0.00465 * k), rapido = Math.min(...escolhida.planetas.map((p) => p.periodo));
+  const corpos = escolhida.planetas.map((p, i) => { const a = i * 2.4 + 0.9 + (calmo ? 0 : 2 * Math.PI * t / 6000 * rapido / p.periodo); return { p, x: w / 2 + Math.sin(a) * p.eixo * k, y: h / 2 + Math.cos(a) * p.eixo * k * 0.52, frente: Math.cos(a) > 0 }; });
+  s.strokeStyle = '#46597d'; s.lineWidth = 1.2;
+  for (const { p } of corpos) { s.beginPath(); s.ellipse(w / 2, h / 2, p.eixo * k, p.eixo * k * 0.52, 0, 0, 7); s.stroke(); }
+  const planeta = ({ p, x, y }) => { const r = 2.6 + Math.sqrt(p.raio) * 1.9; s.fillStyle = '#9fc0ff'; s.beginPath(); s.arc(x, y, r, 0, 7); s.fill(); s.fillStyle = '#fff'; s.font = '650 14px Archivo'; s.textAlign = 'center'; s.fillText(p.letra, x, y - r - 5); };
+  corpos.filter((c) => !c.frente).forEach(planeta);
+  s.fillStyle = corDaEstrela(escolhida.temp); s.beginPath(); s.arc(w / 2, h / 2, estrela, 0, 7); s.fill();
+  corpos.filter((c) => c.frente).forEach(planeta);
+  por('escala').textContent = estrela > 4 ? 'Estrela e órbitas na mesma escala. Os planetas estão ampliados.' : 'Órbitas em escala. Estrela e planetas estão ampliados.';
+  if (!calmo) requestAnimationFrame(sistema);
+}
+const medir = () => { const e = devicePixelRatio || 1; larg = tela.clientWidth; alto = tela.clientHeight; tela.width = larg * e; tela.height = alto * e; g.setTransform(e, 0, 0, e, 0, 0); pedir(); };
+new ResizeObserver(medir).observe(tela.parentElement);
+const mexer = (dx, dy) => { const f = campo / Math.max(larg, alto) * R; olhar.az -= dx * f / Math.max(0.2, Math.cos(olhar.alt)); olhar.alt = Math.max(-89 * R, Math.min(89 * R, olhar.alt + dy * f)); pedir(); };
+const aproximar = (f) => { campo = Math.max(8, Math.min(150, campo * f)); pedir(); };
+const dedos = new Map(); let andou = 0;
+tela.onpointerdown = (e) => { cancelAnimationFrame(voo); tela.setPointerCapture(e.pointerId); dedos.set(e.pointerId, [e.offsetX, e.offsetY]); andou = 0; };
+tela.onpointermove = (e) => {
+  const antes = dedos.get(e.pointerId); if (!antes) return; const novo = [e.offsetX, e.offsetY];
+  if (dedos.size === 2) { const outro = [...dedos].find(([i]) => i !== e.pointerId)[1], d = (a) => Math.hypot(a[0] - outro[0], a[1] - outro[1]); aproximar(d(antes) / Math.max(1, d(novo))); } else mexer(novo[0] - antes[0], novo[1] - antes[1]);
+  andou += Math.hypot(novo[0] - antes[0], novo[1] - antes[1]); dedos.set(e.pointerId, novo);
+};
+tela.onpointerup = (e) => { dedos.delete(e.pointerId); if (andou > 5) return; const m = mundos.map((x) => ({ x, p: proj(x.v) })).filter((c) => c.p).map((c) => ({ ...c, d: Math.hypot(c.p[0] - e.offsetX, c.p[1] - e.offsetY) })).sort((a, b) => a.d - b.d)[0]; if (m?.d < 26) escolher(m.x); };
+tela.onpointercancel = (e) => dedos.delete(e.pointerId);
+tela.addEventListener('wheel', (e) => { e.preventDefault(); aproximar(Math.exp(e.deltaY * 0.0012)); }, { passive: false });
+tela.onkeydown = (e) => { const a = { ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60] }[e.key]; if (a) mexer(...a); else if (e.key === '+' || e.key === '=') aproximar(0.85); else if (e.key === '-') aproximar(1.18); else return; e.preventDefault(); };
+document.querySelectorAll('[data-camada]').forEach((b) => { b.onclick = () => { camada[b.dataset.camada] = !camada[b.dataset.camada]; b.setAttribute('aria-pressed', camada[b.dataset.camada]); pedir(); }; });
+por('hora').oninput = ({ target }) => { if (aoVivo) base = Date.now(); aoVivo = false; minutos = Number(target.value); pedir(); };
+por('agora').onclick = () => { aoVivo = true; minutos = 0; por('hora').value = 0; pedir(); };
+por('nomes').innerHTML = [...mundos, ...nomes].map((n) => `<option value="${n.nome}">`).join('');
+const simples = (t) => t.normalize('NFD').replace(/[\u0300-\u036f\s-]/g, '').toLowerCase();
+por('busca').onchange = ({ target }) => { const q = simples(target.value); if (!q) return; const m = mundos.find((x) => simples(x.nome).startsWith(q)); if (m) return escolher(m); const n = nomes.find((x) => simples(x.nome).startsWith(q)); if (n) voar(n.v); target.setCustomValidity(n ? '' : 'Não encontrei essa estrela'); target.reportValidity(); };
+por('busca').oninput = ({ target }) => target.setCustomValidity('');
+setInterval(() => aoVivo && pedir(), 1000);
+await document.fonts.ready; medir();
+escolher(mundos.find((m) => m.nome === decodeURIComponent(location.hash.slice(1))) ?? mundos[0], false);
+girar(); olhar = onde(escolhida.v); if (olhar.alt < 25 * R) { camada.chao = olhar.alt > 0; document.querySelector('[data-camada=chao]').setAttribute('aria-pressed', camada.chao); }
+pintar(); requestAnimationFrame(sistema);
