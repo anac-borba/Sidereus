@@ -1,0 +1,1974 @@
+{
+  "feito_em": "2027-01-01T16:09:24+00:00",
+  "versao": "0.1.0",
+  "tic": 163885468,
+  "magnitude": 13.43270016,
+  "temperatura": 3797.0,
+  "raio_estrela": 0.61262101,
+  "ra": 262.862834300363,
+  "dec": -32.5040609509808,
+  "setores": [
+    12,
+    39
+  ],
+  "setores_usados": [
+    12,
+    39
+  ],
+  "catalogos": {
+    "simbad": {
+      "erro": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync?request=doQuery&lang=adql&format=csv&query=SELECT+b.main_id%2C+b.otype%2C+b.sp_type%2C+b.ra%2C+b.dec%2C+b.nbref%2C+DISTANCE%28POINT%28%27ICRS%27%2C+b.ra%2C+b.dec%29%2C+POINT%28%27ICRS%27%2C+262.862834300363%2C+-32.5040609509808%29%29+%2A+3600+AS+segu"
+    },
+    "binarias_do_tess": {
+      "erro": "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync?request=doQuery&lang=adql&format=csv&query=SELECT+%2A+FROM+%22J%2FApJS%2F258%2F16%2Ftess-ebs%22+WHERE+TIC+%3D+163885468: <urlopen error timed out>"
+    },
+    "variaveis": {
+      "erro": "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync?request=doQuery&lang=adql&format=csv&query=SELECT+OID%2C+Name%2C+Type%2C+Period%2C+RAJ2000%2C+DEJ2000+FROM+%22B%2Fvsx%2Fvsx%22+WHERE+CONTAINS%28POINT%28%27ICRS%27%2C+RAJ2000%2C+DEJ2000%29%2C+CIRCLE%28%27ICRS%27%2C+262.862834300363%2C+-32.5040609509"
+    },
+    "gaia": [
+      {
+        "source_id": "4054807881773222016",
+        "ra": "262.86626287905256",
+        "dec": "-32.49369144598219",
+        "phot_g_mean_mag": "11.841985",
+        "parallax": "5.370086311062619",
+        "ruwe": "7.3853717",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "38.75452915434107"
+      },
+      {
+        "source_id": "4054807881750998144",
+        "ra": "262.8660659190661",
+        "dec": "-32.49361955143495",
+        "phot_g_mean_mag": "11.939557",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "38.84856611634417"
+      },
+      {
+        "source_id": "4054807641255044224",
+        "ra": "262.85911548766916",
+        "dec": "-32.50899675420469",
+        "phot_g_mean_mag": "13.417261",
+        "parallax": "0.19738441000842982",
+        "ruwe": "0.9950302",
+        "non_single_star": "0",
+        "radial_velocity": "-74.33864",
+        "rv_amplitude_robust": "6.18692",
+        "segundos": "21.052405717561385"
+      },
+      {
+        "source_id": "4054807641255037312",
+        "ra": "262.86546298702046",
+        "dec": "-32.51282801630546",
+        "phot_g_mean_mag": "13.498549",
+        "parallax": "0.20292590462864",
+        "ruwe": "0.8727782",
+        "non_single_star": "0",
+        "radial_velocity": "-30.622555",
+        "rv_amplitude_robust": "6.7215195",
+        "segundos": "32.55476095035062"
+      },
+      {
+        "source_id": "4054806163786294144",
+        "ra": "262.85850502446124",
+        "dec": "-32.509658756839265",
+        "phot_g_mean_mag": "13.593043",
+        "parallax": "0.8427596971580454",
+        "ruwe": "0.9563666",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "24.05953024348612"
+      },
+      {
+        "source_id": "4054807843093892352",
+        "ra": "262.86291212470917",
+        "dec": "-32.504322603220835",
+        "phot_g_mean_mag": "14.414371",
+        "parallax": "5.522535644333338",
+        "ruwe": "1.0780753",
+        "non_single_star": "0",
+        "radial_velocity": "10.897122",
+        "rv_amplitude_robust": "",
+        "segundos": "0.9711304678839252"
+      },
+      {
+        "source_id": "4054807671310241920",
+        "ra": "262.87508158639645",
+        "dec": "-32.50265718829959",
+        "phot_g_mean_mag": "14.432269",
+        "parallax": "0.4008106580276559",
+        "ruwe": "1.0197439",
+        "non_single_star": "0",
+        "radial_velocity": "5.5409317",
+        "rv_amplitude_robust": "",
+        "segundos": "37.525767755625566"
+      },
+      {
+        "source_id": "4054807843093891584",
+        "ra": "262.85681482169923",
+        "dec": "-32.50272755167754",
+        "phot_g_mean_mag": "15.242247",
+        "parallax": "0.7486475105127334",
+        "ruwe": "3.0916207",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "18.89560098195495"
+      },
+      {
+        "source_id": "4054807843093907712",
+        "ra": "262.8609389148833",
+        "dec": "-32.49567876383729",
+        "phot_g_mean_mag": "17.017214",
+        "parallax": "0.7099233703637673",
+        "ruwe": "0.9706519",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "30.71971715124601"
+      },
+      {
+        "source_id": "4054806159466686080",
+        "ra": "262.8607999970825",
+        "dec": "-32.51544857147537",
+        "phot_g_mean_mag": "17.289167",
+        "parallax": "0.6489051096020734",
+        "ruwe": "0.9867393",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "41.45801895195088"
+      },
+      {
+        "source_id": "4054807636935462272",
+        "ra": "262.8666160565481",
+        "dec": "-32.503554207345886",
+        "phot_g_mean_mag": "17.403116",
+        "parallax": "0.7832758002970923",
+        "ruwe": "1.0410812",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "11.625739010542059"
+      },
+      {
+        "source_id": "4054806369944727552",
+        "ra": "262.85209906363986",
+        "dec": "-32.50874072655635",
+        "phot_g_mean_mag": "17.438828",
+        "parallax": "0.3990845421671707",
+        "ruwe": "0.975291",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "36.688869696695015"
+      },
+      {
+        "source_id": "4054807843093916288",
+        "ra": "262.86758237167794",
+        "dec": "-32.496188204788595",
+        "phot_g_mean_mag": "17.465775",
+        "parallax": "0.314714040212628",
+        "ruwe": "1.051974",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "31.797593809455382"
+      },
+      {
+        "source_id": "4054806369944723712",
+        "ra": "262.85507507586954",
+        "dec": "-32.51206397810906",
+        "phot_g_mean_mag": "17.525888",
+        "parallax": "0.2914979940185767",
+        "ruwe": "1.0444629",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "37.215283132266585"
+      },
+      {
+        "source_id": "4054807843093892608",
+        "ra": "262.8649636865436",
+        "dec": "-32.50290900334601",
+        "phot_g_mean_mag": "17.7048",
+        "parallax": "0.45257505774215806",
+        "ruwe": "0.9899216",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "7.680760149308129"
+      },
+      {
+        "source_id": "4054807636935443840",
+        "ra": "262.86856000326526",
+        "dec": "-32.51047624136068",
+        "phot_g_mean_mag": "17.846243",
+        "parallax": "0.7477563652746462",
+        "ruwe": "0.9732685",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "28.90589451401622"
+      },
+      {
+        "source_id": "4054806369944733568",
+        "ra": "262.8494936831882",
+        "dec": "-32.5025144161708",
+        "phot_g_mean_mag": "17.944582",
+        "parallax": "0.6683396819575705",
+        "ruwe": "0.9906518",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "40.88428407859449"
+      },
+      {
+        "source_id": "4054807636935447296",
+        "ra": "262.8639100358414",
+        "dec": "-32.508879854701064",
+        "phot_g_mean_mag": "17.994831",
+        "parallax": "0.2621640212311572",
+        "ruwe": "0.983172",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "17.65279607564895"
+      },
+      {
+        "source_id": "4054807641255045888",
+        "ra": "262.8695654902428",
+        "dec": "-32.50163932094274",
+        "phot_g_mean_mag": "18.036379",
+        "parallax": "0.3807500498993249",
+        "ruwe": "1.023608",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "22.2184159992458"
+      },
+      {
+        "source_id": "4054807636935445248",
+        "ra": "262.87330723757674",
+        "dec": "-32.51004753799231",
+        "phot_g_mean_mag": "18.148407",
+        "parallax": "0.8359366197183561",
+        "ruwe": "1.128013",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "38.41135671232688"
+      },
+      {
+        "source_id": "4054807641232718080",
+        "ra": "262.8751326817995",
+        "dec": "-32.507429610028495",
+        "phot_g_mean_mag": "18.221323",
+        "parallax": "0.31516694521755445",
+        "ruwe": "1.0907965",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "39.25812062327895"
+      },
+      {
+        "source_id": "4054807675614778112",
+        "ra": "262.87641818429466",
+        "dec": "-32.50465358300505",
+        "phot_g_mean_mag": "18.384089",
+        "parallax": "0.42928640336614865",
+        "ruwe": "0.9925533",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "41.29666191044268"
+      },
+      {
+        "source_id": "4054807843093901184",
+        "ra": "262.85356164718866",
+        "dec": "-32.49768806847063",
+        "phot_g_mean_mag": "18.419271",
+        "parallax": "-0.05336558274788921",
+        "ruwe": "1.0543437",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "36.31761158211433"
+      },
+      {
+        "source_id": "4054807847391230464",
+        "ra": "262.8554273162423",
+        "dec": "-32.50406595291918",
+        "phot_g_mean_mag": "18.447552",
+        "parallax": "0.699059674290289",
+        "ruwe": "0.92047566",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "22.48814442447908"
+      },
+      {
+        "source_id": "4054807843095168256",
+        "ra": "262.86601489125854",
+        "dec": "-32.50180033281122",
+        "phot_g_mean_mag": "18.45996",
+        "parallax": "0.3607467586714406",
+        "ruwe": "0.95204645",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "12.628583162160584"
+      },
+      {
+        "source_id": "4054806159468506624",
+        "ra": "262.8590681911648",
+        "dec": "-32.512231538368404",
+        "phot_g_mean_mag": "18.531658",
+        "parallax": "0.013062095533982507",
+        "ruwe": "0.92671597",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "31.558179732789455"
+      },
+      {
+        "source_id": "4054807881773218432",
+        "ra": "262.8697763247592",
+        "dec": "-32.49426195535162",
+        "phot_g_mean_mag": "18.646263",
+        "parallax": "-0.056448791775924066",
+        "ruwe": "0.9774909",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "41.09367319779656"
+      },
+      {
+        "source_id": "4054807641232716288",
+        "ra": "262.8683053961325",
+        "dec": "-32.511212991878836",
+        "phot_g_mean_mag": "18.703585",
+        "parallax": "0.15286497955536785",
+        "ruwe": "1.1203581",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "30.640126389018327"
+      },
+      {
+        "source_id": "4054807671295208576",
+        "ra": "262.87268356128703",
+        "dec": "-32.498411995715735",
+        "phot_g_mean_mag": "18.760426",
+        "parallax": "0.5142505059912352",
+        "ruwe": "1.3147329",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "36.163685649027514"
+      },
+      {
+        "source_id": "4054806163786289280",
+        "ra": "262.85770591620343",
+        "dec": "-32.51409967027532",
+        "phot_g_mean_mag": "18.840034",
+        "parallax": "-8.3243828130403E-5",
+        "ruwe": "1.251832",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "39.35044841183878"
+      },
+      {
+        "source_id": "4054807641232729088",
+        "ra": "262.8658049908056",
+        "dec": "-32.51073867898846",
+        "phot_g_mean_mag": "18.893026",
+        "parallax": "0.5028694462747746",
+        "ruwe": "1.0031735",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "25.675931545420124"
+      },
+      {
+        "source_id": "4054807843095692544",
+        "ra": "262.85315548614915",
+        "dec": "-32.50083696285763",
+        "phot_g_mean_mag": "18.933727",
+        "parallax": "0.008076556541369294",
+        "ruwe": "0.9829543",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "31.595105154768188"
+      },
+      {
+        "source_id": "4054806163763985920",
+        "ra": "262.8569088547011",
+        "dec": "-32.51427774098338",
+        "phot_g_mean_mag": "18.937872",
+        "parallax": "0.3950919691154823",
+        "ruwe": "0.993898",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "40.94395284058865"
+      },
+      {
+        "source_id": "4054807847391257984",
+        "ra": "262.86481074376985",
+        "dec": "-32.4947577744595",
+        "phot_g_mean_mag": "18.951622",
+        "parallax": "1.229763626908812",
+        "ruwe": "0.9978008",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "34.02480671329445"
+      },
+      {
+        "source_id": "4054807847391226496",
+        "ra": "262.8567007779114",
+        "dec": "-32.50405048154354",
+        "phot_g_mean_mag": "18.96505",
+        "parallax": "0.21584029442838634",
+        "ruwe": "0.94439125",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "18.621855622325192"
+      },
+      {
+        "source_id": "4054807847391241472",
+        "ra": "262.8577519411682",
+        "dec": "-32.50088844984392",
+        "phot_g_mean_mag": "19.091852",
+        "parallax": "0.49573333003341713",
+        "ruwe": "1.0076516",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "19.197532526290054"
+      },
+      {
+        "source_id": "4054807847391267328",
+        "ra": "262.8547059611549",
+        "dec": "-32.49831839252467",
+        "phot_g_mean_mag": "19.210844",
+        "parallax": "0.31884225127418975",
+        "ruwe": "1.0310249",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "32.19371452733577"
+      },
+      {
+        "source_id": "4054807641232754560",
+        "ra": "262.87294682718215",
+        "dec": "-32.50305746558722",
+        "phot_g_mean_mag": "19.224476",
+        "parallax": "1.6601350200016538",
+        "ruwe": "1.6930183",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "30.91433261083047"
+      },
+      {
+        "source_id": "4054806163763981824",
+        "ra": "262.858068230388",
+        "dec": "-32.51435587342798",
+        "phot_g_mean_mag": "19.234844",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "39.786076683262735"
+      },
+      {
+        "source_id": "4054807847391199616",
+        "ra": "262.8599782123072",
+        "dec": "-32.5068871989225",
+        "phot_g_mean_mag": "19.237547",
+        "parallax": "0.44744624008994227",
+        "ruwe": "1.4671636",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "13.368215799938314"
+      },
+      {
+        "source_id": "4054806159472864256",
+        "ra": "262.85751416427405",
+        "dec": "-32.51205061111067",
+        "phot_g_mean_mag": "19.24821",
+        "parallax": "-0.10374899948598787",
+        "ruwe": "1.3887244",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "32.98744403619258"
+      },
+      {
+        "source_id": "4054807641232745600",
+        "ra": "262.8662636547492",
+        "dec": "-32.50806265735062",
+        "phot_g_mean_mag": "19.273449",
+        "parallax": "0.70570275204458",
+        "ruwe": "1.0438288",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "17.774617451040324"
+      },
+      {
+        "source_id": "4054806369922479488",
+        "ra": "262.8542301714268",
+        "dec": "-32.504869467546825",
+        "phot_g_mean_mag": "19.31174",
+        "parallax": "0.49501462892703585",
+        "ruwe": "1.0708672",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "26.284295218799063"
+      },
+      {
+        "source_id": "4054806369922481152",
+        "ra": "262.85325294868795",
+        "dec": "-32.505066823744926",
+        "phot_g_mean_mag": "19.313131",
+        "parallax": "0.00220214514156325",
+        "ruwe": "1.114847",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "29.314030191356224"
+      },
+      {
+        "source_id": "4054807641234382336",
+        "ra": "262.86981315052867",
+        "dec": "-32.50815406171582",
+        "phot_g_mean_mag": "19.361206",
+        "parallax": "-0.12937181082049776",
+        "ruwe": "0.9486732",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "25.80793236903387"
+      },
+      {
+        "source_id": "4054807641234383744",
+        "ra": "262.8673679578076",
+        "dec": "-32.50607892277158",
+        "phot_g_mean_mag": "19.37681",
+        "parallax": "0.5162643485752008",
+        "ruwe": "1.0247244",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "15.563847582224419"
+      },
+      {
+        "source_id": "4054807847391220096",
+        "ra": "262.8692225073147",
+        "dec": "-32.49871540538472",
+        "phot_g_mean_mag": "19.430939",
+        "parallax": "0.4106866317703507",
+        "ruwe": "0.99178374",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "27.322531891907524"
+      },
+      {
+        "source_id": "4054807641255038208",
+        "ra": "262.87543771792406",
+        "dec": "-32.50664663187806",
+        "phot_g_mean_mag": "19.515469",
+        "parallax": "-0.12002335076960959",
+        "ruwe": "0.98375463",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "39.38028111030041"
+      },
+      {
+        "source_id": "4054807847392817408",
+        "ra": "262.86294246106075",
+        "dec": "-32.50210247915437",
+        "phot_g_mean_mag": "19.518648",
+        "parallax": "-0.08027241826131842",
+        "ruwe": "0.9556895",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "7.058141989664898"
+      },
+      {
+        "source_id": "4054807641232722560",
+        "ra": "262.8675133367431",
+        "dec": "-32.51091526597013",
+        "phot_g_mean_mag": "19.531332",
+        "parallax": "0.02928678467643132",
+        "ruwe": "1.0546528",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "28.472336659155246"
+      },
+      {
+        "source_id": "4054807847391229184",
+        "ra": "262.8575882906475",
+        "dec": "-32.50315821260242",
+        "phot_g_mean_mag": "19.603846",
+        "parallax": "0.43011490424683957",
+        "ruwe": "0.97526914",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "16.255517678048776"
+      },
+      {
+        "source_id": "4054807641232781056",
+        "ra": "262.87029584614527",
+        "dec": "-32.49967743046224",
+        "phot_g_mean_mag": "19.611088",
+        "parallax": "1.179594266699012",
+        "ruwe": "1.0690289",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "27.608855998415038"
+      },
+      {
+        "source_id": "4054807675592514560",
+        "ra": "262.8724423219675",
+        "dec": "-32.499391166167136",
+        "phot_g_mean_mag": "19.619816",
+        "parallax": "-0.2729507616781321",
+        "ruwe": "0.9291789",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "33.66879998609461"
+      },
+      {
+        "source_id": "4054807847413677056",
+        "ra": "262.85972629626497",
+        "dec": "-32.493194772317224",
+        "phot_g_mean_mag": "19.624504",
+        "parallax": "0.16584165662547687",
+        "ruwe": "0.8819247",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "40.240379656946"
+      },
+      {
+        "source_id": "4054807881750975744",
+        "ra": "262.86857093976045",
+        "dec": "-32.496054265308906",
+        "phot_g_mean_mag": "19.641066",
+        "parallax": "0.9230003404933037",
+        "ruwe": "1.1291254",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "33.67789513970604"
+      },
+      {
+        "source_id": "4054807675592519168",
+        "ra": "262.8725450760865",
+        "dec": "-32.49858078669199",
+        "phot_g_mean_mag": "19.647337",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "35.4752715683815"
+      },
+      {
+        "source_id": "4054807641255037440",
+        "ra": "262.8682134701571",
+        "dec": "-32.51104021755782",
+        "phot_g_mean_mag": "19.662395",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "29.96635504730565"
+      },
+      {
+        "source_id": "4054807847391274368",
+        "ra": "262.85621968449215",
+        "dec": "-32.496146710267",
+        "phot_g_mean_mag": "19.666252",
+        "parallax": "0.9724111238319793",
+        "ruwe": "1.0039755",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "34.858178238931515"
+      },
+      {
+        "source_id": "4054807641234382720",
+        "ra": "262.86969588463063",
+        "dec": "-32.506221998728165",
+        "phot_g_mean_mag": "19.69992",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "22.23730351577897"
+      },
+      {
+        "source_id": "4054807843100481664",
+        "ra": "262.86548115150873",
+        "dec": "-32.496953076650684",
+        "phot_g_mean_mag": "19.706675",
+        "parallax": "0.5083838949747306",
+        "ruwe": "1.1423523",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "26.820634396926007"
+      },
+      {
+        "source_id": "4054807881750978816",
+        "ra": "262.8704054192283",
+        "dec": "-32.49464278377793",
+        "phot_g_mean_mag": "19.72667",
+        "parallax": "0.6622389213794262",
+        "ruwe": "1.0681717",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "40.96350920044301"
+      },
+      {
+        "source_id": "4054807847391236864",
+        "ra": "262.85613671936864",
+        "dec": "-32.502457878048894",
+        "phot_g_mean_mag": "19.733183",
+        "parallax": "1.5116671230874927",
+        "ruwe": "1.0710955",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "21.13759373051927"
+      },
+      {
+        "source_id": "4054807847391198976",
+        "ra": "262.86060927473005",
+        "dec": "-32.50661275169956",
+        "phot_g_mean_mag": "19.736652",
+        "parallax": "0.06106987282137365",
+        "ruwe": "1.0260997",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "11.40284009139403"
+      },
+      {
+        "source_id": "4054807847391274880",
+        "ra": "262.86196350239123",
+        "dec": "-32.49317572167076",
+        "phot_g_mean_mag": "19.809433",
+        "parallax": "-0.44605491085849086",
+        "ruwe": "1.1658367",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "39.27591943169412"
+      },
+      {
+        "source_id": "4054807847391271552",
+        "ra": "262.8533631103155",
+        "dec": "-32.498147993332914",
+        "phot_g_mean_mag": "19.908024",
+        "parallax": "-0.054169843562189485",
+        "ruwe": "1.025187",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "35.77762109060593"
+      },
+      {
+        "source_id": "4054807641234382592",
+        "ra": "262.869476269335",
+        "dec": "-32.506281975745516",
+        "phot_g_mean_mag": "19.91188",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "21.692585316585465"
+      },
+      {
+        "source_id": "4054807636956194560",
+        "ra": "262.8656837320575",
+        "dec": "-32.503758714891575",
+        "phot_g_mean_mag": "20.011868",
+        "parallax": "1.0615324276074656",
+        "ruwe": "1.0061808",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "8.719248281868461"
+      },
+      {
+        "source_id": "4054807847391271680",
+        "ra": "262.8505700423082",
+        "dec": "-32.4994630995315",
+        "phot_g_mean_mag": "20.066494",
+        "parallax": "1.5197169538452313",
+        "ruwe": "0.9142052",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "40.7493114578061"
+      },
+      {
+        "source_id": "4054807641232740352",
+        "ra": "262.8650485342894",
+        "dec": "-32.509549473905196",
+        "phot_g_mean_mag": "20.070961",
+        "parallax": "-0.587154105494978",
+        "ruwe": "0.9184851",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "20.870931360459178"
+      },
+      {
+        "source_id": "4054807641232764544",
+        "ra": "262.87145699225925",
+        "dec": "-32.501755395483535",
+        "phot_g_mean_mag": "20.079285",
+        "parallax": "1.2026537577402685",
+        "ruwe": "1.0095916",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "27.46367771261981"
+      },
+      {
+        "source_id": "4054806369922456960",
+        "ra": "262.8542706224201",
+        "dec": "-32.50855033919558",
+        "phot_g_mean_mag": "20.090952",
+        "parallax": "1.3458043503564778",
+        "ruwe": "1.019331",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "30.613183787045177"
+      },
+      {
+        "source_id": "4054807641232741632",
+        "ra": "262.87563381628644",
+        "dec": "-32.50391969409515",
+        "phot_g_mean_mag": "20.136469",
+        "parallax": "0.8309627052579585",
+        "ruwe": "1.1796566",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "38.86361083640602"
+      },
+      {
+        "source_id": "4054807847391210112",
+        "ra": "262.8566744951761",
+        "dec": "-32.506794039724255",
+        "phot_g_mean_mag": "20.168919",
+        "parallax": "-1.547758380166785",
+        "ruwe": "1.0973377",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "21.131681386361645"
+      },
+      {
+        "source_id": "4054807847413475840",
+        "ra": "262.85978193774235",
+        "dec": "-32.50665285673445",
+        "phot_g_mean_mag": "20.219978",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "13.150792835217961"
+      },
+      {
+        "source_id": "4054807641232700544",
+        "ra": "262.8699259769328",
+        "dec": "-32.51302468226312",
+        "phot_g_mean_mag": "20.260828",
+        "parallax": "0.24762307664981995",
+        "ruwe": "1.0269942",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "38.792360039606514"
+      },
+      {
+        "source_id": "4054807641232734976",
+        "ra": "262.86373312258524",
+        "dec": "-32.5109144659558",
+        "phot_g_mean_mag": "20.269299",
+        "parallax": "-1.4715968913527524",
+        "ruwe": "1.053964",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "24.82309648156645"
+      },
+      {
+        "source_id": "4054807847392819328",
+        "ra": "262.8636128132508",
+        "dec": "-32.4973175131558",
+        "phot_g_mean_mag": "20.287962",
+        "parallax": "-0.5091922434285289",
+        "ruwe": "1.076717",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "24.391178002245052"
+      },
+      {
+        "source_id": "4054807641232757376",
+        "ra": "262.8627264000011",
+        "dec": "-32.50770282198769",
+        "phot_g_mean_mag": "20.298706",
+        "parallax": "0.6119531630530805",
+        "ruwe": "1.0319705",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "13.114827548738859"
+      },
+      {
+        "source_id": "4054807641255245696",
+        "ra": "262.86742765674984",
+        "dec": "-32.50557932701871",
+        "phot_g_mean_mag": "20.308727",
+        "parallax": "0.4014308948138545",
+        "ruwe": "1.0855798",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "14.978645048584328"
+      },
+      {
+        "source_id": "4054807636950423296",
+        "ra": "262.86461141626916",
+        "dec": "-32.50853790453106",
+        "phot_g_mean_mag": "20.33161",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "16.996123052092557"
+      },
+      {
+        "source_id": "4054807881750964992",
+        "ra": "262.8709378015457",
+        "dec": "-32.4967496025277",
+        "phot_g_mean_mag": "20.365377",
+        "parallax": "-0.6851079955797813",
+        "ruwe": "1.0183247",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "36.02964112718662"
+      },
+      {
+        "source_id": "4054806369922452864",
+        "ra": "262.85208745417043",
+        "dec": "-32.510280435782406",
+        "phot_g_mean_mag": "20.398703",
+        "parallax": "0.761513941750151",
+        "ruwe": "1.0554492",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "39.57075178338838"
+      },
+      {
+        "source_id": "4054807847392977280",
+        "ra": "262.86153380111614",
+        "dec": "-32.49605715099461",
+        "phot_g_mean_mag": "20.402365",
+        "parallax": "-1.151751935301927",
+        "ruwe": "1.0902736",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "29.082975728715905"
+      },
+      {
+        "source_id": "4054807847392817280",
+        "ra": "262.86592836172554",
+        "dec": "-32.500582748783344",
+        "phot_g_mean_mag": "20.4143",
+        "parallax": "0.9094425492502953",
+        "ruwe": "3.8979788",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "15.653607523332681"
+      },
+      {
+        "source_id": "4054807641232717440",
+        "ra": "262.87322271688424",
+        "dec": "-32.508639033838904",
+        "phot_g_mean_mag": "20.422173",
+        "parallax": "-0.21396344679072535",
+        "ruwe": "1.0818051",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "35.58576106560619"
+      },
+      {
+        "source_id": "4054807641232729984",
+        "ra": "262.8676630868219",
+        "dec": "-32.50964271751481",
+        "phot_g_mean_mag": "20.4576",
+        "parallax": "-0.46188401939055884",
+        "ruwe": "1.0548105",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "24.873710789576467"
+      },
+      {
+        "source_id": "4054806369922513408",
+        "ra": "262.85009122555545",
+        "dec": "-32.50138127394534",
+        "phot_g_mean_mag": "20.534838",
+        "parallax": "-0.07506136740821316",
+        "ruwe": "0.9945523",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "39.87400889050648"
+      },
+      {
+        "source_id": "4054807675592501504",
+        "ra": "262.8746560957027",
+        "dec": "-32.50048307466002",
+        "phot_g_mean_mag": "20.539406",
+        "parallax": "1.3594126050154054",
+        "ruwe": "1.0166312",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "38.133682642231584"
+      },
+      {
+        "source_id": "4054807843100484352",
+        "ra": "262.86917189821537",
+        "dec": "-32.498194906894895",
+        "phot_g_mean_mag": "20.543821",
+        "parallax": "1.53991241038754",
+        "ruwe": "1.0498376",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "28.569485687749225"
+      },
+      {
+        "source_id": "4054806163763975680",
+        "ra": "262.8602216553062",
+        "dec": "-32.51412067121093",
+        "phot_g_mean_mag": "20.55309",
+        "parallax": "1.8179400637286847",
+        "ruwe": "1.212345",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "37.073415354477476"
+      },
+      {
+        "source_id": "4054807641232774912",
+        "ra": "262.86994010086823",
+        "dec": "-32.50086727285225",
+        "phot_g_mean_mag": "20.575266",
+        "parallax": "1.6911443779011313",
+        "ruwe": "1.0400716",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "24.44644342247017"
+      },
+      {
+        "source_id": "4054807847392817792",
+        "ra": "262.8645991214254",
+        "dec": "-32.50017890360212",
+        "phot_g_mean_mag": "20.581188",
+        "parallax": "0.4268231364698504",
+        "ruwe": "1.0068954",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "14.967354958966759"
+      },
+      {
+        "source_id": "4054807847391194496",
+        "ra": "262.86032321260615",
+        "dec": "-32.50754054101483",
+        "phot_g_mean_mag": "20.59303",
+        "parallax": "0.6194893255659933",
+        "ruwe": "1.1406398",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "14.664056289813654"
+      },
+      {
+        "source_id": "4054807847391224576",
+        "ra": "262.8618452422754",
+        "dec": "-32.50177892151694",
+        "phot_g_mean_mag": "20.595346",
+        "parallax": "-1.1011089637686502",
+        "ruwe": "1.0577364",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "8.746919502451346"
+      },
+      {
+        "source_id": "4054807641234380672",
+        "ra": "262.8672142239319",
+        "dec": "-32.51421193924048",
+        "phot_g_mean_mag": "20.66694",
+        "parallax": "-1.317568864838949",
+        "ruwe": "1.0748367",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "38.887558025443944"
+      },
+      {
+        "source_id": "4054807641234385024",
+        "ra": "262.86798676080366",
+        "dec": "-32.50289445473333",
+        "phot_g_mean_mag": "20.681921",
+        "parallax": "0.8907119835436705",
+        "ruwe": "0.84818244",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "16.197191815669818"
+      },
+      {
+        "source_id": "4054806369922449408",
+        "ra": "262.8557897239668",
+        "dec": "-32.50906933163573",
+        "phot_g_mean_mag": "20.68619",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "27.973225474670464"
+      },
+      {
+        "source_id": "4054806369922497280",
+        "ra": "262.8506614751053",
+        "dec": "-32.50352467537331",
+        "phot_g_mean_mag": "20.687174",
+        "parallax": "1.2480860213449056",
+        "ruwe": "1.0840595",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "37.00807603962949"
+      },
+      {
+        "source_id": "4054807847391258880",
+        "ra": "262.85904252098",
+        "dec": "-32.49751267044023",
+        "phot_g_mean_mag": "20.742722",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "26.234766462019106"
+      },
+      {
+        "source_id": "4054806163763981696",
+        "ra": "262.8574523188805",
+        "dec": "-32.51398394207159",
+        "phot_g_mean_mag": "20.765202",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "39.28212089141416"
+      },
+      {
+        "source_id": "4054807847391276672",
+        "ra": "262.8511303348438",
+        "dec": "-32.49847110460509",
+        "phot_g_mean_mag": "20.769531",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "40.8375154929154"
+      },
+      {
+        "source_id": "4054807641234603136",
+        "ra": "262.86897128091675",
+        "dec": "-32.51088013700805",
+        "phot_g_mean_mag": "20.804241",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "30.818722773190718"
+      },
+      {
+        "source_id": "4054807847391274496",
+        "ra": "262.8525138359397",
+        "dec": "-32.49803128659802",
+        "phot_g_mean_mag": "20.80827",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "38.11888996101835"
+      },
+      {
+        "source_id": "4054807847391200128",
+        "ra": "262.86240662674527",
+        "dec": "-32.505623912176986",
+        "phot_g_mean_mag": "20.812061",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "5.77453408930176"
+      },
+      {
+        "source_id": "4054807847392977536",
+        "ra": "262.86329304127565",
+        "dec": "-32.499611432677696",
+        "phot_g_mean_mag": "20.815742",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "16.07870479145383"
+      },
+      {
+        "source_id": "4054807675592510336",
+        "ra": "262.8745995492911",
+        "dec": "-32.49895655406329",
+        "phot_g_mean_mag": "20.825668",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "40.170538965557085"
+      },
+      {
+        "source_id": "4054807847413782400",
+        "ra": "262.8629376202574",
+        "dec": "-32.49580743622901",
+        "phot_g_mean_mag": "20.830591",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "29.71430906094233"
+      },
+      {
+        "source_id": "4054807847391238272",
+        "ra": "262.86587520307313",
+        "dec": "-32.49724237948894",
+        "phot_g_mean_mag": "20.838243",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "26.225786494568137"
+      },
+      {
+        "source_id": "4054807843100477696",
+        "ra": "262.85909682284176",
+        "dec": "-32.496759654511706",
+        "phot_g_mean_mag": "20.858242",
+        "parallax": "1.290726957065064",
+        "ruwe": "1.0987642",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "28.629605289845255"
+      },
+      {
+        "source_id": "4054807671301795584",
+        "ra": "262.87281961550946",
+        "dec": "-32.49654156130341",
+        "phot_g_mean_mag": "20.859034",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "40.64380912318111"
+      },
+      {
+        "source_id": "4054807641255044352",
+        "ra": "262.86973659949973",
+        "dec": "-32.503504467105",
+        "phot_g_mean_mag": "20.906118",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "21.05148243598969"
+      },
+      {
+        "source_id": "4054807641232712576",
+        "ra": "262.8670632719994",
+        "dec": "-32.51247835869732",
+        "phot_g_mean_mag": "20.943245",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "32.91030305315014"
+      },
+      {
+        "source_id": "4054807636941620864",
+        "ra": "262.8682082644716",
+        "dec": "-32.51402119350133",
+        "phot_g_mean_mag": "20.944752",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "39.39402634098864"
+      },
+      {
+        "source_id": "4054807641234916224",
+        "ra": "262.8692084192016",
+        "dec": "-32.50772773171277",
+        "phot_g_mean_mag": "20.9842",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "23.42533840588358"
+      },
+      {
+        "source_id": "4054806159472866176",
+        "ra": "262.8610775261059",
+        "dec": "-32.51204504925006",
+        "phot_g_mean_mag": "21.046803",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "29.2333996056096"
+      },
+      {
+        "source_id": "4054807641234382848",
+        "ra": "262.8607355069574",
+        "dec": "-32.51074681123806",
+        "phot_g_mean_mag": "21.09011",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "24.898231152943623"
+      },
+      {
+        "source_id": "4054807641255303040",
+        "ra": "262.8711685453237",
+        "dec": "-32.50870931942832",
+        "phot_g_mean_mag": "21.092121",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "30.335760268237117"
+      },
+      {
+        "source_id": "4054806369922449280",
+        "ra": "262.8554204900762",
+        "dec": "-32.508816303291944",
+        "phot_g_mean_mag": "21.222878",
+        "parallax": "",
+        "ruwe": "",
+        "non_single_star": "0",
+        "radial_velocity": "",
+        "rv_amplitude_robust": "",
+        "segundos": "28.278816239653352"
+      }
+    ]
+  },
+  "cada_setor": [
+    {
+      "setor": 12,
+      "sinal": {
+        "tic": 163885468,
+        "periodo": 8.65948008884175,
+        "t0": 1643.3809808493995,
+        "duracao": 0.1833333333333333,
+        "profundidade": 0.023056142435808558,
+        "sinal_ruido": 9.153084609858848,
+        "destaque": 5.930097028982906,
+        "transitos": 3,
+        "erro_periodo": 0.02787384775899089,
+        "erro_t0": 0.01839243420006072
+      }
+    },
+    {
+      "setor": 39,
+      "sinal": {
+        "tic": 163885468,
+        "periodo": 12.143906413316438,
+        "t0": 2387.385535352039,
+        "duracao": 0.15187499999999998,
+        "profundidade": 0.023213925880827047,
+        "sinal_ruido": 14.20306909317836,
+        "destaque": 2.9232715723829417,
+        "transitos": 2,
+        "erro_periodo": 0.010692097078749623,
+        "erro_t0": 0.002278124999999998
+      }
+    }
+  ],
+  "junto": {
+    "sinal": {
+      "tic": 163885468,
+      "periodo": 8.659401771760068,
+      "t0": 1643.3809025323176,
+      "duracao": 0.1833333333333333,
+      "profundidade": 0.02334338216263676,
+      "sinal_ruido": 9.25811177057208,
+      "destaque": 5.561810953925042,
+      "transitos": 3,
+      "erro_periodo": 0.02787384775899089,
+      "erro_t0": 0.018392434200060714
+    },
+    "fisica": {
+      "passou": 7,
+      "feitos": 7,
+      "total": 7,
+      "reprovado_em": []
+    },
+    "testes": [
+      {
+        "nome": "sinal",
+        "pergunta": "A queda é mais forte que o ruído?",
+        "passou": true,
+        "valor": 9.4322,
+        "limite": 7.1,
+        "unidade": "sinal/ruído"
+      },
+      {
+        "nome": "repeticao",
+        "pergunta": "A queda foi vista pelo menos três vezes?",
+        "passou": true,
+        "valor": 3.0,
+        "limite": 3,
+        "unidade": "quedas"
+      },
+      {
+        "nome": "pares_impares",
+        "pergunta": "As quedas têm todas a mesma profundidade?",
+        "passou": true,
+        "valor": 1.7182,
+        "limite": 4.0,
+        "unidade": "sigma"
+      },
+      {
+        "nome": "segunda_queda",
+        "pergunta": "Falta uma segunda queda no resto da órbita?",
+        "passou": true,
+        "valor": 2.7377,
+        "limite": 7.0,
+        "unidade": "sigma"
+      },
+      {
+        "nome": "forma",
+        "pergunta": "O fundo da queda é chato, e não em V?",
+        "passou": true,
+        "valor": 0.75,
+        "limite": 0.25,
+        "unidade": "fração"
+      },
+      {
+        "nome": "deslocamento",
+        "pergunta": "A luz fica no mesmo lugar durante a queda?",
+        "passou": true,
+        "valor": 1.2145,
+        "limite": 5.0,
+        "unidade": "sigma"
+      },
+      {
+        "nome": "tamanho",
+        "pergunta": "O corpo cabe no tamanho de um planeta?",
+        "passou": true,
+        "valor": 10.2209,
+        "limite": 22.418,
+        "unidade": "raios da Terra"
+      }
+    ],
+    "raio_terras": 10.22085823931408,
+    "segunda_sigma": 2.7377340400647334,
+    "segunda_ppm": 9823.065646595853,
+    "dobrada": [
+      [
+        -10.862,
+        992.0,
+        5295.3
+      ],
+      [
+        -10.587,
+        7738.7,
+        6325.6
+      ],
+      [
+        -10.312,
+        8103.2,
+        8271.9
+      ],
+      [
+        -10.037,
+        -2555.1,
+        8413.8
+      ],
+      [
+        -9.762,
+        -3010.8,
+        3319.8
+      ],
+      [
+        -9.487,
+        -1594.5,
+        6556.7
+      ],
+      [
+        -9.212,
+        1335.3,
+        4568.7
+      ],
+      [
+        -8.937,
+        -1663.2,
+        6190.1
+      ],
+      [
+        -8.662,
+        8464.2,
+        6546.5
+      ],
+      [
+        -8.387,
+        -851.7,
+        8707.9
+      ],
+      [
+        -8.112,
+        -597.5,
+        5342.6
+      ],
+      [
+        -7.837,
+        -6908.2,
+        4914.0
+      ],
+      [
+        -7.562,
+        3762.8,
+        5106.3
+      ],
+      [
+        -7.287,
+        -4869.8,
+        5375.3
+      ],
+      [
+        -7.012,
+        -2694.4,
+        2760.9
+      ],
+      [
+        -6.737,
+        -10293.6,
+        4142.1
+      ],
+      [
+        -6.462,
+        -5334.0,
+        7103.0
+      ],
+      [
+        -6.187,
+        -7204.7,
+        3126.1
+      ],
+      [
+        -5.912,
+        -3890.9,
+        6585.6
+      ],
+      [
+        -5.637,
+        -4050.9,
+        4529.8
+      ],
+      [
+        -5.362,
+        -215.5,
+        4466.5
+      ],
+      [
+        -5.087,
+        -4012.4,
+        5639.2
+      ],
+      [
+        -4.812,
+        -17295.0,
+        5970.4
+      ],
+      [
+        -4.537,
+        -8685.6,
+        7552.8
+      ],
+      [
+        -4.262,
+        -14907.4,
+        7080.6
+      ],
+      [
+        -3.987,
+        -4249.8,
+        6209.4
+      ],
+      [
+        -3.712,
+        -18113.7,
+        8360.5
+      ],
+      [
+        -3.437,
+        -18562.6,
+        5504.6
+      ],
+      [
+        -3.162,
+        -16330.9,
+        3255.1
+      ],
+      [
+        -2.887,
+        -13266.8,
+        4377.9
+      ],
+      [
+        -2.612,
+        -24165.3,
+        5434.2
+      ],
+      [
+        -2.337,
+        -16514.5,
+        4814.7
+      ],
+      [
+        -2.062,
+        -23645.2,
+        9180.9
+      ],
+      [
+        -1.787,
+        -25828.7,
+        7743.4
+      ],
+      [
+        -1.512,
+        -23574.5,
+        4672.0
+      ],
+      [
+        -1.237,
+        -30091.3,
+        4790.4
+      ],
+      [
+        -0.962,
+        -13993.3,
+        4368.4
+      ],
+      [
+        -0.687,
+        -15380.4,
+        7320.8
+      ],
+      [
+        -0.412,
+        -20835.1,
+        6612.0
+      ],
+      [
+        -0.137,
+        -25544.9,
+        5721.5
+      ],
+      [
+        0.137,
+        -33779.8,
+        5976.4
+      ],
+      [
+        0.412,
+        -23527.6,
+        4262.1
+      ],
+      [
+        0.687,
+        -31448.1,
+        6363.1
+      ],
+      [
+        0.962,
+        -22121.9,
+        3747.4
+      ],
+      [
+        1.237,
+        -32347.9,
+        5242.9
+      ],
+      [
+        1.512,
+        -17284.3,
+        7232.3
+      ],
+      [
+        1.787,
+        -24913.1,
+        6933.0
+      ],
+      [
+        2.062,
+        -25226.5,
+        4016.3
+      ],
+      [
+        2.337,
+        -18588.8,
+        4267.6
+      ],
+      [
+        2.612,
+        -22568.5,
+        3749.4
+      ],
+      [
+        2.887,
+        -13516.0,
+        6905.7
+      ],
+      [
+        3.162,
+        -8249.7,
+        5090.9
+      ],
+      [
+        3.437,
+        1189.1,
+        5712.9
+      ],
+      [
+        3.712,
+        -5455.1,
+        5958.0
+      ],
+      [
+        3.987,
+        8439.9,
+        5601.9
+      ],
+      [
+        4.262,
+        -5069.6,
+        6287.2
+      ],
+      [
+        4.537,
+        -2247.9,
+        4424.9
+      ],
+      [
+        4.812,
+        4229.6,
+        7081.5
+      ],
+      [
+        5.087,
+        11213.2,
+        4306.5
+      ],
+      [
+        5.362,
+        5403.5,
+        5382.5
+      ],
+      [
+        5.637,
+        6149.5,
+        6297.1
+      ],
+      [
+        5.912,
+        -461.8,
+        6112.4
+      ],
+      [
+        6.187,
+        2665.0,
+        5918.9
+      ],
+      [
+        6.462,
+        5053.3,
+        3879.5
+      ],
+      [
+        6.737,
+        4168.8,
+        4588.6
+      ],
+      [
+        7.012,
+        1489.1,
+        7286.4
+      ],
+      [
+        7.287,
+        2040.8,
+        8340.8
+      ],
+      [
+        7.562,
+        5963.8,
+        5659.8
+      ],
+      [
+        7.837,
+        5627.7,
+        5099.8
+      ],
+      [
+        8.112,
+        5972.9,
+        10160.4
+      ],
+      [
+        8.387,
+        -2615.0,
+        5845.1
+      ],
+      [
+        8.662,
+        1749.5,
+        4680.4
+      ],
+      [
+        8.937,
+        3547.0,
+        6488.8
+      ],
+      [
+        9.212,
+        11199.6,
+        5013.8
+      ],
+      [
+        9.487,
+        4862.8,
+        4646.2
+      ],
+      [
+        9.762,
+        -1242.3,
+        5583.9
+      ],
+      [
+        10.037,
+        -544.1,
+        6806.7
+      ],
+      [
+        10.312,
+        1757.6,
+        6644.5
+      ],
+      [
+        10.587,
+        -1359.7,
+        4529.5
+      ],
+      [
+        10.862,
+        -6793.8,
+        5132.1
+      ]
+    ],
+    "por_setor": [
+      {
+        "setor": 12,
+        "queda_ppm": 24070.56891435877,
+        "sinal_ruido": 9.909410981802232
+      },
+      {
+        "setor": 39,
+        "queda_ppm": 1044.0221034078156,
+        "sinal_ruido": 0.8249076028943677
+      }
+    ]
+  }
+}

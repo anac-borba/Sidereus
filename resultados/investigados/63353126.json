@@ -1,0 +1,500 @@
+{
+  "feito_em": "2027-01-01T16:00:22+00:00",
+  "versao": "0.1.0",
+  "tic": 63353126,
+  "magnitude": 8.31252003,
+  "temperatura": 6784.0,
+  "raio_estrela": 2.53883004,
+  "ra": 105.021943913793,
+  "dec": -28.1755662001796,
+  "setores": [
+    7,
+    33,
+    34
+  ],
+  "setores_usados": [
+    7,
+    33,
+    34
+  ],
+  "catalogos": {
+    "simbad": {
+      "erro": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync?request=doQuery&lang=adql&format=csv&query=SELECT+b.main_id%2C+b.otype%2C+b.sp_type%2C+b.ra%2C+b.dec%2C+b.nbref%2C+DISTANCE%28POINT%28%27ICRS%27%2C+b.ra%2C+b.dec%29%2C+POINT%28%27ICRS%27%2C+105.021943913793%2C+-28.1755662001796%29%29+%2A+3600+AS+segu"
+    },
+    "binarias_do_tess": {
+      "erro": "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync?request=doQuery&lang=adql&format=csv&query=SELECT+%2A+FROM+%22J%2FApJS%2F258%2F16%2Ftess-ebs%22+WHERE+TIC+%3D+63353126: <urlopen error timed out>"
+    },
+    "variaveis": {
+      "erro": "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync?request=doQuery&lang=adql&format=csv&query=SELECT+OID%2C+Name%2C+Type%2C+Period%2C+RAJ2000%2C+DEJ2000+FROM+%22B%2Fvsx%2Fvsx%22+WHERE+CONTAINS%28POINT%28%27ICRS%27%2C+RAJ2000%2C+DEJ2000%29%2C+CIRCLE%28%27ICRS%27%2C+105.021943913793%2C+-28.1755662001"
+    },
+    "gaia": {
+      "erro": "https://gea.esac.esa.int/tap-server/tap/sync?request=doQuery&lang=adql&format=csv&query=SELECT+source_id%2C+ra%2C+dec%2C+phot_g_mean_mag%2C+parallax%2C+ruwe%2C+non_single_star%2C+radial_velocity%2C+rv_amplitude_robust%2C+DISTANCE%28POINT%28%27ICRS%27%2C+ra%2C+dec%29%2C+POINT%28%27ICRS%27%2C+105.0219"
+    }
+  },
+  "cada_setor": [
+    {
+      "setor": 7,
+      "sinal": {
+        "tic": 63353126,
+        "periodo": 1.082615502610183,
+        "t0": 1503.6482424815804,
+        "duracao": 0.26666666666666666,
+        "profundidade": 0.0002038052655894962,
+        "sinal_ruido": 13.3091163156632,
+        "destaque": 2.9197392483560702,
+        "transitos": 22,
+        "erro_periodo": 0.004182678030027129,
+        "erro_t0": 0.021760165870637907
+      }
+    },
+    {
+      "setor": 33,
+      "sinal": {
+        "tic": 63353126,
+        "periodo": 4.335560558927193,
+        "t0": 2212.138099652272,
+        "duracao": 0.3833333333333333,
+        "profundidade": 0.00015599895451179346,
+        "sinal_ruido": 9.917279291301766,
+        "destaque": 3.0161215486054362,
+        "transitos": 6,
+        "erro_periodo": 0.01800820855529037,
+        "erro_t0": 0.032214573822311694
+      }
+    },
+    {
+      "setor": 34,
+      "sinal": null
+    }
+  ],
+  "junto": {
+    "sinal": {
+      "tic": 63353126,
+      "periodo": 1.0807668329909066,
+      "t0": 1503.7010327463913,
+      "duracao": 0.26666666666666666,
+      "profundidade": 0.00020212632879734738,
+      "sinal_ruido": 16.992608724855785,
+      "destaque": 4.867161158229691,
+      "transitos": 22,
+      "erro_periodo": 0.0024142741727555365,
+      "erro_t0": 0.015245120203301725
+    },
+    "fisica": {
+      "passou": 6,
+      "feitos": 6,
+      "total": 7,
+      "reprovado_em": []
+    },
+    "testes": [
+      {
+        "nome": "sinal",
+        "pergunta": "A queda é mais forte que o ruído?",
+        "passou": true,
+        "valor": 15.4375,
+        "limite": 7.1,
+        "unidade": "sinal/ruído"
+      },
+      {
+        "nome": "repeticao",
+        "pergunta": "A queda foi vista pelo menos três vezes?",
+        "passou": true,
+        "valor": 22.0,
+        "limite": 3,
+        "unidade": "quedas"
+      },
+      {
+        "nome": "pares_impares",
+        "pergunta": "As quedas têm todas a mesma profundidade?",
+        "passou": true,
+        "valor": 1.049,
+        "limite": 4.0,
+        "unidade": "sigma"
+      },
+      {
+        "nome": "segunda_queda",
+        "pergunta": "Falta uma segunda queda no resto da órbita?",
+        "passou": null,
+        "valor": null,
+        "limite": 7.0,
+        "unidade": "sigma"
+      },
+      {
+        "nome": "forma",
+        "pergunta": "O fundo da queda é chato, e não em V?",
+        "passou": true,
+        "valor": 0.95,
+        "limite": 0.25,
+        "unidade": "fração"
+      },
+      {
+        "nome": "deslocamento",
+        "pergunta": "A luz fica no mesmo lugar durante a queda?",
+        "passou": true,
+        "valor": 1.9854,
+        "limite": 5.0,
+        "unidade": "sigma"
+      },
+      {
+        "nome": "tamanho",
+        "pergunta": "O corpo cabe no tamanho de um planeta?",
+        "passou": true,
+        "valor": 3.9415,
+        "limite": 22.418,
+        "unidade": "raios da Terra"
+      }
+    ],
+    "raio_terras": 3.941473945888264,
+    "segunda_sigma": null,
+    "segunda_ppm": null,
+    "dobrada": [
+      [
+        -13.0,
+        60.4,
+        54.3
+      ],
+      [
+        -12.6,
+        39.4,
+        33.7
+      ],
+      [
+        -12.2,
+        -9.3,
+        29.9
+      ],
+      [
+        -11.8,
+        47.9,
+        35.7
+      ],
+      [
+        -11.4,
+        14.4,
+        27.7
+      ],
+      [
+        -11.0,
+        97.4,
+        28.4
+      ],
+      [
+        -10.6,
+        96.5,
+        32.0
+      ],
+      [
+        -10.2,
+        54.7,
+        34.6
+      ],
+      [
+        -9.8,
+        152.4,
+        35.1
+      ],
+      [
+        -9.4,
+        47.6,
+        28.6
+      ],
+      [
+        -9.0,
+        59.0,
+        38.5
+      ],
+      [
+        -8.6,
+        47.3,
+        33.7
+      ],
+      [
+        -8.2,
+        24.2,
+        36.0
+      ],
+      [
+        -7.8,
+        -6.6,
+        32.3
+      ],
+      [
+        -7.4,
+        -25.7,
+        32.9
+      ],
+      [
+        -7.0,
+        -56.0,
+        32.1
+      ],
+      [
+        -6.6,
+        -144.3,
+        34.3
+      ],
+      [
+        -6.2,
+        -111.3,
+        36.0
+      ],
+      [
+        -5.8,
+        -94.5,
+        32.8
+      ],
+      [
+        -5.4,
+        -131.8,
+        32.4
+      ],
+      [
+        -5.0,
+        -202.7,
+        33.5
+      ],
+      [
+        -4.6,
+        -249.5,
+        39.3
+      ],
+      [
+        -4.2,
+        -166.5,
+        34.5
+      ],
+      [
+        -3.8,
+        -183.2,
+        39.5
+      ],
+      [
+        -3.4,
+        -236.7,
+        38.6
+      ],
+      [
+        -3.0,
+        -244.5,
+        39.0
+      ],
+      [
+        -2.6,
+        -177.7,
+        37.9
+      ],
+      [
+        -2.2,
+        -180.1,
+        30.5
+      ],
+      [
+        -1.8,
+        -145.4,
+        40.8
+      ],
+      [
+        -1.4,
+        -102.4,
+        44.8
+      ],
+      [
+        -1.0,
+        -134.2,
+        43.8
+      ],
+      [
+        -0.6,
+        -184.2,
+        43.7
+      ],
+      [
+        -0.2,
+        -160.2,
+        39.2
+      ],
+      [
+        0.2,
+        -197.8,
+        40.2
+      ],
+      [
+        0.6,
+        -232.1,
+        39.4
+      ],
+      [
+        1.0,
+        -226.1,
+        36.4
+      ],
+      [
+        1.4,
+        -141.2,
+        34.3
+      ],
+      [
+        1.8,
+        -303.8,
+        34.8
+      ],
+      [
+        2.2,
+        -196.8,
+        35.5
+      ],
+      [
+        2.6,
+        -189.7,
+        35.0
+      ],
+      [
+        3.0,
+        -171.5,
+        36.7
+      ],
+      [
+        3.4,
+        -179.6,
+        35.3
+      ],
+      [
+        3.8,
+        -169.2,
+        34.6
+      ],
+      [
+        4.2,
+        -112.3,
+        33.7
+      ],
+      [
+        4.6,
+        -96.1,
+        33.1
+      ],
+      [
+        5.0,
+        -93.9,
+        31.8
+      ],
+      [
+        5.4,
+        -110.9,
+        31.8
+      ],
+      [
+        5.8,
+        -98.3,
+        32.1
+      ],
+      [
+        6.2,
+        -45.7,
+        31.2
+      ],
+      [
+        6.6,
+        -47.3,
+        31.4
+      ],
+      [
+        7.0,
+        -11.0,
+        31.3
+      ],
+      [
+        7.4,
+        -62.5,
+        29.8
+      ],
+      [
+        7.8,
+        2.5,
+        28.8
+      ],
+      [
+        8.2,
+        -0.0,
+        30.8
+      ],
+      [
+        8.6,
+        5.5,
+        30.6
+      ],
+      [
+        9.0,
+        6.2,
+        30.5
+      ],
+      [
+        9.4,
+        -47.3,
+        29.2
+      ],
+      [
+        9.8,
+        -44.0,
+        30.5
+      ],
+      [
+        10.2,
+        -25.2,
+        33.5
+      ],
+      [
+        10.6,
+        9.2,
+        30.1
+      ],
+      [
+        11.0,
+        17.6,
+        27.8
+      ],
+      [
+        11.4,
+        25.3,
+        27.2
+      ],
+      [
+        11.8,
+        54.1,
+        30.8
+      ],
+      [
+        12.2,
+        7.2,
+        32.3
+      ],
+      [
+        12.6,
+        7.3,
+        31.3
+      ],
+      [
+        13.0,
+        97.3,
+        43.9
+      ]
+    ],
+    "por_setor": [
+      {
+        "setor": 7,
+        "queda_ppm": 169.79745559375647,
+        "sinal_ruido": 15.437503892246532
+      },
+      {
+        "setor": 33,
+        "queda_ppm": 7.224917743853254,
+        "sinal_ruido": 0.6826185835945249
+      },
+      {
+        "setor": 34,
+        "queda_ppm": -47.45529562144579,
+        "sinal_ruido": -4.471360471830936
+      }
+    ]
+  }
+}
