@@ -79,7 +79,7 @@ por('procurar').onclick = () => {
   por('procurar').disabled = true;
   trabalho = new Worker('trabalho.js', { type: 'module' });
   trabalho.onmessage = ({ data }) => {
-    if (data.parte !== undefined) { por('procurar').textContent = `Procurando, ${Math.round(data.parte * 100)}%`; return; }
+    if (data.parte !== undefined) { por('procurar').textContent = data.parte === 1 ? 'Conferindo' : `Procurando, ${Math.floor(data.parte * 100)}%`; return; }
     resultado = data; trabalho.terminate(); trabalho = null;
     por('procurar').disabled = false; por('procurar').textContent = 'Procurar'; mostrar();
   };

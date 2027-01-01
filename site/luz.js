@@ -140,6 +140,7 @@ export function procurar({ tempo, fluxo }, avisar = () => {}) {
     }
     if (k % 200 === 0) avisar(k / periodos.length);
   }
+  avisar(1);
   return { ...melhor, periodos, forcas: forca };
 }
 
