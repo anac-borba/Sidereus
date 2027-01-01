@@ -1,5 +1,5 @@
 {
-  "feito_em": "2027-01-01T16:50:45+00:00",
+  "feito_em": "2027-01-01T17:01:40+00:00",
   "versao": "0.1.0",
   "tic": 413162396,
   "nome": null,
@@ -24,7 +24,7 @@
     "duracao": 0.09583333333333333,
     "profundidade": 0.018408811310363093,
     "sinal_ruido": 92.14196645511277,
-    "destaque": null,
+    "destaque": 23.25516002545938,
     "transitos": 8,
     "erro_periodo": 5.255268150906388e-07,
     "erro_t0": 0.0001418841298609781
@@ -42,8 +42,8 @@
     {
       "nome": "destaque",
       "pergunta": "O período se destaca de todos os outros testados?",
-      "passou": null,
-      "valor": null,
+      "passou": true,
+      "valor": 23.2552,
       "limite": 6.0,
       "unidade": "vezes o fundo"
     },
@@ -97,12 +97,12 @@
     }
   ],
   "fisica": {
-    "passou": 7,
-    "feitos": 7,
+    "passou": 8,
+    "feitos": 8,
     "total": 8,
     "reprovado_em": []
   },
-  "nota_sidereus": 0.2049107050827748,
+  "nota_sidereus": 0.20549602058736988,
   "dobrada": [
     [
       -5.678,

@@ -1,5 +1,5 @@
 {
-  "feito_em": "2027-01-01T16:49:18+00:00",
+  "feito_em": "2027-01-01T17:00:36+00:00",
   "versao": "0.1.0",
   "tic": 402026209,
   "nome": "WASP-4 b",
@@ -28,7 +28,7 @@
     "duracao": 0.07666666666666667,
     "profundidade": 0.02522322419163181,
     "sinal_ruido": 293.592088924774,
-    "destaque": null,
+    "destaque": 35.63552483489588,
     "transitos": 18,
     "erro_periodo": 1.1149409696671331e-07,
     "erro_t0": 5.611629923075625e-05
@@ -46,8 +46,8 @@
     {
       "nome": "destaque",
       "pergunta": "O período se destaca de todos os outros testados?",
-      "passou": null,
-      "valor": null,
+      "passou": true,
+      "valor": 35.6355,
       "limite": 6.0,
       "unidade": "vezes o fundo"
     },
@@ -101,12 +101,12 @@
     }
   ],
   "fisica": {
-    "passou": 7,
-    "feitos": 7,
+    "passou": 8,
+    "feitos": 8,
     "total": 8,
     "reprovado_em": []
   },
-  "nota_sidereus": 0.9884381962823217,
+  "nota_sidereus": 0.9888181147549236,
   "dobrada": [
     [
       -4.543,
