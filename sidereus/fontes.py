@@ -101,5 +101,19 @@ def consultar(sql, nome, pasta, origem):
 
 CANDIDATOS = """select tid, toi, tfopwg_disp, pl_orbper, pl_orbpererr1, pl_tranmid, pl_tranmiderr1, pl_trandurh, pl_trandep, pl_rade,
     st_tmag, st_teff, st_rad, ra, dec, toi_created, rowupdate from toi"""
-PLANETAS = """select pl_name, tic_id, pl_orbper, pl_orbpererr1, pl_rade, pl_bmasse, pl_eqt, disc_year, disc_pubdate, disc_facility, st_rad, st_teff, sy_dist, sy_tmag, ra, dec
+PLANETAS = """select pl_name, hostname, tic_id, pl_orbper, pl_orbpererr1, pl_rade, pl_bmasse, pl_orbsmax, pl_eqt, disc_year, disc_pubdate, disc_facility, st_rad, st_teff, sy_dist, sy_tmag, ra, dec
     from pscomppars where tran_flag = 1"""
+
+
+SERVICOS = {
+    "gaia": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "simbad": "https://simbad.cds.unistra.fr/simbad/sim-tap/sync",
+    "vizier": "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync",
+}
+
+
+def perguntar(servico, adql):
+    texto = _abrir(SERVICOS[servico] + "?" + urllib.parse.urlencode({"request": "doQuery", "lang": "adql", "format": "csv", "query": " ".join(adql.split())})).decode("utf-8")
+    if texto.lstrip().startswith("<"):
+        raise SemAcesso(f"{servico} recusou a consulta: {' '.join(texto.split())[:400]}")
+    return list(csv.DictReader(io.StringIO(texto)))

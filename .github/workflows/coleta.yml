@@ -1,0 +1,30 @@
+name: Coleta
+on:
+  workflow_dispatch:
+    inputs:
+      comando: {description: Comando do sidereus, required: true, type: choice, options: [coletar, investigar, plantar, publicados]}
+      argumentos: {description: Argumentos do comando, default: ""}
+permissions: {contents: read}
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.13", cache: pip, cache-dependency-path: requirements.txt}
+      - run: pip install -r requirements.txt
+      - name: Rodar
+        run: |
+          [[ "$ARGUMENTOS" =~ ^[a-z0-9\ -]*$ ]] || { echo "argumento inválido"; exit 1; }
+          read -ra partes <<< "$ARGUMENTOS"
+          python -m sidereus "$COMANDO" "${partes[@]}"
+        env: {COMANDO: "${{ inputs.comando }}", ARGUMENTOS: "${{ inputs.argumentos }}", OMP_NUM_THREADS: "1"}
+      - name: Guardar o resultado
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in resultados dados/exemplos.jsonl.gz; do [ ! -e "$f" ] || git add "$f"; done
+          git diff --cached --quiet || { git commit -qm "Coleta: $COMANDO"; for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && break; sleep 5; done; }
+        env: {COMANDO: "${{ inputs.comando }}"}

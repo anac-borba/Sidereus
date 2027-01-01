@@ -9,8 +9,10 @@ import numpy as np
 from . import __version__
 from .busca import procurar
 from .curva import juntar, ler
+from .exemplos import coletar
 from .fontes import CANDIDATOS, PLANETAS, SemAcesso, baixar_estrela, consultar
 from .injecao import campanha, mapa
+from .investigacao import investigar
 from .previsoes import conferir, lacrar, proximos
 from .previsoes import ler as ler_livro
 from .provas import guardar_amostras, prova_as_cegas, prova_do_reencontro
@@ -88,9 +90,27 @@ def comando_cegas(a):
     print(f"com planeta: achou {prova['achou']} de {prova['com_planeta']}; sem planeta conhecido: {prova['sinais_aprovados']} sinais aprovados em {prova['sem_planeta']}")
 
 
+def comando_investigar(a):
+    (RESULTADOS / "investigados").mkdir(parents=True, exist_ok=True)
+    for tic in a.tic:
+        gravar(f"investigados/{tic}.json", investigar(tic, CRU, ORIGEM))
+        print(tic, "pronto", flush=True)
+
+
+def comando_publicados(a):
+    nomes = {"TOI-700", "WASP-18", "WASP-121", "LHS 3844", "KELT-9", "HD 39091"}
+    gravar("publicados.json", {"planetas": [p for p in consultar(PLANETAS, "planetas.csv", CRU, ORIGEM) if p["hostname"] in nomes]})
+
+
 def comando_plantar(a):
-    linhas = campanha([_curva(a)], a.quantidade, a.semente)
-    gravar("plantados.json", {"semente": a.semente, "plantados": linhas, "mapa": mapa(linhas)})
+    if a.sorteadas:
+        sorteio = json.loads((RESULTADOS / "cegas.json").read_text(encoding="utf-8"))
+        quietas = [x for x in sorteio["estrelas"] if x["grupo"] == "sem" and not x.get("sinal") and "erro" not in x][: a.sorteadas]
+        curvas = [juntar([ler(c) for c in baixar_estrela(x["tic"], [x["setor"]], CRU, ORIGEM)]) for x in quietas]
+    else:
+        curvas = [_curva(a)]
+    linhas = campanha(curvas, a.quantidade, a.semente)
+    gravar("plantados.json", {"semente": a.semente, "estrelas": len(curvas), "plantados": linhas, "mapa": mapa(linhas)})
     print(f"achou {sum(x['achou'] for x in linhas)} de {len(linhas)}")
 
 
@@ -129,10 +149,16 @@ def principal(argumentos=None):
     s = novo("plantar", comando_plantar, "planta planetas falsos e mede quantos acha", True)
     s.add_argument("--quantidade", type=int, default=200)
     s.add_argument("--semente", type=int, default=0)
+    s.add_argument("--sorteadas", type=int, default=0)
+    s = novo("investigar", comando_investigar, "junta tudo que se sabe de uma estrela")
+    s.add_argument("--tic", type=int, nargs="+", required=True)
+    s = novo("coletar", lambda a: coletar(CRU, ORIGEM, "dados/exemplos.jsonl.gz", limite=a.limite), "mede as estrelas que treinam o modelo")
+    s.add_argument("--limite", type=int)
+    novo("publicados", comando_publicados, "guarda as medidas publicadas que o site mostra")
     novo("catalogos", comando_catalogos, "baixa os catálogos da NASA")
     novo("conferir", comando_conferir, "confere os lacres das previsões")
     a = p.parse_args(argumentos)
-    if hasattr(a, "arquivo") and not a.arquivo and not (a.tic and a.setor):
+    if hasattr(a, "arquivo") and not a.arquivo and not (a.tic and a.setor) and not getattr(a, "sorteadas", 0):
         p.error("informe --arquivo ou --tic com --setor")
     try:
         return a.funcao(a) or 0
