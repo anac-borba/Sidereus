@@ -18,6 +18,9 @@ export const mundos = [
     { letra: 'b', periodo: 0.46293, raio: 1.29, eixo: 0.0062 },
   ] },
 ];
+export const fotografados = [
+  { nome: '59 Virginis', ra: 199.194, dec: 9.424, temp: 6200, raio: 1.35, anos: 57, planetas: [{ letra: 'b', eixo: 43.5 }] },
+];
 export const numero = (v, casas = 0) => v.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
 export function duracao(dias) {
   if (dias < 1) return `${numero(dias * 24)} horas`;

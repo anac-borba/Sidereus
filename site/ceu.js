@@ -1,4 +1,6 @@
-import { corDaEstrela, duracao, mundos, numero } from './mundos.js';
+import { verDePerto } from './deperto.js';
+import { corDaEstrela, duracao, fotografados, mundos as comTransito, numero } from './mundos.js';
+const mundos = [...comTransito, ...fotografados];
 const por = (id) => document.getElementById(id), R = Math.PI / 180;
 const dados = await (await fetch('dados/ceu.json')).json();
 const LAT = -16.69 * R, LON = -49.26, tela = por('ceu'), g = tela.getContext('2d');
@@ -92,9 +94,9 @@ function voar(v) {
 }
 function escolher(m, mover = true) {
   escolhida = m; girar(); const n = m.planetas.length;
-  por('nome').textContent = m.nome; por('resumo').textContent = n === 1 ? 'Um planeta que passa na frente dela' : `${['', '', 'Dois', 'Três', 'Quatro'][n]} planetas passam na frente dela`;
+  por('nome').textContent = m.nome; por('resumo').textContent = !m.planetas[0].periodo ? 'Um planeta que já foi fotografado' : n === 1 ? 'Um planeta que passa na frente dela' : `${['', '', 'Dois', 'Três', 'Quatro'][n]} planetas passam na frente dela`;
   por('ficha').innerHTML = [['Ascensão reta', sexagesimal(m.ra / 15, ['h', 'm'])], ['Declinação', sexagesimal(m.dec, ['°', '′'])], ['Agora em Goiânia', '', 'altura'], ['Temperatura', `${numero(m.temp)} K`], ['Tamanho', `${numero(m.raio, 2)} do Sol`], ['Distância', `${numero(m.anos)} anos-luz`]].map(linha).join('');
-  por('planetas').innerHTML = m.planetas.map((p) => linha([`${m.nome} ${p.letra}`, `${duracao(p.periodo)}, ${numero(p.raio, 1)} Terras`])).join('');
+  por('planetas').innerHTML = m.planetas.map((p) => linha([`${m.nome} ${p.letra}`, p.periodo ? `${duracao(p.periodo)}, ${numero(p.raio, 1)} Terras` : 'Gigante de gás'])).join('');
   por('fonte').textContent = 'Medidas do NASA Exoplanet Archive. Estrelas do mapa: d3-celestial.';
   history.replaceState(null, '', `#${encodeURIComponent(m.nome)}`);
   if (mover) voar(m.v); else pedir();
@@ -105,11 +107,11 @@ function sistema(t) {
   if (sis.width !== Math.round(w * e)) { sis.width = Math.round(w * e); sis.height = h * e; sis.style.height = `${h}px`; }
   s.setTransform(e, 0, 0, e, 0, 0); s.clearRect(0, 0, w, h);
   const maior = Math.max(...escolhida.planetas.map((p) => p.eixo)), k = Math.min(w / 2 - 26, 190) / maior, calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const estrela = Math.max(4, escolhida.raio * 0.00465 * k), rapido = Math.min(...escolhida.planetas.map((p) => p.periodo));
-  const corpos = escolhida.planetas.map((p, i) => { const a = i * 2.4 + 0.9 + (calmo ? 0 : 2 * Math.PI * t / 6000 * rapido / p.periodo); return { p, x: w / 2 + Math.sin(a) * p.eixo * k, y: h / 2 + Math.cos(a) * p.eixo * k * 0.52, frente: Math.cos(a) > 0 }; });
+  const estrela = Math.max(4, escolhida.raio * 0.00465 * k), rapido = Math.min(...escolhida.planetas.map((p) => p.periodo ?? 1));
+  const corpos = escolhida.planetas.map((p, i) => { const a = i * 2.4 + 0.9 + (calmo ? 0 : 2 * Math.PI * t / 6000 * rapido / (p.periodo ?? rapido)); return { p, x: w / 2 + Math.sin(a) * p.eixo * k, y: h / 2 + Math.cos(a) * p.eixo * k * 0.52, frente: Math.cos(a) > 0 }; });
   s.strokeStyle = '#46597d'; s.lineWidth = 1.2;
   for (const { p } of corpos) { s.beginPath(); s.ellipse(w / 2, h / 2, p.eixo * k, p.eixo * k * 0.52, 0, 0, 7); s.stroke(); }
-  const planeta = ({ p, x, y }) => { const r = 2.6 + Math.sqrt(p.raio) * 1.9; s.fillStyle = '#9fc0ff'; s.beginPath(); s.arc(x, y, r, 0, 7); s.fill(); s.fillStyle = '#fff'; s.font = '650 14px Archivo'; s.textAlign = 'center'; s.fillText(p.letra, x, y - r - 5); };
+  const planeta = ({ p, x, y }) => { const r = 2.6 + Math.sqrt(p.raio ?? 11) * 1.9; s.fillStyle = '#9fc0ff'; s.beginPath(); s.arc(x, y, r, 0, 7); s.fill(); s.fillStyle = '#fff'; s.font = '650 14px Archivo'; s.textAlign = 'center'; s.fillText(p.letra, x, y - r - 5); };
   corpos.filter((c) => !c.frente).forEach(planeta);
   s.fillStyle = corDaEstrela(escolhida.temp); s.beginPath(); s.arc(w / 2, h / 2, estrela, 0, 7); s.fill();
   corpos.filter((c) => c.frente).forEach(planeta);
@@ -127,7 +129,7 @@ tela.onpointermove = (e) => {
   if (dedos.size === 2) { const outro = [...dedos].find(([i]) => i !== e.pointerId)[1], d = (a) => Math.hypot(a[0] - outro[0], a[1] - outro[1]); aproximar(d(antes) / Math.max(1, d(novo))); } else mexer(novo[0] - antes[0], novo[1] - antes[1]);
   andou += Math.hypot(novo[0] - antes[0], novo[1] - antes[1]); dedos.set(e.pointerId, novo);
 };
-tela.onpointerup = (e) => { dedos.delete(e.pointerId); if (andou > 5) return; const m = mundos.map((x) => ({ x, p: proj(x.v) })).filter((c) => c.p).map((c) => ({ ...c, d: Math.hypot(c.p[0] - e.offsetX, c.p[1] - e.offsetY) })).sort((a, b) => a.d - b.d)[0]; if (m?.d < 26) escolher(m.x); };
+tela.onpointerup = (e) => { dedos.delete(e.pointerId); if (andou > 5) return; const m = mundos.map((x) => ({ x, p: proj(x.v) })).filter((c) => c.p).map((c) => ({ ...c, d: Math.hypot(c.p[0] - e.offsetX, c.p[1] - e.offsetY) })).sort((a, b) => a.d - b.d)[0]; if (m?.d < 26) { escolher(m.x); setTimeout(() => verDePerto(m.x), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 950); } };
 tela.onpointercancel = (e) => dedos.delete(e.pointerId);
 tela.addEventListener('wheel', (e) => { e.preventDefault(); aproximar(Math.exp(e.deltaY * 0.0012)); }, { passive: false });
 tela.onkeydown = (e) => { const a = { ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60] }[e.key]; if (a) mexer(...a); else if (e.key === '+' || e.key === '=') aproximar(0.85); else if (e.key === '-') aproximar(1.18); else return; e.preventDefault(); };
@@ -138,6 +140,7 @@ por('nomes').innerHTML = [...mundos, ...nomes].map((n) => `<option value="${n.no
 const simples = (t) => t.normalize('NFD').replace(/[\u0300-\u036f\s-]/g, '').toLowerCase();
 por('busca').onchange = ({ target }) => { const q = simples(target.value); if (!q) return; const m = mundos.find((x) => simples(x.nome).startsWith(q)); if (m) return escolher(m); const n = nomes.find((x) => simples(x.nome).startsWith(q)); if (n) voar(n.v); target.setCustomValidity(n ? '' : 'Não encontrei essa estrela'); target.reportValidity(); };
 por('busca').oninput = ({ target }) => target.setCustomValidity('');
+por('perto').onclick = () => verDePerto(escolhida);
 setInterval(() => aoVivo && pedir(), 1000);
 await document.fonts.ready; medir();
 escolher(mundos.find((m) => m.nome === decodeURIComponent(location.hash.slice(1))) ?? mundos[0], false);
