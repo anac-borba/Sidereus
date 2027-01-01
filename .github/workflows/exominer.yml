@@ -1,0 +1,34 @@
+name: ExoMiner++ da NASA
+on:
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Montar a lista de estrelas
+        run: |
+          mkdir -p /tmp/saida && chmod 777 /tmp/saida
+          { echo "tic_id,sector_run"; jq -r '"\(.tic),\(.setor_da_luz)-\(.setor_da_luz)"' resultados/estrelas/*.json; } | tee /tmp/estrelas.csv
+      - name: Rodar o modelo original, sem mudança
+        run: |
+          docker run --pids-limit=-1 --shm-size=4g -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e TF_NUM_INTRAOP_THREADS=2 \
+            -v /tmp/estrelas.csv:/tics_tbl.csv -v /tmp/saida:/outputs ghcr.io/nasa/exominer:latest \
+            --tic_ids_fp=/tics_tbl.csv --output_dir=/outputs --data_collection_mode=2min --num_processes=3 --num_jobs=4 --get_mast_urls_dv_reports=false \
+            --stellar_parameters_source=tess-spoc --ruwe_source=gaiadr2 --task=planet-validation --exominer_model=single --max_model_workers=1 2>&1 | tail -150
+          docker image inspect ghcr.io/nasa/exominer:latest --format '{{index .RepoDigests 0}}' > /tmp/imagem.txt
+      - if: always()
+        run: sudo find /tmp/saida -maxdepth 2 | head -60; sudo tail -40 /tmp/saida/run_main.log || true
+      - name: Guardar o resultado
+        run: |
+          mkdir -p resultados/exominer
+          sudo cp "$(sudo find /tmp/saida -name 'predictions_*.csv' | head -1)" resultados/exominer/notas.csv
+          sudo chown "$USER" resultados/exominer/notas.csv
+          cp /tmp/imagem.txt /tmp/estrelas.csv resultados/exominer/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add resultados/exominer
+          git diff --cached --quiet || { git commit -qm "Notas do ExoMiner++"; git pull -q --rebase; git push -q; }

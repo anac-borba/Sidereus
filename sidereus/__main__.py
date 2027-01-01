@@ -10,6 +10,7 @@ from . import __version__
 from .busca import procurar
 from .curva import juntar, ler
 from .exemplos import carregar, coletar
+from .fichas import ESTRELAS, fazer, pode_lacrar
 from .fontes import CANDIDATOS, PLANETAS, SemAcesso, baixar_estrela, consultar, indexar
 from .injecao import campanha, mapa
 from .investigacao import investigar
@@ -70,7 +71,7 @@ def comando_procurar(a):
                     "feita_em": datetime.now(UTC).isoformat(timespec="seconds"),
                     "versao": __version__,
                     "periodo": sinal.periodo,
-                    "quedas": proximos(sinal, datetime.now(UTC)),
+                    "quedas": proximos(sinal, datetime.now(UTC), curva.estrela.ra, curva.estrela.dec),
                 },
                 LIVRO,
             )
@@ -105,6 +106,33 @@ def comando_treinar(a):
     gravar("maquina.json", maquina)
     print(f"modelo: AUC {modelo['modelo']['auc']['valor']:.3f}; regra simples: {modelo['regra']['auc']['valor']:.3f}")
     print(f"máquina do tempo: {maquina['acertos']} de {maquina['total']} planetas; {maquina['impostores_apontados']} de {maquina['impostores']} impostores")
+
+
+def comando_fichas(a):
+    (RESULTADOS / "estrelas").mkdir(parents=True, exist_ok=True)
+    exemplos = carregar("dados/exemplos.jsonl.gz")
+    for tic in a.tic or ESTRELAS:
+        try:
+            ficha = fazer(tic, CRU, ORIGEM, exemplos)
+        except (SemAcesso, ValueError) as erro:
+            print(tic, "ficou de fora:", erro, flush=True)
+            continue
+        gravar(f"estrelas/{tic}.json", ficha)
+        print(tic, "feita:", ficha["nome"], f"{ficha['sinal']['periodo']:.6f}", ficha["previsao_do_passado"], flush=True)
+
+
+def comando_lacrar(a):
+    ja = {f["previsao"]["tic"] for f in ler_livro(LIVRO)}
+    for caminho in sorted((RESULTADOS / "estrelas").glob("*.json")):
+        ficha = json.loads(caminho.read_text(encoding="utf-8"))
+        if ficha["tic"] in ja or not pode_lacrar(ficha):
+            print(ficha["tic"], "não lacrada")
+            continue
+        s = ficha["sinal"]
+        previsao = {"tic": ficha["tic"], "nome": ficha["nome"], "feita_em": datetime.now(UTC).isoformat(timespec="seconds"), "versao": __version__, "periodo": s["periodo"]}
+        previsao |= {"erro_periodo": s["erro_periodo"], "t0_btjd": s["t0"], "setores": ficha["setores_usados"], "quedas": ficha["quedas"]}
+        lacrar(previsao, LIVRO)
+        print(ficha["tic"], ficha["nome"], "lacrada")
 
 
 def comando_publicados(a):
@@ -168,6 +196,9 @@ def principal(argumentos=None):
     s.add_argument("--de", type=int, default=1)
     s.add_argument("--ate", type=int, default=96)
     novo("treinar", comando_treinar, "treina o modelo e roda a máquina do tempo")
+    s = novo("fichas", comando_fichas, "faz a página de cada estrela")
+    s.add_argument("--tic", type=int, nargs="+")
+    novo("lacrar", comando_lacrar, "publica as previsões com lacre")
     novo("publicados", comando_publicados, "guarda as medidas publicadas que o site mostra")
     novo("catalogos", comando_catalogos, "baixa os catálogos da NASA")
     novo("conferir", comando_conferir, "confere os lacres das previsões")

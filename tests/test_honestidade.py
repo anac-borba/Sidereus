@@ -75,7 +75,7 @@ def test_lacre_denuncia_previsao_alterada(tmp_path):
 
 def test_erro_da_previsao_cresce_com_o_tempo():
     sinal = procurar(curva_falsa())[0]
-    perto, longe = (proximos(sinal, datetime(ano, 1, 1, tzinfo=UTC), 1)[0] for ano in (2019, 2027))
+    perto, longe = (proximos(sinal, datetime(ano, 1, 1, tzinfo=UTC), 84.3, -80.5, 1)[0] for ano in (2019, 2027))
     assert longe["erro_horas"] > 5 * perto["erro_horas"]
     assert perto["util"]
 

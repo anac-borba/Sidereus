@@ -91,8 +91,17 @@ def test_erro_informado_bate_com_o_erro_real():
     assert 0.5 < np.sqrt(np.mean(np.square(desvios))) < 1.8
 
 
-def test_agora_vira_btjd():
+def test_hora_na_terra_bate_com_o_astropy():
+    from astropy import units as u
+    from astropy.coordinates import EarthLocation, SkyCoord
+    from astropy.time import Time
+
     from sidereus.previsoes import para_btjd, para_data
 
-    assert para_btjd(datetime(2018, 8, 23, 12, tzinfo=UTC)) == pytest.approx(1354.0)
-    assert para_data(1354.0).startswith("2018-08-23T12:00")
+    quando = datetime(2026, 3, 20, 12, tzinfo=UTC)
+    centro = EarthLocation.from_geocentric(0, 0, 0, unit=u.m)
+    for ra, dec in ((0.0, 0.0), (180.0, 0.0), (84.3, -80.5)):
+        t = Time("2026-03-20T12:00:00", scale="utc", location=centro)
+        certo = (t.tdb + t.light_travel_time(SkyCoord(ra, dec, unit="deg"), "barycentric", ephemeris="builtin")).jd - 2457000
+        assert para_btjd(quando, ra, dec) == pytest.approx(certo, abs=1 / 86400)
+        assert abs((datetime.fromisoformat(para_data(certo, ra, dec)) - quando).total_seconds()) <= 2
