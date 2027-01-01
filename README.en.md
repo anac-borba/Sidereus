@@ -8,7 +8,7 @@ Inspired by [ExoMiner++](https://github.com/nasa/ExoMiner), the AI built at NASA
 
 ## How it works
 
-It removes the star's own variability, searches thousands of periods for repeating dips, runs seven checks that reject impostors such as eclipsing binaries and blended neighbours, and publishes hash-chained predictions of future transits before they happen.
+It removes the star's own variability, searches thousands of periods for repeating dips, runs eight checks that reject impostors such as eclipsing binaries and blended neighbours, and publishes hash-chained predictions of future transits before they happen.
 
 ## Status
 
@@ -17,12 +17,15 @@ It removes the star's own variability, searches thousands of periods for repeati
 | Simulated light: 40 hidden planets | right period in all 40 |
 | Simulated light: 40 stars with no planet | no false alarms |
 | Blind recovery of WASP-18 b, WASP-121 b and Pi Mensae c | all three found |
-| 100 randomly drawn stars with a confirmed planet, one sector each | 80 found (95% interval: 71 to 87) |
-| 100 randomly drawn stars with no known candidate | 5 had a signal that passed every check |
-| 400 fake planets injected into the real light of Pi Mensae | 277 found; none of the 81 smaller than 1.5 Earth radii |
-| Time machine, trained only on what was known by 2025 | not run yet |
+| 100 randomly drawn stars with a confirmed planet, one sector each | right period in 90; 69 passed every check |
+| 100 randomly drawn stars with no known candidate | 1 false alarm |
+| 800 fake planets injected into the real light of 40 stars | 536 found (67%); almost none smaller than 1.5 Earth radii |
+| Classifier, on 368 signals from unseen stars | 94% of what it calls a planet is one (fixed rules: 80%) |
+| Time machine, trained only on what was known by 2025 | flagged 44 of 74 planets confirmed in 2026; wrongly accepted 29 of 153 impostors |
 
-Pi Mensae c was missed on the first try; the cause and fix are in [docs/decisoes/0003](docs/decisoes/0003-ilhas-e-prova-as-cegas.md) (Portuguese). Pi Mensae is very bright, so expect lower injection rates on ordinary stars. The 5 signals are unvetted, not discoveries.
+The first blind test gave 80 planets and 5 false alarms. All five were [investigated](docs/decisoes/0004-destaque-e-nova-prova.md) (Portuguese): four were noise and one was a red dwarf star. The test was then repeated with a new draw. The rise from 80 to 90 is draw-to-draw variation, since the new check does not change the search, and 41 of the 100 planet hosts appear in both.
+
+Pi Mensae c was missed on the first try; the cause and fix are in [docs/decisoes/0003](docs/decisoes/0003-ilhas-e-prova-as-cegas.md) (Portuguese).
 
 ## Usage
 
@@ -34,7 +37,7 @@ python -m sidereus procurar --tic 261136679 --setor 1 4
 
 ## Limits
 
-The seven checks can be fooled by a very close neighbour star. The classifier is in the code but has not been trained on real stars yet. Planets seen only once are out of reach. A signal that passes here is a candidate, not a confirmed planet.
+A dwarf star is as big as a large planet and passes all eight checks; only the star's velocity tells them apart. The classifier learned from stars astronomers had already picked out, so it may do worse on ordinary ones. Planets seen only once are out of reach. A signal that passes here is a candidate, not a confirmed planet.
 
 ## Use of AI
 

@@ -34,5 +34,6 @@ if (i) {
 }
 if (c) {
   por('cegas').textContent = `${c.achou} de ${c.com_planeta}`;
-  por('cegas-sem').textContent = `Em ${c.sem_planeta} estrelas sem planeta conhecido, ${c.sinais_aprovados} tiveram um sinal aprovado nos testes.`;
+  const passou = c.estrelas.filter((x) => x.achou && !x.sinal.fisica.reprovado_em.length).length;
+  por('cegas-sem').textContent = `Desses, ${passou} passaram em todos os testes. Em ${c.sem_planeta} estrelas sem planeta conhecido, houve ${c.sinais_aprovados} ${c.sinais_aprovados === 1 ? 'alarme falso' : 'alarmes falsos'}.`;
 } else faltando('cegas');

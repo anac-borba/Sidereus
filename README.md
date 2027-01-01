@@ -12,7 +12,7 @@ Quando um planeta passa na frente da estrela, a luz dela cai um pouco, sempre no
 
 1. **Limpa** a luz, tirando a variação da própria estrela.
 2. **Procura** quedas que se repetem, em milhares de períodos.
-3. **Testa** o sinal com sete perguntas que derrubam impostores, como duas estrelas que se cobrem ou uma vizinha que aparece na mesma imagem.
+3. **Testa** o sinal com oito perguntas que derrubam impostores, como duas estrelas que se cobrem ou uma vizinha que aparece na mesma imagem.
 4. **Prevê** as próximas quedas e publica com um lacre, antes de acontecerem.
 
 ## Em que pé está
@@ -22,12 +22,15 @@ Quando um planeta passa na frente da estrela, a luz dela cai um pouco, sempre no
 | Luz simulada: 40 planetas escondidos | achou o período certo nos 40 |
 | Luz simulada: 40 estrelas sem planeta | nenhum alarme falso |
 | Reencontro de WASP-18 b, WASP-121 b e Pi Mensae c, sem saber o período | achou os três |
-| Às cegas: 100 estrelas sorteadas com planeta confirmado, um mês de luz de cada | achou 80 (intervalo de 95%: 71 a 87) |
-| Às cegas: 100 estrelas sem candidato conhecido | 5 tiveram um sinal aprovado nos testes |
-| 400 planetas falsos plantados na luz real de Pi Mensae | achou 277; nenhum dos 81 menores que 1,5 raio da Terra |
-| Máquina do Tempo, só com o que se sabia até 2025 | ainda não rodou |
+| Às cegas: 100 estrelas sorteadas com planeta confirmado, um mês de luz de cada | achou o período de 90; 69 passaram em todos os testes |
+| Às cegas: 100 estrelas sem candidato conhecido | 1 alarme falso |
+| 800 planetas falsos plantados na luz real de 40 estrelas | achou 536 (67%); quase nenhum menor que 1,5 raio da Terra |
+| Modelo, em 368 sinais de estrelas nunca vistas | 94% do que chama de planeta é planeta (regras fixas: 80%) |
+| Máquina do Tempo, só com o que se sabia até 2025 | apontou 44 dos 74 planetas confirmados em 2026; aceitou por engano 29 de 153 impostores |
 
-Na primeira tentativa, Pi Mensae c não apareceu. O motivo e a correção estão em [docs/decisoes/0003](docs/decisoes/0003-ilhas-e-prova-as-cegas.md). Pi Mensae é muito brilhante, então em estrelas comuns a taxa dos plantados será menor. Os 5 sinais não são planetas descobertos: ninguém os conferiu, e podem ser ruído ou pares de estrelas.
+A primeira prova às cegas deu 80 planetas e 5 alarmes falsos. Os cinco foram [investigados](docs/decisoes/0004-destaque-e-nova-prova.md): quatro eram ruído e um era uma estrela anã vermelha. A prova foi refeita com outro sorteio. A subida de 80 para 90 é variação do sorteio, porque o teste novo não muda a busca, e 41 das 100 estrelas com planeta aparecem nos dois.
+
+Na primeira tentativa, Pi Mensae c não apareceu. O motivo e a correção estão em [docs/decisoes/0003](docs/decisoes/0003-ilhas-e-prova-as-cegas.md).
 
 ## Como usar
 
@@ -37,6 +40,8 @@ python -m sidereus reencontro
 python -m sidereus cegas
 python -m sidereus procurar --tic 261136679 --setor 1 4
 python -m sidereus plantar --tic 261136679 --setor 1 --quantidade 200
+python -m sidereus investigar --tic 413162396
+python -m sidereus treinar
 python -m sidereus conferir
 ```
 
@@ -50,7 +55,7 @@ python -m sidereus conferir
 
 ## O que ele ainda não faz
 
-Os sete testes não veem tudo: uma vizinha muito próxima no céu pode enganar o programa. O modelo de aprendizado existe no código, mas ainda não foi treinado com estrelas reais. Planetas com uma só passagem nos dados ficam de fora.
+Os oito testes não veem tudo. Uma estrela anã tem o tamanho de um planeta grande e passa por todos: só a velocidade da estrela, medida pelo Gaia ou por telescópios em terra, separa os dois. O modelo aprendeu com estrelas que os astrônomos já tinham escolhido olhar, e pode acertar menos em estrelas comuns. Planetas com uma só passagem nos dados ficam de fora.
 
 ## Uso de IA
 
