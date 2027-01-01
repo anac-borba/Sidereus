@@ -1,7 +1,7 @@
 {
-  "feito_em": "2027-01-01T14:24:24+00:00",
+  "feito_em": "2027-01-01T14:29:18+00:00",
   "versao": "0.1.0",
-  "passou": false,
+  "passou": true,
   "planetas": [
     {
       "nome": "WASP-18 b",
@@ -14,12 +14,12 @@
       "achou": true,
       "sinal": {
         "tic": 100100827,
-        "periodo": 0.9414550369451421,
+        "periodo": 0.9414550369451354,
         "t0": 1378.9356110767358,
         "duracao": 0.08333333333333333,
-        "profundidade": 0.010291445746537176,
-        "sinal_ruido": 368.50739921797316,
-        "destaque": 64.37360421498134,
+        "profundidade": 0.010291445746536954,
+        "sinal_ruido": 368.507399215724,
+        "destaque": 64.3736042149768,
         "transitos": 46,
         "erro_periodo": 3.6692627940422217e-06,
         "erro_t0": 6.145092437596424e-05
@@ -88,7 +88,7 @@
           "unidade": "raios da Terra"
         }
       ],
-      "raio_terras": 14.917084564789612
+      "raio_terras": 14.91708456478945
     },
     {
       "nome": "WASP-121 b",
@@ -100,15 +100,15 @@
       "achou": true,
       "sinal": {
         "tic": 22529346,
-        "periodo": 1.2749383381082653,
+        "periodo": 1.2749383381082666,
         "t0": 1503.4732667275664,
         "duracao": 0.10124999999999998,
         "profundidade": 0.015956110051156935,
-        "sinal_ruido": 244.85523636790597,
-        "destaque": 29.243724176445706,
+        "sinal_ruido": 244.85523636863593,
+        "destaque": 29.243724176444925,
         "transitos": 18,
-        "erro_periodo": 2.3808319969401035e-05,
-        "erro_t0": 0.00013397690034443885
+        "erro_periodo": 2.3808319969398426e-05,
+        "erro_t0": 0.00013397690034442416
       },
       "fisica": {
         "passou": 7,
@@ -184,9 +184,84 @@
         "tess2018206045859-s0001-0000000261136679-0120-s_lc.fits",
         "tess2018292075959-s0004-0000000261136679-0124-s_lc.fits"
       ],
-      "achou": false,
-      "sinal": null,
-      "fisica": null
+      "achou": true,
+      "sinal": {
+        "tic": 261136679,
+        "periodo": 6.2673979861435685,
+        "t0": 1369.3763519935583,
+        "duracao": 0.12499999999999997,
+        "profundidade": 0.0003019278036656692,
+        "sinal_ruido": 34.94329597363958,
+        "destaque": 19.57952335981492,
+        "transitos": 8,
+        "erro_periodo": 0.00035664240298120814,
+        "erro_t0": 0.002349427128941575
+      },
+      "fisica": {
+        "passou": 7,
+        "feitos": 7,
+        "total": 7,
+        "reprovado_em": []
+      },
+      "testes": [
+        {
+          "nome": "sinal",
+          "pergunta": "A queda é mais forte que o ruído?",
+          "passou": true,
+          "valor": 34.981,
+          "limite": 7.1,
+          "unidade": "sinal/ruído"
+        },
+        {
+          "nome": "repeticao",
+          "pergunta": "A queda foi vista pelo menos três vezes?",
+          "passou": true,
+          "valor": 8.0,
+          "limite": 3,
+          "unidade": "quedas"
+        },
+        {
+          "nome": "pares_impares",
+          "pergunta": "As quedas têm todas a mesma profundidade?",
+          "passou": true,
+          "valor": 0.317,
+          "limite": 4.0,
+          "unidade": "sigma"
+        },
+        {
+          "nome": "segunda_queda",
+          "pergunta": "Falta uma segunda queda no resto da órbita?",
+          "passou": true,
+          "valor": 3.3347,
+          "limite": 7.0,
+          "unidade": "sigma"
+        },
+        {
+          "nome": "forma",
+          "pergunta": "O fundo da queda é chato, e não em V?",
+          "passou": true,
+          "valor": 0.7,
+          "limite": 0.25,
+          "unidade": "fração"
+        },
+        {
+          "nome": "deslocamento",
+          "pergunta": "A luz fica no mesmo lugar durante a queda?",
+          "passou": true,
+          "valor": 4.9636,
+          "limite": 5.0,
+          "unidade": "sigma"
+        },
+        {
+          "nome": "tamanho",
+          "pergunta": "O corpo cabe no tamanho de um planeta?",
+          "passou": true,
+          "valor": 2.1799,
+          "limite": 22.418,
+          "unidade": "raios da Terra"
+        }
+      ],
+      "raio_terras": 2.1799352725258836
     }
   ]
 }

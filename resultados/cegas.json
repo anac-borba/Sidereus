@@ -1,0 +1,3866 @@
+{
+  "feito_em": "2027-01-01T14:38:03+00:00",
+  "versao": "0.1.0",
+  "semente": 2027,
+  "setores": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "com_planeta": 100,
+  "achou": 80,
+  "intervalo": [
+    0.7111690380734977,
+    0.8666340774409013
+  ],
+  "sem_planeta": 100,
+  "sinais": 35,
+  "sinais_aprovados": 5,
+  "estrelas": [
+    {
+      "grupo": "com",
+      "tic": 406941612,
+      "setor": 12,
+      "planetas": [
+        {
+          "toi": "912.01",
+          "periodo": 4.6780659,
+          "queda_ppm": 1835.605525
+        }
+      ],
+      "sinal": {
+        "periodo": 4.6777711745121335,
+        "sinal_ruido": 17.113745783239207,
+        "destaque": 18.42263146824937,
+        "raio_terras": 1.9531057032049337,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 122617317,
+      "setor": 3,
+      "planetas": [
+        {
+          "toi": "4311.01",
+          "periodo": 15.0700779,
+          "queda_ppm": 852.6165721
+        },
+        {
+          "toi": "4311.02",
+          "periodo": 0.9902892,
+          "queda_ppm": 278.9096992
+        }
+      ],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "com",
+      "tic": 139733308,
+      "setor": 5,
+      "planetas": [
+        {
+          "toi": "452.01",
+          "periodo": 4.7633952,
+          "queda_ppm": 13160.629831
+        }
+      ],
+      "sinal": {
+        "periodo": 4.763520296190435,
+        "sinal_ruido": 76.1554026125133,
+        "destaque": 32.179497679520814,
+        "raio_terras": 10.616428833237842,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 260004324,
+      "setor": 2,
+      "planetas": [
+        {
+          "toi": "704.01",
+          "periodo": 3.8143136,
+          "queda_ppm": 460.8504633
+        }
+      ],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "com",
+      "tic": 14614418,
+      "setor": 10,
+      "planetas": [
+        {
+          "toi": "750.01",
+          "periodo": 0.8378453,
+          "queda_ppm": 21355.7850721
+        }
+      ],
+      "sinal": {
+        "periodo": 0.8377942206301502,
+        "sinal_ruido": 73.0124825818544,
+        "destaque": 28.829755846518808,
+        "raio_terras": 15.91925249463743,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 231663901,
+      "setor": 1,
+      "planetas": [
+        {
+          "toi": "101.01",
+          "periodo": 1.4303699,
+          "queda_ppm": 18960.7122944
+        }
+      ],
+      "sinal": {
+        "periodo": 1.430364864996762,
+        "sinal_ruido": 102.34036254107151,
+        "destaque": 32.93474947292126,
+        "raio_terras": 13.019312668489752,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 178709444,
+      "setor": 10,
+      "planetas": [
+        {
+          "toi": "762.01",
+          "periodo": 3.4716808,
+          "queda_ppm": 30624.6434599
+        }
+      ],
+      "sinal": {
+        "periodo": 3.4717957794864813,
+        "sinal_ruido": 31.717584091419006,
+        "destaque": 28.57422135155924,
+        "raio_terras": 7.692103505138656,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 178284730,
+      "setor": 4,
+      "planetas": [
+        {
+          "toi": "418.01",
+          "periodo": 2.2359865,
+          "queda_ppm": 19058.0137423
+        }
+      ],
+      "sinal": {
+        "periodo": 2.2359882629351455,
+        "sinal_ruido": 116.00544314705238,
+        "destaque": 29.300145693521593,
+        "raio_terras": 11.842565659739826,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 120896927,
+      "setor": 3,
+      "planetas": [
+        {
+          "toi": "402.01",
+          "periodo": 4.7559995,
+          "queda_ppm": 360.5191272
+        },
+        {
+          "toi": "402.02",
+          "periodo": 17.1796673,
+          "queda_ppm": 561.3005312
+        }
+      ],
+      "sinal": {
+        "periodo": 4.764512651575576,
+        "sinal_ruido": 12.647740733129456,
+        "destaque": 4.450426495293203,
+        "raio_terras": 1.6020471632277342,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 144065872,
+      "setor": 1,
+      "planetas": [
+        {
+          "toi": "105.01",
+          "periodo": 2.1846669,
+          "queda_ppm": 11535.5475157
+        }
+      ],
+      "sinal": {
+        "periodo": 2.184672039287677,
+        "sinal_ruido": 359.963864732637,
+        "destaque": 25.346640284261678,
+        "raio_terras": 14.339930877258748,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 299798795,
+      "setor": 13,
+      "planetas": [
+        {
+          "toi": "1224.01",
+          "periodo": 4.1782656,
+          "queda_ppm": 2537.6781602
+        },
+        {
+          "toi": "1224.02",
+          "periodo": 17.9453645,
+          "queda_ppm": 5480.684864
+        }
+      ],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "com",
+      "tic": 54962195,
+      "setor": 9,
+      "planetas": [
+        {
+          "toi": "663.01",
+          "periodo": 2.5989031,
+          "queda_ppm": 1953.2615465
+        },
+        {
+          "toi": "663.02",
+          "periodo": 4.6955986,
+          "queda_ppm": 1969.101717
+        },
+        {
+          "toi": "663.03",
+          "periodo": 7.1024749,
+          "queda_ppm": 1317.715762
+        }
+      ],
+      "sinal": {
+        "periodo": 2.5999335337136893,
+        "sinal_ruido": 12.630285171190662,
+        "destaque": 12.249070741911597,
+        "raio_terras": 2.4126653392069315,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 55092869,
+      "setor": 9,
+      "planetas": [
+        {
+          "toi": "664.01",
+          "periodo": 4.7359232,
+          "queda_ppm": 2338.8745559
+        }
+      ],
+      "sinal": {
+        "periodo": 4.735749284002101,
+        "sinal_ruido": 114.59019713831422,
+        "destaque": 17.738734847613937,
+        "raio_terras": 14.399693432122909,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 391903064,
+      "setor": 6,
+      "planetas": [
+        {
+          "toi": "3353.01",
+          "periodo": 4.6658022,
+          "queda_ppm": 513.7476343
+        }
+      ],
+      "sinal": {
+        "periodo": 8.754025891805082,
+        "sinal_ruido": 14.000748454983965,
+        "destaque": 1.6818223990227,
+        "raio_terras": 10.011521985067471,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "com",
+      "tic": 83092282,
+      "setor": 9,
+      "planetas": [
+        {
+          "toi": "622.01",
+          "periodo": 6.4025295,
+          "queda_ppm": 3814.9508945
+        }
+      ],
+      "sinal": {
+        "periodo": 6.4021680602294495,
+        "sinal_ruido": 97.82606557489302,
+        "destaque": 21.70511783458993,
+        "raio_terras": 9.16020431156803,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 12862099,
+      "setor": 3,
+      "planetas": [
+        {
+          "toi": "259.01",
+          "periodo": 2.4238226,
+          "queda_ppm": 16167.1783697
+        }
+      ],
+      "sinal": {
+        "periodo": 2.423710370243004,
+        "sinal_ruido": 69.7809630072217,
+        "destaque": 26.895656965552543,
+        "raio_terras": 12.800051442464257,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 391949880,
+      "setor": 8,
+      "planetas": [
+        {
+          "toi": "128.01",
+          "periodo": 4.9404801,
+          "queda_ppm": 417.0085167
+        }
+      ],
+      "sinal": {
+        "periodo": 4.939957219178393,
+        "sinal_ruido": 13.816695427633201,
+        "destaque": 10.171189957506797,
+        "raio_terras": 2.776701699100998,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 317548889,
+      "setor": 6,
+      "planetas": [
+        {
+          "toi": "480.01",
+          "periodo": 6.8659582,
+          "queda_ppm": 334.0145589
+        }
+      ],
+      "sinal": {
+        "periodo": 6.864665213347795,
+        "sinal_ruido": 14.728823028714967,
+        "destaque": 12.320241264495923,
+        "raio_terras": 2.8973944290785405,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 452808876,
+      "setor": 5,
+      "planetas": [
+        {
+          "toi": "453.01",
+          "periodo": 2.70582,
+          "queda_ppm": 7500.0
+        }
+      ],
+      "sinal": {
+        "periodo": 2.705829385597789,
+        "sinal_ruido": 197.0043742761036,
+        "destaque": 11.637289627481316,
+        "raio_terras": 18.483125644229286,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 426032475,
+      "setor": 13,
+      "planetas": [
+        {
+          "toi": "6729.01",
+          "periodo": 7.837455,
+          "queda_ppm": 148.628183
+        },
+        {
+          "toi": "6729.02",
+          "periodo": 3.8638303,
+          "queda_ppm": 109.0
+        }
+      ],
+      "sinal": {
+        "periodo": 7.48432700209128,
+        "sinal_ruido": 11.253792660181144,
+        "destaque": 5.63640553857089,
+        "raio_terras": 3.8510267273189633,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "forma"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "com",
+      "tic": 306362738,
+      "setor": 6,
+      "planetas": [
+        {
+          "toi": "479.01",
+          "periodo": 2.7817379,
+          "queda_ppm": 12808.3940801
+        }
+      ],
+      "sinal": {
+        "periodo": 2.781871497559841,
+        "sinal_ruido": 135.1950713189786,
+        "destaque": 20.179883215261057,
+        "raio_terras": 12.215193256151798,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 219698950,
+      "setor": 10,
+      "planetas": [
+        {
+          "toi": "766.01",
+          "periodo": 3.4464529,
+          "queda_ppm": 16320.7911726
+        }
+      ],
+      "sinal": {
+        "periodo": 3.44661252543323,
+        "sinal_ruido": 111.90782248001429,
+        "destaque": 26.949897900870713,
+        "raio_terras": 12.214118446804008,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 281459670,
+      "setor": 2,
+      "planetas": [
+        {
+          "toi": "110.01",
+          "periodo": 3.1743504,
+          "queda_ppm": 15457.3247576
+        }
+      ],
+      "sinal": {
+        "periodo": 3.17454040145919,
+        "sinal_ruido": 81.49841913376655,
+        "destaque": 29.376029627848474,
+        "raio_terras": 15.070732754936722,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 52204645,
+      "setor": 2,
+      "planetas": [
+        {
+          "toi": "209.01",
+          "periodo": 4.3794298,
+          "queda_ppm": 969.6957616
+        }
+      ],
+      "sinal": {
+        "periodo": 4.378710584430841,
+        "sinal_ruido": 11.046735508986245,
+        "destaque": 12.724941778629425,
+        "raio_terras": 2.554491243334533,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 186812530,
+      "setor": 7,
+      "planetas": [
+        {
+          "toi": "503.01",
+          "periodo": 3.6773543,
+          "queda_ppm": 3949.0
+        }
+      ],
+      "sinal": {
+        "periodo": 3.6774404141251646,
+        "sinal_ruido": 60.769882607635324,
+        "destaque": 31.01056788370815,
+        "raio_terras": 10.146821769224115,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "forma"
+          ]
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 271596225,
+      "setor": 3,
+      "planetas": [
+        {
+          "toi": "797.01",
+          "periodo": 1.8007935,
+          "queda_ppm": 622.5482076
+        }
+      ],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "com",
+      "tic": 55650590,
+      "setor": 2,
+      "planetas": [
+        {
+          "toi": "206.01",
+          "periodo": 0.7363132,
+          "queda_ppm": 1322.5461054
+        }
+      ],
+      "sinal": {
+        "periodo": 0.73624832859641,
+        "sinal_ruido": 7.241908284613191,
+        "destaque": 9.470194287402013,
+        "raio_terras": 1.4176508403313492,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 122612091,
+      "setor": 4,
+      "planetas": [
+        {
+          "toi": "264.01",
+          "periodo": 2.2167436,
+          "queda_ppm": 4239.7484463
+        }
+      ],
+      "sinal": {
+        "periodo": 2.2166715782485644,
+        "sinal_ruido": 95.39699562709555,
+        "destaque": 18.846366333124426,
+        "raio_terras": 18.716465676089744,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 281909674,
+      "setor": 6,
+      "planetas": [
+        {
+          "toi": "534.01",
+          "periodo": 4.0350444,
+          "queda_ppm": 11850.4722606
+        }
+      ],
+      "sinal": {
+        "periodo": 4.035236850508293,
+        "sinal_ruido": 9.101933775310286,
+        "destaque": 9.497376504139677,
+        "raio_terras": 13.750079187284408,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 9725627,
+      "setor": 2,
+      "planetas": [
+        {
+          "toi": "239.01",
+          "periodo": 4.1567834,
+          "queda_ppm": 4830.1859522
+        }
+      ],
+      "sinal": {
+        "periodo": 4.157337670349422,
+        "sinal_ruido": 61.95003553423952,
+        "destaque": 23.26200328724487,
+        "raio_terras": 10.033671098717202,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 119292328,
+      "setor": 6,
+      "planetas": [
+        {
+          "toi": "512.01",
+          "periodo": 7.1887332,
+          "queda_ppm": 285.257999
+        }
+      ],
+      "sinal": {
+        "periodo": 10.291291589167553,
+        "sinal_ruido": 7.076480627639725,
+        "destaque": 3.8546876307635576,
+        "raio_terras": 1.8245309219252235,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "com",
+      "tic": 279741379,
+      "setor": 1,
+      "planetas": [
+        {
+          "toi": "186.01",
+          "periodo": 35.6133889,
+          "queda_ppm": 1397.6487373
+        },
+        {
+          "toi": "186.02",
+          "periodo": 7.7897886,
+          "queda_ppm": 169.0703497
+        }
+      ],
+      "sinal": {
+        "periodo": 11.84209957039528,
+        "sinal_ruido": 17.948062938459145,
+        "destaque": 6.12262875028785,
+        "raio_terras": 2.3515874051590027,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "pares_impares"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "com",
+      "tic": 16288184,
+      "setor": 12,
+      "planetas": [
+        {
+          "toi": "1049.01",
+          "periodo": 2.1805333,
+          "queda_ppm": 16399.8584641
+        }
+      ],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "com",
+      "tic": 354944123,
+      "setor": 13,
+      "planetas": [
+        {
+          "toi": "4342.01",
+          "periodo": 5.538329,
+          "queda_ppm": 1407.1118648
+        },
+        {
+          "toi": "4342.02",
+          "periodo": 10.6886084,
+          "queda_ppm": 1501.1726341
+        }
+      ],
+      "sinal": {
+        "periodo": 5.536640181776966,
+        "sinal_ruido": 10.057328794502219,
+        "destaque": 8.484202588925399,
+        "raio_terras": 2.492383322580339,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 159951311,
+      "setor": 3,
+      "planetas": [
+        {
+          "toi": "265.01",
+          "periodo": 5.9242661,
+          "queda_ppm": 11796.3303624
+        }
+      ],
+      "sinal": {
+        "periodo": 5.925000604532418,
+        "sinal_ruido": 77.55591814420987,
+        "destaque": 30.923169261836797,
+        "raio_terras": 9.799798081663493,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 439456714,
+      "setor": 3,
+      "planetas": [
+        {
+          "toi": "277.01",
+          "periodo": 3.9934418,
+          "queda_ppm": 6651.9983225
+        }
+      ],
+      "sinal": {
+        "periodo": 3.9937989099470954,
+        "sinal_ruido": 20.937548119743877,
+        "destaque": 17.00885104896451,
+        "raio_terras": 4.376916158057344,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 382391899,
+      "setor": 4,
+      "planetas": [
+        {
+          "toi": "391.01",
+          "periodo": 1.9550932,
+          "queda_ppm": 19634.9908668
+        }
+      ],
+      "sinal": {
+        "periodo": 1.955100617562234,
+        "sinal_ruido": 188.47781089161106,
+        "destaque": 31.03305212979318,
+        "raio_terras": 12.88912447308317,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 280210963,
+      "setor": 6,
+      "planetas": [
+        {
+          "toi": "535.01",
+          "periodo": 2.8280391,
+          "queda_ppm": 28860.8258278
+        }
+      ],
+      "sinal": {
+        "periodo": 2.827982341777111,
+        "sinal_ruido": 14.106261344714165,
+        "destaque": 14.237908042045365,
+        "raio_terras": 19.135478380829127,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 452866790,
+      "setor": 7,
+      "planetas": [
+        {
+          "toi": "488.01",
+          "periodo": 1.1979996,
+          "queda_ppm": 1150.3177297
+        }
+      ],
+      "sinal": {
+        "periodo": 1.1979723472063666,
+        "sinal_ruido": 11.708955488046827,
+        "destaque": 16.455689741163308,
+        "raio_terras": 1.2334544160529815,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 260647166,
+      "setor": 11,
+      "planetas": [
+        {
+          "toi": "1233.01",
+          "periodo": 14.1758947,
+          "queda_ppm": 907.1324529
+        },
+        {
+          "toi": "1233.02",
+          "periodo": 19.5901578,
+          "queda_ppm": 1182.6678641
+        },
+        {
+          "toi": "1233.03",
+          "periodo": 6.2036219,
+          "queda_ppm": 548.9044399
+        },
+        {
+          "toi": "1233.04",
+          "periodo": 3.79589,
+          "queda_ppm": 317.5272928
+        }
+      ],
+      "sinal": {
+        "periodo": 7.618943303109477,
+        "sinal_ruido": 31.41280536632085,
+        "destaque": 6.610658907932199,
+        "raio_terras": 3.2209795196171997,
+        "fisica": {
+          "passou": 5,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "pares_impares",
+            "deslocamento"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "com",
+      "tic": 179317684,
+      "setor": 9,
+      "planetas": [
+        {
+          "toi": "163.01",
+          "periodo": 4.2311173,
+          "queda_ppm": 7261.2759361
+        }
+      ],
+      "sinal": {
+        "periodo": 4.230761011218845,
+        "sinal_ruido": 93.82415871854728,
+        "destaque": 20.7950947944797,
+        "raio_terras": 15.00355565555229,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 294301883,
+      "setor": 10,
+      "planetas": [
+        {
+          "toi": "774.01",
+          "periodo": 4.4656306,
+          "queda_ppm": 17361.1064238
+        }
+      ],
+      "sinal": {
+        "periodo": 4.4653329258594745,
+        "sinal_ruido": 140.44696241230685,
+        "destaque": 27.379775094302616,
+        "raio_terras": 15.27613704866335,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 270380593,
+      "setor": 4,
+      "planetas": [
+        {
+          "toi": "465.01",
+          "periodo": 3.8361623,
+          "queda_ppm": 5357.5774934
+        }
+      ],
+      "sinal": {
+        "periodo": 3.836444009799961,
+        "sinal_ruido": 48.71055722674806,
+        "destaque": 22.417992324634042,
+        "raio_terras": 6.656057477627303,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 251848941,
+      "setor": 2,
+      "planetas": [
+        {
+          "toi": "178.01",
+          "periodo": 6.5578513,
+          "queda_ppm": 1596.0
+        },
+        {
+          "toi": "178.02",
+          "periodo": 20.708504,
+          "queda_ppm": 1657.067907
+        },
+        {
+          "toi": "178.03",
+          "periodo": 9.9616347,
+          "queda_ppm": 1084.4327062
+        },
+        {
+          "toi": "178.04",
+          "periodo": 3.2384253,
+          "queda_ppm": 532.7580623
+        },
+        {
+          "toi": "178.05",
+          "periodo": 15.2321843,
+          "queda_ppm": 1228.5332287
+        }
+      ],
+      "sinal": {
+        "periodo": 6.558736292803316,
+        "sinal_ruido": 15.024440798877148,
+        "destaque": 11.973013301392497,
+        "raio_terras": 2.738448498060312,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 101011575,
+      "setor": 8,
+      "planetas": [
+        {
+          "toi": "560.01",
+          "periodo": 6.3980642,
+          "queda_ppm": 1656.0
+        },
+        {
+          "toi": "560.02",
+          "periodo": 18.8792871,
+          "queda_ppm": 1199.0
+        }
+      ],
+      "sinal": {
+        "periodo": 6.398357341848647,
+        "sinal_ruido": 22.53260849661644,
+        "destaque": 13.54521384341922,
+        "raio_terras": 2.6150658282065584,
+        "fisica": {
+          "passou": 5,
+          "feitos": 6,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao"
+          ]
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 98796344,
+      "setor": 4,
+      "planetas": [
+        {
+          "toi": "455.01",
+          "periodo": 5.358776,
+          "queda_ppm": 2708.4393715
+        }
+      ],
+      "sinal": {
+        "periodo": 10.563797525422391,
+        "sinal_ruido": 10.552937213088184,
+        "destaque": 6.8024988941934454,
+        "raio_terras": 2.1193658218963543,
+        "fisica": {
+          "passou": 4,
+          "feitos": 6,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao",
+            "forma"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "com",
+      "tic": 111991770,
+      "setor": 11,
+      "planetas": [
+        {
+          "toi": "820.01",
+          "periodo": 3.752062,
+          "queda_ppm": 9500.430305
+        }
+      ],
+      "sinal": {
+        "periodo": 3.7522493295816517,
+        "sinal_ruido": 128.4093149157017,
+        "destaque": 16.669498693709837,
+        "raio_terras": 15.426751421098936,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 366568760,
+      "setor": 7,
+      "planetas": [
+        {
+          "toi": "5121.01",
+          "periodo": 8.4071591,
+          "queda_ppm": 533.0
+        }
+      ],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "com",
+      "tic": 224225541,
+      "setor": 2,
+      "planetas": [
+        {
+          "toi": "251.01",
+          "periodo": 4.9377227,
+          "queda_ppm": 844.8199092
+        }
+      ],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "com",
+      "tic": 166836920,
+      "setor": 3,
+      "planetas": [
+        {
+          "toi": "267.01",
+          "periodo": 5.7525804,
+          "queda_ppm": 5301.7998237
+        }
+      ],
+      "sinal": {
+        "periodo": 5.75190099779412,
+        "sinal_ruido": 135.89512665608277,
+        "destaque": 9.918931351134127,
+        "raio_terras": 13.532345497686704,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 271168962,
+      "setor": 11,
+      "planetas": [
+        {
+          "toi": "828.01",
+          "periodo": 5.3220505,
+          "queda_ppm": 6562.7794806
+        }
+      ],
+      "sinal": {
+        "periodo": 5.3220878858743035,
+        "sinal_ruido": 146.30036706079392,
+        "destaque": 16.82129227105137,
+        "raio_terras": 16.80892847242466,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 36734222,
+      "setor": 9,
+      "planetas": [
+        {
+          "toi": "656.01",
+          "periodo": 0.8134733,
+          "queda_ppm": 25866.83474
+        }
+      ],
+      "sinal": {
+        "periodo": 0.8134726176701902,
+        "sinal_ruido": 268.1083373430844,
+        "destaque": 36.39574237631491,
+        "raio_terras": 12.871222710163766,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 44647437,
+      "setor": 4,
+      "planetas": [
+        {
+          "toi": "435.01",
+          "periodo": 3.352907,
+          "queda_ppm": 4205.1961016
+        }
+      ],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "com",
+      "tic": 355703913,
+      "setor": 2,
+      "planetas": [
+        {
+          "toi": "111.01",
+          "periodo": 2.1061569,
+          "queda_ppm": 12142.2238514
+        }
+      ],
+      "sinal": {
+        "periodo": 2.1061526085964957,
+        "sinal_ruido": 26.94834584122881,
+        "destaque": 31.376067736078813,
+        "raio_terras": 10.366753563478177,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "forma"
+          ]
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 35857242,
+      "setor": 4,
+      "planetas": [
+        {
+          "toi": "400.01",
+          "periodo": 3.6344447,
+          "queda_ppm": 9230.0
+        }
+      ],
+      "sinal": {
+        "periodo": 3.6345160000192425,
+        "sinal_ruido": 75.14748880256438,
+        "destaque": 16.818233753472448,
+        "raio_terras": 14.176170950580119,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "deslocamento"
+          ]
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 29344935,
+      "setor": 1,
+      "planetas": [
+        {
+          "toi": "109.01",
+          "periodo": 2.76676,
+          "queda_ppm": 14947.4387827
+        }
+      ],
+      "sinal": {
+        "periodo": 2.7666317286786493,
+        "sinal_ruido": 42.94029781803937,
+        "destaque": 25.013104015955644,
+        "raio_terras": 12.69843148547839,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 1129033,
+      "setor": 4,
+      "planetas": [
+        {
+          "toi": "398.01",
+          "periodo": 1.3600283,
+          "queda_ppm": 19427.6944703
+        }
+      ],
+      "sinal": {
+        "periodo": 1.3600231194928714,
+        "sinal_ruido": 267.9873831195852,
+        "destaque": 23.0564509163882,
+        "raio_terras": 13.757815543455976,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "deslocamento"
+          ]
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 380589029,
+      "setor": 13,
+      "planetas": [
+        {
+          "toi": "1084.01",
+          "periodo": 1.3484961,
+          "queda_ppm": 18463.7636682
+        }
+      ],
+      "sinal": {
+        "periodo": 1.3484877299032902,
+        "sinal_ruido": 131.97355064353616,
+        "destaque": 38.973819131875935,
+        "raio_terras": 16.74860132170953,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 466840711,
+      "setor": 10,
+      "planetas": [
+        {
+          "toi": "839.01",
+          "periodo": 2.4855428,
+          "queda_ppm": 17549.6797518
+        }
+      ],
+      "sinal": {
+        "periodo": 2.482358257384484,
+        "sinal_ruido": 8.248631371247345,
+        "destaque": 8.642513448561463,
+        "raio_terras": 25.757688089224807,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "tamanho"
+          ]
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 153065527,
+      "setor": 4,
+      "planetas": [
+        {
+          "toi": "406.01",
+          "periodo": 13.1757294,
+          "queda_ppm": 2479.3477138
+        },
+        {
+          "toi": "406.02",
+          "periodo": 6.614911,
+          "queda_ppm": 1060.5715819
+        }
+      ],
+      "sinal": {
+        "periodo": 4.397285796650777,
+        "sinal_ruido": 9.330512554579173,
+        "destaque": 5.3225071503473895,
+        "raio_terras": 1.8539415928485852,
+        "fisica": {
+          "passou": 5,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "pares_impares",
+            "forma"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "com",
+      "tic": 422655579,
+      "setor": 4,
+      "planetas": [
+        {
+          "toi": "388.01",
+          "periodo": 2.9036858,
+          "queda_ppm": 4642.2749148
+        }
+      ],
+      "sinal": {
+        "periodo": 2.90388327771793,
+        "sinal_ruido": 118.61523112278951,
+        "destaque": 16.22146212312993,
+        "raio_terras": 15.64072365959014,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "deslocamento"
+          ]
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 413376180,
+      "setor": 10,
+      "planetas": [
+        {
+          "toi": "781.01",
+          "periodo": 1.3541342,
+          "queda_ppm": 20039.5506701
+        }
+      ],
+      "sinal": {
+        "periodo": 1.3541245773383315,
+        "sinal_ruido": 83.0702678952708,
+        "destaque": 25.73304269431313,
+        "raio_terras": 13.93791600848096,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 100990000,
+      "setor": 4,
+      "planetas": [
+        {
+          "toi": "411.01",
+          "periodo": 9.5730787,
+          "queda_ppm": 288.090893
+        },
+        {
+          "toi": "411.02",
+          "periodo": 4.0403007,
+          "queda_ppm": 143.5196245
+        }
+      ],
+      "sinal": {
+        "periodo": 5.100386509865605,
+        "sinal_ruido": 14.970322232258617,
+        "destaque": 6.27900210130529,
+        "raio_terras": 1.8763854467827945,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "com",
+      "tic": 262530407,
+      "setor": 2,
+      "planetas": [
+        {
+          "toi": "177.01",
+          "periodo": 2.8531016,
+          "queda_ppm": 1547.1068927
+        }
+      ],
+      "sinal": {
+        "periodo": 2.853375475959224,
+        "sinal_ruido": 18.904937031511338,
+        "destaque": 17.379199937923826,
+        "raio_terras": 2.1478088570883025,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 261867566,
+      "setor": 12,
+      "planetas": [
+        {
+          "toi": "905.01",
+          "periodo": 3.7395716,
+          "queda_ppm": 15256.9023477
+        }
+      ],
+      "sinal": {
+        "periodo": 3.739561056370567,
+        "sinal_ruido": 96.3939052951113,
+        "destaque": 30.505429195445988,
+        "raio_terras": 12.825502364478712,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 36352297,
+      "setor": 6,
+      "planetas": [
+        {
+          "toi": "547.01",
+          "periodo": 1.5089635,
+          "queda_ppm": 13140.0
+        }
+      ],
+      "sinal": {
+        "periodo": 1.5090335523635083,
+        "sinal_ruido": 64.72566460791924,
+        "destaque": 20.225598223133222,
+        "raio_terras": 19.530757479700057,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "deslocamento"
+          ]
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 6663331,
+      "setor": 13,
+      "planetas": [
+        {
+          "toi": "1068.01",
+          "periodo": 3.180362,
+          "queda_ppm": 21192.463324
+        }
+      ],
+      "sinal": {
+        "periodo": 3.1807920171536894,
+        "sinal_ruido": 40.53624730867125,
+        "destaque": 24.135200605975015,
+        "raio_terras": 13.411399239374484,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 97409519,
+      "setor": 1,
+      "planetas": [
+        {
+          "toi": "113.01",
+          "periodo": 3.372877,
+          "queda_ppm": 17163.60419
+        }
+      ],
+      "sinal": {
+        "periodo": 3.372747600251983,
+        "sinal_ruido": 96.16355064837768,
+        "destaque": 26.1978194232203,
+        "raio_terras": 14.599777951631426,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 437333618,
+      "setor": 11,
+      "planetas": [
+        {
+          "toi": "843.01",
+          "periodo": 4.2986466,
+          "queda_ppm": 15275.7584547
+        }
+      ],
+      "sinal": {
+        "periodo": 4.2984223531116195,
+        "sinal_ruido": 54.75702810123968,
+        "destaque": 22.22348097492856,
+        "raio_terras": 14.759276228550215,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 118327550,
+      "setor": 2,
+      "planetas": [
+        {
+          "toi": "244.01",
+          "periodo": 7.397216,
+          "queda_ppm": 953.5477499
+        }
+      ],
+      "sinal": {
+        "periodo": 7.396818570572678,
+        "sinal_ruido": 8.029248786876133,
+        "destaque": 9.89839250007755,
+        "raio_terras": 1.3815067638464866,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 451645081,
+      "setor": 10,
+      "planetas": [
+        {
+          "toi": "783.01",
+          "periodo": 8.1125147,
+          "queda_ppm": 1224.9160656
+        }
+      ],
+      "sinal": {
+        "periodo": 8.112994684592353,
+        "sinal_ruido": 9.517949925335868,
+        "destaque": 7.122944981073981,
+        "raio_terras": 2.6448368437851624,
+        "fisica": {
+          "passou": 5,
+          "feitos": 6,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao"
+          ]
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 231702397,
+      "setor": 1,
+      "planetas": [
+        {
+          "toi": "122.01",
+          "periodo": 5.0780325,
+          "queda_ppm": 5923.1283069
+        }
+      ],
+      "sinal": {
+        "periodo": 5.07770926102568,
+        "sinal_ruido": 10.444661703842831,
+        "destaque": 12.081657990245166,
+        "raio_terras": 2.736626851354994,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 127530399,
+      "setor": 11,
+      "planetas": [
+        {
+          "toi": "822.01",
+          "periodo": 7.1335149,
+          "queda_ppm": 18037.5300175
+        },
+        {
+          "toi": "822.02",
+          "periodo": 1.0115336,
+          "queda_ppm": 640.6892788
+        }
+      ],
+      "sinal": {
+        "periodo": 7.132998295475901,
+        "sinal_ruido": 103.51249936241877,
+        "destaque": 43.112674702066194,
+        "raio_terras": 11.315534475831356,
+        "fisica": {
+          "passou": 5,
+          "feitos": 6,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao"
+          ]
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 183985250,
+      "setor": 2,
+      "planetas": [
+        {
+          "toi": "193.01",
+          "periodo": 0.7920645,
+          "queda_ppm": 1561.7798964
+        }
+      ],
+      "sinal": {
+        "periodo": 0.7920535347760715,
+        "sinal_ruido": 56.979109541054534,
+        "destaque": 36.92467153065618,
+        "raio_terras": 4.138865410373206,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 92226327,
+      "setor": 3,
+      "planetas": [
+        {
+          "toi": "256.01",
+          "periodo": 24.7373412,
+          "queda_ppm": 6560.492087
+        },
+        {
+          "toi": "256.02",
+          "periodo": 3.7779418,
+          "queda_ppm": 3469.450739
+        }
+      ],
+      "sinal": {
+        "periodo": 3.7783662094594037,
+        "sinal_ruido": 18.16255669945378,
+        "destaque": 7.291624667120275,
+        "raio_terras": 1.308241310414357,
+        "fisica": {
+          "passou": 5,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "segunda_queda",
+            "forma"
+          ]
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 281731203,
+      "setor": 9,
+      "planetas": [
+        {
+          "toi": "685.01",
+          "periodo": 11.6332127,
+          "queda_ppm": 3480.0
+        }
+      ],
+      "sinal": {
+        "periodo": 11.63521494541611,
+        "sinal_ruido": 50.00224448466628,
+        "destaque": 17.29394579870751,
+        "raio_terras": 10.312679220506592,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao"
+          ]
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 407126408,
+      "setor": 12,
+      "planetas": [
+        {
+          "toi": "913.01",
+          "periodo": 11.0993646,
+          "queda_ppm": 1122.5495138
+        }
+      ],
+      "sinal": {
+        "periodo": 11.104448181060498,
+        "sinal_ruido": 8.70321270355154,
+        "destaque": 6.712858124968402,
+        "raio_terras": 2.4034933580213433,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao"
+          ]
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 207141131,
+      "setor": 2,
+      "planetas": [
+        {
+          "toi": "179.01",
+          "periodo": 4.1374403,
+          "queda_ppm": 1008.4447279
+        }
+      ],
+      "sinal": {
+        "periodo": 4.137031006654944,
+        "sinal_ruido": 8.766059113870405,
+        "destaque": 8.196210704400253,
+        "raio_terras": 2.976145912827006,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 170849515,
+      "setor": 5,
+      "planetas": [
+        {
+          "toi": "555.01",
+          "periodo": 1.9416366,
+          "queda_ppm": 32945.1347849
+        }
+      ],
+      "sinal": {
+        "periodo": 1.941679497783312,
+        "sinal_ruido": 25.93637566554179,
+        "destaque": 28.067699591497256,
+        "raio_terras": 12.617660627417733,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 53735810,
+      "setor": 9,
+      "planetas": [
+        {
+          "toi": "661.01",
+          "periodo": 4.0860495,
+          "queda_ppm": 7083.7091188
+        }
+      ],
+      "sinal": {
+        "periodo": 4.085933592823203,
+        "sinal_ruido": 74.5306220941019,
+        "destaque": 23.39891855420456,
+        "raio_terras": 13.41783759476607,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 66818296,
+      "setor": 12,
+      "planetas": [
+        {
+          "toi": "1050.01",
+          "periodo": 3.7354838,
+          "queda_ppm": 17030.0
+        }
+      ],
+      "sinal": {
+        "periodo": 3.7355121276731875,
+        "sinal_ruido": 174.47441425390525,
+        "destaque": 19.280509035858557,
+        "raio_terras": 21.68246274890398,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 62483237,
+      "setor": 1,
+      "planetas": [
+        {
+          "toi": "139.01",
+          "periodo": 11.0708575,
+          "queda_ppm": 1149.7328034
+        }
+      ],
+      "sinal": {
+        "periodo": 11.06016758456572,
+        "sinal_ruido": 10.668960844267167,
+        "destaque": 6.25166613001794,
+        "raio_terras": 2.671778142790386,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao"
+          ]
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 260708537,
+      "setor": 8,
+      "planetas": [
+        {
+          "toi": "486.01",
+          "periodo": 1.7446984,
+          "queda_ppm": 160.4642656
+        }
+      ],
+      "sinal": {
+        "periodo": 8.833188981504025,
+        "sinal_ruido": 7.903859436838397,
+        "destaque": 5.441182646464537,
+        "raio_terras": 1.2530582296335628,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "forma"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "com",
+      "tic": 270468559,
+      "setor": 8,
+      "planetas": [
+        {
+          "toi": "571.01",
+          "periodo": 4.6418435,
+          "queda_ppm": 7525.447523
+        }
+      ],
+      "sinal": {
+        "periodo": 4.640897186145363,
+        "sinal_ruido": 51.025993124035466,
+        "destaque": 17.31955107082504,
+        "raio_terras": 13.066990429147312,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 201604954,
+      "setor": 13,
+      "planetas": [
+        {
+          "toi": "1066.01",
+          "periodo": 4.606184,
+          "queda_ppm": 13793.034867
+        }
+      ],
+      "sinal": {
+        "periodo": 0.6309610638780682,
+        "sinal_ruido": 9.474093904964096,
+        "destaque": 5.355373099520138,
+        "raio_terras": 13.518672961406876,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "deslocamento"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "com",
+      "tic": 277833995,
+      "setor": 8,
+      "planetas": [
+        {
+          "toi": "5524.01",
+          "periodo": 2.2979915,
+          "queda_ppm": 1354.9640916
+        }
+      ],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "com",
+      "tic": 48103627,
+      "setor": 9,
+      "planetas": [
+        {
+          "toi": "657.01",
+          "periodo": 4.5696698,
+          "queda_ppm": 9861.079392
+        }
+      ],
+      "sinal": {
+        "periodo": 4.569553548133394,
+        "sinal_ruido": 48.73378207432189,
+        "destaque": 21.310950595333438,
+        "raio_terras": 13.857289423646051,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 136916387,
+      "setor": 12,
+      "planetas": [
+        {
+          "toi": "2011.01",
+          "periodo": 11.5778362,
+          "queda_ppm": 217.3994918
+        },
+        {
+          "toi": "2011.02",
+          "periodo": 27.5920718,
+          "queda_ppm": 555.3352929
+        }
+      ],
+      "sinal": {
+        "periodo": 9.56173016538828,
+        "sinal_ruido": 20.38525691243581,
+        "destaque": 5.241807379864136,
+        "raio_terras": 2.089699905504563,
+        "fisica": {
+          "passou": 5,
+          "feitos": 6,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "com",
+      "tic": 25375553,
+      "setor": 1,
+      "planetas": [
+        {
+          "toi": "143.01",
+          "periodo": 2.3109689,
+          "queda_ppm": 6829.4236495
+        }
+      ],
+      "sinal": {
+        "periodo": 2.3109883443598247,
+        "sinal_ruido": 185.20105446953113,
+        "destaque": 20.67262732735362,
+        "raio_terras": 17.10658148183467,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 31858843,
+      "setor": 13,
+      "planetas": [
+        {
+          "toi": "1069.01",
+          "periodo": 2.9776446,
+          "queda_ppm": 13022.0
+        }
+      ],
+      "sinal": {
+        "periodo": 2.9774838084597532,
+        "sinal_ruido": 184.94854096675925,
+        "destaque": 20.59798650278272,
+        "raio_terras": 14.133893279683877,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 280206394,
+      "setor": 9,
+      "planetas": [
+        {
+          "toi": "677.01",
+          "periodo": 11.2365977,
+          "queda_ppm": 9414.0
+        }
+      ],
+      "sinal": {
+        "periodo": 11.236319422821532,
+        "sinal_ruido": 94.72031891775221,
+        "destaque": 42.56563307455952,
+        "raio_terras": 12.879163912842394,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao"
+          ]
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 290348383,
+      "setor": 13,
+      "planetas": [
+        {
+          "toi": "1099.01",
+          "periodo": 6.441006,
+          "queda_ppm": 914.0
+        }
+      ],
+      "sinal": {
+        "periodo": 6.441387156084122,
+        "sinal_ruido": 27.928118864024707,
+        "destaque": 24.874018406166325,
+        "raio_terras": 2.416068400167829,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 204317710,
+      "setor": 2,
+      "planetas": [
+        {
+          "toi": "255.01",
+          "periodo": 2.8126485,
+          "queda_ppm": 13994.0625365
+        }
+      ],
+      "sinal": {
+        "periodo": 2.812127382639309,
+        "sinal_ruido": 35.00116179061601,
+        "destaque": 23.91631064443182,
+        "raio_terras": 12.91694165821111,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 429358906,
+      "setor": 10,
+      "planetas": [
+        {
+          "toi": "782.01",
+          "periodo": 8.0239811,
+          "queda_ppm": 4010.0577601
+        }
+      ],
+      "sinal": {
+        "periodo": 8.023422847495297,
+        "sinal_ruido": 9.295287661520648,
+        "destaque": 6.903218016354511,
+        "raio_terras": 2.7522202406919907,
+        "fisica": {
+          "passou": 5,
+          "feitos": 6,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao"
+          ]
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 281541555,
+      "setor": 1,
+      "planetas": [
+        {
+          "toi": "115.01",
+          "periodo": 4.7423709,
+          "queda_ppm": 12650.8110411
+        }
+      ],
+      "sinal": {
+        "periodo": 4.744161262348076,
+        "sinal_ruido": 16.840586695241573,
+        "destaque": 15.121660731906347,
+        "raio_terras": 10.332892872411753,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 351601843,
+      "setor": 13,
+      "planetas": [
+        {
+          "toi": "1075.01",
+          "periodo": 0.6047392,
+          "queda_ppm": 1027.6833479
+        }
+      ],
+      "sinal": {
+        "periodo": 0.6050222181343217,
+        "sinal_ruido": 12.058260232532856,
+        "destaque": 18.644611955113763,
+        "raio_terras": 1.9081068086405188,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 27649847,
+      "setor": 7,
+      "planetas": [
+        {
+          "toi": "521.01",
+          "periodo": 1.5428486,
+          "queda_ppm": 2154.4855781
+        }
+      ],
+      "sinal": {
+        "periodo": 1.5420867191553829,
+        "sinal_ruido": 9.815073802480045,
+        "destaque": 12.011387417968617,
+        "raio_terras": 2.1770291049873376,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 234994474,
+      "setor": 1,
+      "planetas": [
+        {
+          "toi": "134.01",
+          "periodo": 1.4015183,
+          "queda_ppm": 593.7540922
+        }
+      ],
+      "sinal": {
+        "periodo": 1.401336711339535,
+        "sinal_ruido": 15.420986467573501,
+        "destaque": 20.103745688619913,
+        "raio_terras": 1.50904793851905,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 73649615,
+      "setor": 10,
+      "planetas": [
+        {
+          "toi": "756.01",
+          "periodo": 1.2392569,
+          "queda_ppm": 2917.3714571
+        }
+      ],
+      "sinal": {
+        "periodo": 1.2396097565379227,
+        "sinal_ruido": 10.792173323060176,
+        "destaque": 13.217944288986743,
+        "raio_terras": 2.961569036572006,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "forma"
+          ]
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "com",
+      "tic": 32499655,
+      "setor": 6,
+      "planetas": [
+        {
+          "toi": "437.01",
+          "periodo": 2.7439029,
+          "queda_ppm": 13852.3979585
+        }
+      ],
+      "sinal": {
+        "periodo": 2.7441844329837717,
+        "sinal_ruido": 20.71919274917298,
+        "destaque": 25.81935981215871,
+        "raio_terras": 10.649722222366126,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": true
+    },
+    {
+      "grupo": "sem",
+      "tic": 267002000,
+      "setor": 13,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 48093845,
+      "setor": 6,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 140283993,
+      "setor": 6,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 425939908,
+      "setor": 2,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 441451701,
+      "setor": 1,
+      "planetas": [],
+      "sinal": {
+        "periodo": 3.8770284297871846,
+        "sinal_ruido": 128.29494157553532,
+        "destaque": 11.034192694204638,
+        "raio_terras": 86.90572676655836,
+        "fisica": {
+          "passou": 3,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "pares_impares",
+            "forma",
+            "deslocamento",
+            "tamanho"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 101948780,
+      "setor": 2,
+      "planetas": [],
+      "sinal": {
+        "periodo": 12.291593298978931,
+        "sinal_ruido": 8.541569171864763,
+        "destaque": 2.890543789623865,
+        "raio_terras": 2.8994076270335998,
+        "fisica": {
+          "passou": 5,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao",
+            "pares_impares"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 33797807,
+      "setor": 6,
+      "planetas": [],
+      "sinal": {
+        "periodo": 9.70438522636526,
+        "sinal_ruido": 7.453483846105116,
+        "destaque": 3.2284796350571243,
+        "raio_terras": 3.9185542196440957,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 11421324,
+      "setor": 8,
+      "planetas": [],
+      "sinal": {
+        "periodo": 8.857370046230251,
+        "sinal_ruido": 54.870064338915995,
+        "destaque": 2.3166822111007495,
+        "raio_terras": null,
+        "fisica": {
+          "passou": 3,
+          "feitos": 6,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao",
+            "pares_impares",
+            "deslocamento"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 72748505,
+      "setor": 11,
+      "planetas": [],
+      "sinal": {
+        "periodo": 9.10295436670477,
+        "sinal_ruido": 7.114003191164543,
+        "destaque": 2.423841425010912,
+        "raio_terras": 1.655662523693212,
+        "fisica": {
+          "passou": 4,
+          "feitos": 6,
+          "total": 7,
+          "reprovado_em": [
+            "sinal",
+            "repeticao"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 448744345,
+      "setor": 10,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 350083732,
+      "setor": 12,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 350343412,
+      "setor": 5,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 47888050,
+      "setor": 11,
+      "planetas": [],
+      "sinal": {
+        "periodo": 11.796524456465837,
+        "sinal_ruido": 15.844903634718042,
+        "destaque": 3.3703125572560917,
+        "raio_terras": 13.157382962660106,
+        "fisica": {
+          "passou": 5,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao",
+            "pares_impares"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 59752266,
+      "setor": 6,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 79021215,
+      "setor": 1,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 360689346,
+      "setor": 13,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 146285566,
+      "setor": 5,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 339523333,
+      "setor": 13,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 357470679,
+      "setor": 12,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 140540602,
+      "setor": 7,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 464752438,
+      "setor": 5,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 207212507,
+      "setor": 2,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 13560975,
+      "setor": 8,
+      "planetas": [],
+      "sinal": {
+        "periodo": 0.5049605911885828,
+        "sinal_ruido": 7.699849312510573,
+        "destaque": 15.455437704887194,
+        "raio_terras": 13.787194315882113,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "deslocamento"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 30108310,
+      "setor": 11,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 448797190,
+      "setor": 12,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 289301057,
+      "setor": 11,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 98659655,
+      "setor": 3,
+      "planetas": [],
+      "sinal": {
+        "periodo": 6.7072338740688995,
+        "sinal_ruido": 13.071497578288026,
+        "destaque": 4.924393972799073,
+        "raio_terras": 2.844372958929287,
+        "fisica": {
+          "passou": 5,
+          "feitos": 6,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 186978886,
+      "setor": 8,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 269884915,
+      "setor": 1,
+      "planetas": [],
+      "sinal": {
+        "periodo": 9.650279496709167,
+        "sinal_ruido": 11.701412224280018,
+        "destaque": 3.857668972238375,
+        "raio_terras": 7.969057852572344,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "pares_impares"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 26045729,
+      "setor": 7,
+      "planetas": [],
+      "sinal": {
+        "periodo": 0.6446955920837619,
+        "sinal_ruido": 15.986273247571031,
+        "destaque": 3.2820386130130306,
+        "raio_terras": 23.937505092678915,
+        "fisica": {
+          "passou": 4,
+          "feitos": 6,
+          "total": 7,
+          "reprovado_em": [
+            "deslocamento",
+            "tamanho"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 290653531,
+      "setor": 8,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 219248676,
+      "setor": 9,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 98612038,
+      "setor": 3,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 159732516,
+      "setor": 1,
+      "planetas": [],
+      "sinal": {
+        "periodo": 11.598912537514844,
+        "sinal_ruido": 10.988607308610844,
+        "destaque": 3.5812222519398382,
+        "raio_terras": 3.659282809591588,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "pares_impares"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 369392117,
+      "setor": 5,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 10934226,
+      "setor": 4,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 178404348,
+      "setor": 7,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 345981547,
+      "setor": 10,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 288063733,
+      "setor": 10,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 95328477,
+      "setor": 6,
+      "planetas": [],
+      "sinal": {
+        "periodo": 7.67651485366831,
+        "sinal_ruido": 8.091127274799089,
+        "destaque": 5.480921354214043,
+        "raio_terras": 4.331388555767076,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "pares_impares"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 400006453,
+      "setor": 5,
+      "planetas": [],
+      "sinal": {
+        "periodo": 2.9620168174813304,
+        "sinal_ruido": 10.796496434926517,
+        "destaque": 3.540835296515087,
+        "raio_terras": 1.974358512934505,
+        "fisica": {
+          "passou": 5,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "forma",
+            "deslocamento"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 30275861,
+      "setor": 8,
+      "planetas": [],
+      "sinal": {
+        "periodo": 0.909315128304642,
+        "sinal_ruido": 7.572019362874494,
+        "destaque": 5.353714647477366,
+        "raio_terras": null,
+        "fisica": {
+          "passou": 5,
+          "feitos": 6,
+          "total": 7,
+          "reprovado_em": [
+            "deslocamento"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 323459021,
+      "setor": 12,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 285529488,
+      "setor": 9,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 267018696,
+      "setor": 1,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 108122947,
+      "setor": 7,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 437320683,
+      "setor": 10,
+      "planetas": [],
+      "sinal": {
+        "periodo": 8.844872745965967,
+        "sinal_ruido": 17.213881241507224,
+        "destaque": 4.000161482027873,
+        "raio_terras": 2.4724543528088523,
+        "fisica": {
+          "passou": 4,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao",
+            "pares_impares",
+            "segunda_queda"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 37751329,
+      "setor": 3,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 160636601,
+      "setor": 11,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 323002437,
+      "setor": 12,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 317872120,
+      "setor": 7,
+      "planetas": [],
+      "sinal": {
+        "periodo": 9.334720452429472,
+        "sinal_ruido": 14.111607029164908,
+        "destaque": 3.2085039947307163,
+        "raio_terras": 133.58123394581438,
+        "fisica": {
+          "passou": 4,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao",
+            "forma",
+            "tamanho"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 234420079,
+      "setor": 7,
+      "planetas": [],
+      "sinal": {
+        "periodo": 12.019323949655751,
+        "sinal_ruido": 7.131495275706818,
+        "destaque": 3.6666943727588097,
+        "raio_terras": 4.707806288966109,
+        "fisica": {
+          "passou": 4,
+          "feitos": 6,
+          "total": 7,
+          "reprovado_em": [
+            "sinal",
+            "repeticao"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 63353126,
+      "setor": 7,
+      "planetas": [],
+      "sinal": {
+        "periodo": 1.0826155026101736,
+        "sinal_ruido": 13.309116315708449,
+        "destaque": 2.9197392483541527,
+        "raio_terras": 3.9578097706705235,
+        "fisica": {
+          "passou": 6,
+          "feitos": 6,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 198004546,
+      "setor": 3,
+      "planetas": [],
+      "sinal": {
+        "periodo": 5.810698749271906,
+        "sinal_ruido": 15.932054331924446,
+        "destaque": 5.400659517928151,
+        "raio_terras": 7.775589139873634,
+        "fisica": {
+          "passou": 4,
+          "feitos": 6,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao",
+            "forma"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 265445518,
+      "setor": 8,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 33936598,
+      "setor": 6,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 437252643,
+      "setor": 9,
+      "planetas": [],
+      "sinal": {
+        "periodo": 9.818502129005573,
+        "sinal_ruido": 11.230066277345003,
+        "destaque": 4.2720548753118655,
+        "raio_terras": 4.094014085436858,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 270379865,
+      "setor": 4,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 270001841,
+      "setor": 8,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 293504247,
+      "setor": 4,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 55221917,
+      "setor": 9,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 167011964,
+      "setor": 5,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 220474754,
+      "setor": 7,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 422564382,
+      "setor": 11,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 13065509,
+      "setor": 2,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 170212491,
+      "setor": 7,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 413162396,
+      "setor": 8,
+      "planetas": [],
+      "sinal": {
+        "periodo": 2.6726464351235544,
+        "sinal_ruido": 80.67546234136782,
+        "destaque": 19.085062122194863,
+        "raio_terras": 21.370139144163755,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 77951917,
+      "setor": 6,
+      "planetas": [],
+      "sinal": {
+        "periodo": 1.1592747123988478,
+        "sinal_ruido": 11.826809015575627,
+        "destaque": 14.895086865849578,
+        "raio_terras": 3.1440997811118354,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "forma"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 315121381,
+      "setor": 8,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 229888889,
+      "setor": 10,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 77722996,
+      "setor": 5,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 248477455,
+      "setor": 5,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 144514268,
+      "setor": 4,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 371992866,
+      "setor": 13,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 167448628,
+      "setor": 11,
+      "planetas": [],
+      "sinal": {
+        "periodo": 7.655575235168137,
+        "sinal_ruido": 7.8443052434420535,
+        "destaque": 3.855150431547343,
+        "raio_terras": 2.649822474418983,
+        "fisica": {
+          "passou": 5,
+          "feitos": 6,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 12359091,
+      "setor": 2,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 262705230,
+      "setor": 4,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 457290342,
+      "setor": 10,
+      "planetas": [],
+      "sinal": {
+        "periodo": 5.635956256987952,
+        "sinal_ruido": 10.06048683113617,
+        "destaque": 2.8242667593649333,
+        "raio_terras": 3.785398488460924,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 421254639,
+      "setor": 12,
+      "planetas": [],
+      "sinal": {
+        "periodo": 1.6562321142774825,
+        "sinal_ruido": 22.82068018614493,
+        "destaque": 3.9230066994000894,
+        "raio_terras": 44.54911927190879,
+        "fisica": {
+          "passou": 5,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "forma",
+            "tamanho"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 350342049,
+      "setor": 5,
+      "planetas": [],
+      "sinal": {
+        "periodo": 4.7949399204058905,
+        "sinal_ruido": 7.655910501555292,
+        "destaque": 4.377273150284915,
+        "raio_terras": 2.197133067201895,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 163885468,
+      "setor": 12,
+      "planetas": [],
+      "sinal": {
+        "periodo": 8.660488553413447,
+        "sinal_ruido": 9.141319408743563,
+        "destaque": 5.930097028982201,
+        "raio_terras": 10.16895007487373,
+        "fisica": {
+          "passou": 7,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": []
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 268768581,
+      "setor": 3,
+      "planetas": [],
+      "sinal": {
+        "periodo": 5.2393123628895415,
+        "sinal_ruido": 8.19237144338762,
+        "destaque": 4.8636401972226135,
+        "raio_terras": 3.423416530859653,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "forma"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 372959857,
+      "setor": 10,
+      "planetas": [],
+      "sinal": {
+        "periodo": 3.6432126651096484,
+        "sinal_ruido": 12.833889577147453,
+        "destaque": 8.339886784679859,
+        "raio_terras": 54.072797094619474,
+        "fisica": {
+          "passou": 5,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "forma",
+            "tamanho"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 71345433,
+      "setor": 4,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 259388741,
+      "setor": 3,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 18886033,
+      "setor": 8,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 393747997,
+      "setor": 4,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 50100941,
+      "setor": 7,
+      "planetas": [],
+      "sinal": {
+        "periodo": 10.843706045519303,
+        "sinal_ruido": 15.278484090344682,
+        "destaque": 2.5558146484926425,
+        "raio_terras": 7.250370296953784,
+        "fisica": {
+          "passou": 2,
+          "feitos": 6,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao",
+            "segunda_queda",
+            "forma",
+            "deslocamento"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 326330637,
+      "setor": 4,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 48882412,
+      "setor": 7,
+      "planetas": [],
+      "sinal": {
+        "periodo": 0.5361353485390814,
+        "sinal_ruido": 7.9732120363408825,
+        "destaque": 9.365595672971978,
+        "raio_terras": 8.481571782492292,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "deslocamento"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 390229165,
+      "setor": 10,
+      "planetas": [],
+      "sinal": {
+        "periodo": 7.317769440428555,
+        "sinal_ruido": 8.548351572962831,
+        "destaque": 2.472849811434182,
+        "raio_terras": 2.6266020981476434,
+        "fisica": {
+          "passou": 5,
+          "feitos": 6,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 178000513,
+      "setor": 7,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 355152640,
+      "setor": 9,
+      "planetas": [],
+      "sinal": {
+        "periodo": 10.313521440089753,
+        "sinal_ruido": 4835.259209681061,
+        "destaque": 21.47128302204343,
+        "raio_terras": 170.195911919077,
+        "fisica": {
+          "passou": 2,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "repeticao",
+            "pares_impares",
+            "forma",
+            "deslocamento",
+            "tamanho"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 15445546,
+      "setor": 10,
+      "planetas": [],
+      "sinal": {
+        "periodo": 1.6826313435751257,
+        "sinal_ruido": 32.77634002948547,
+        "destaque": 18.032869012273,
+        "raio_terras": 18.879989002936966,
+        "fisica": {
+          "passou": 6,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "deslocamento"
+          ]
+        }
+      },
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 55414319,
+      "setor": 8,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 204325034,
+      "setor": 2,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 183978683,
+      "setor": 13,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 296798610,
+      "setor": 11,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 197845694,
+      "setor": 4,
+      "planetas": [],
+      "sinal": null,
+      "achou": false
+    },
+    {
+      "grupo": "sem",
+      "tic": 357507158,
+      "setor": 11,
+      "planetas": [],
+      "sinal": {
+        "periodo": 9.58050617976356,
+        "sinal_ruido": 8.196317009436733,
+        "destaque": 4.4408997971075745,
+        "raio_terras": 3.4526961623624337,
+        "fisica": {
+          "passou": 5,
+          "feitos": 7,
+          "total": 7,
+          "reprovado_em": [
+            "sinal",
+            "forma"
+          ]
+        }
+      },
+      "achou": false
+    }
+  ]
+}
