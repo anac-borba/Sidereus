@@ -110,3 +110,21 @@ button,select{cursor:pointer}
 @media(max-width:900px){.mesa{flex-direction:column}.lado{width:auto;border-left:0;border-top:1px solid var(--linha)}.ceu{min-height:62vh}.barra,.operacoes .topo{padding-inline:16px}.trocar button{padding:10px;font-size:15px}}
 @media(max-width:620px){.topo nav{gap:0 18px;font-size:15px}.folha{padding:18px}}
 @media(prefers-reduced-motion:reduce){.planeta{animation:none;left:50%}.inicio,.sol{transition:none}}
+
+.ficha-estrela canvas{width:100%;display:block}
+.capa-estrela{position:relative;overflow:hidden;padding:56px var(--margem) 64px;min-height:380px}
+.capa-estrela>*{position:relative}
+.ficha-estrela .topo{background:var(--fundo-estrela,#fff)}
+.capa-estrela{background:var(--fundo-estrela,#fff)}
+.capa-estrela .sol-ficha{position:absolute;width:620px;height:620px;right:-120px;top:20px;border-radius:50%;background:var(--estrela)}
+.sol-ficha>div{position:absolute;left:32%;top:36%;border-radius:50%;background:#0c0c0f;transform:translate(-50%,-50%)}
+.ficha-estrela .conteudo{display:flex;flex-direction:column;gap:56px;padding-top:48px}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:40px 56px}
+.testes{list-style:none;margin:16px 0 0;padding:0;font-size:18px;line-height:1.35}
+.testes>*{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #b9b9c0}
+.testes>:first-child{border-top:2px solid}
+.testes strong,.testes dd{text-align:right;flex:none;max-width:60%;font-weight:700}
+.juizes li{align-items:center}.juizes strong{font-size:30px;font-stretch:125%;line-height:1}.juizes b{display:block;font-size:20px}.juizes span{font-size:16px}
+@media(max-width:620px){.capa-estrela{padding-top:24px;padding-bottom:230px}.capa-estrela .sol-ficha{width:420px;height:420px;right:-90px;top:auto;bottom:-250px}.sol-ficha>div{top:24%;scale:.68}}
+.mais{margin-top:24px;min-height:52px;padding:0 24px;border:2px solid;background:transparent;font-size:17px;font-weight:650}
+.mais:hover{text-decoration:underline;text-underline-offset:5px}

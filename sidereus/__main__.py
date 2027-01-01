@@ -10,6 +10,7 @@ from . import __version__
 from .busca import procurar
 from .curva import juntar, ler
 from .exemplos import carregar, coletar
+from .exominer import casar
 from .fichas import ESTRELAS, fazer, pode_lacrar
 from .fontes import CANDIDATOS, PLANETAS, SemAcesso, baixar_estrela, consultar, indexar
 from .injecao import campanha, mapa
@@ -199,6 +200,7 @@ def principal(argumentos=None):
     s = novo("fichas", comando_fichas, "faz a página de cada estrela")
     s.add_argument("--tic", type=int, nargs="+")
     novo("lacrar", comando_lacrar, "publica as previsões com lacre")
+    novo("exominer", lambda a: print(casar(RESULTADOS)), "liga as notas do ExoMiner++ às estrelas")
     novo("publicados", comando_publicados, "guarda as medidas publicadas que o site mostra")
     novo("catalogos", comando_catalogos, "baixa os catálogos da NASA")
     novo("conferir", comando_conferir, "confere os lacres das previsões")

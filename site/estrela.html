@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Uma estrela, Sidereus</title>
+<meta name="description" content="O que o Sidereus sabe de cada estrela.">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<script type="module" src="estrela.js"></script>
+</head>
+<body class="ficha-estrela">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><a class="marca" href="index.html">Sidereus</a><nav aria-label="Principal"><a href="index.html">Início</a><a href="ache.html">Ache um Planeta</a><a href="ceu.html">O Céu</a><a href="catalogo.html">Catálogo</a><a href="provas.html">Provas</a><a href="previsoes.html">Previsões</a></nav></header>
+<main id="conteudo"><div class="capa-estrela" id="capa"><div class="sol-ficha" aria-hidden="true"><div id="ponto"></div></div><h1 class="grande" id="nome">…</h1><p class="lide" id="resumo" style="max-width:600px"></p></div>
+<div class="conteudo"><section><h2 class="bloco">A Queda</h2><p class="nota" id="legenda" style="font-size:17px"></p><canvas id="queda" height="300" role="img" aria-label="Brilho da estrela durante a passagem" style="margin-top:16px"></canvas></section>
+<section class="duas"><div><h2 class="bloco">O Que Foi Testado</h2><ul class="testes" id="testes"></ul></div><div><h2 class="bloco">Os Três Juízes</h2><ul class="testes juizes" id="juizes"></ul><p class="nota" id="discordam" style="font-size:17px"></p></div></section>
+<section><h2 class="bloco">Um Mês de Luz</h2><p class="nota" id="mes" style="font-size:17px"></p><canvas id="luz" height="220" role="img" aria-label="Brilho da estrela durante um mês" style="margin-top:16px"></canvas></section>
+<section class="duas"><div><h2 class="bloco">Próximas Quedas</h2><ul class="testes" id="quedas"></ul><p class="nota" id="volta"></p></div><div><h2 class="bloco">De Onde Vem</h2><dl class="testes" id="origem"></dl></div></section></div></main>
+<footer class="fim"><p>Inspirado no ExoMiner++, a inteligência artificial do Centro Ames, da NASA. Feito com os dados abertos do telescópio TESS.</p><p>Projeto independente, sem vínculo com a NASA. <a href="https://github.com/anac-borba/Sidereus">Código no GitHub</a>.</p></footer>
+</body>
+</html>

@@ -27,6 +27,12 @@ Quando um planeta passa na frente da estrela, a luz dela cai um pouco, sempre no
 | 800 planetas falsos plantados na luz real de 40 estrelas | achou 536 (67%); quase nenhum menor que 1,5 raio da Terra |
 | Modelo, em 368 sinais de estrelas nunca vistas | 94% do que chama de planeta é planeta (regras fixas: 80%) |
 | Máquina do Tempo, só com o que se sabia até 2025 | apontou 44 dos 74 planetas confirmados em 2026; aceitou por engano 29 de 153 impostores |
+| Previsão no passado: esconder o último mês de dados e prever as quedas dele | 10 estrelas, diferença de 0,03 a 2,5 minutos, até 3 anos depois |
+| Contra o ExoMiner++, da NASA, em 12 estrelas | os dois concordam nas 12 |
+
+O ExoMiner++ roda sem mudança, na imagem oficial, e as notas dele nunca entram no treino do Sidereus. Os 11 planetas da comparação são famosos e podem ter feito parte do treino dele, então a concordância não mede qual dos dois é melhor. A 12ª estrela é a anã vermelha TIC 413162396: 3% para o ExoMiner++ e 20% para o Sidereus.
+
+As [primeiras previsões](https://anac-borba.github.io/Sidereus/previsoes.html) foram lacradas em 1º de janeiro de 2027: 72 quedas em 12 estrelas. LHS 3844 ficou de fora porque o ano dela dura 11 horas, abaixo do limite de 12 horas da busca.
 
 A primeira prova às cegas deu 80 planetas e 5 alarmes falsos. Os cinco foram [investigados](docs/decisoes/0004-destaque-e-nova-prova.md): quatro eram ruído e um era uma estrela anã vermelha. A prova foi refeita com outro sorteio. A subida de 80 para 90 é variação do sorteio, porque o teste novo não muda a busca, e 41 das 100 estrelas com planeta aparecem nos dois.
 

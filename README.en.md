@@ -22,6 +22,12 @@ It removes the star's own variability, searches thousands of periods for repeati
 | 800 fake planets injected into the real light of 40 stars | 536 found (67%); almost none smaller than 1.5 Earth radii |
 | Classifier, on 368 signals from unseen stars | 94% of what it calls a planet is one (fixed rules: 80%) |
 | Time machine, trained only on what was known by 2025 | flagged 44 of 74 planets confirmed in 2026; wrongly accepted 29 of 153 impostors |
+| Hindcast: hide the last month of data and predict its transits | 10 stars, off by 0.03 to 2.5 minutes, up to 3 years ahead |
+| Against NASA's ExoMiner++ on 12 stars | both agree on all 12 |
+
+ExoMiner++ runs unmodified from the official image, and its scores never enter Sidereus training. The 11 planets compared are famous and may have been in its training set, so agreement does not say which is better. The 12th star is the red dwarf TIC 413162396: 3% from ExoMiner++, 20% from Sidereus.
+
+The [first predictions](https://anac-borba.github.io/Sidereus/previsoes.html) were sealed on 1 January 2027: 72 transits of 12 stars.
 
 The first blind test gave 80 planets and 5 false alarms. All five were [investigated](docs/decisoes/0004-destaque-e-nova-prova.md) (Portuguese): four were noise and one was a red dwarf star. The test was then repeated with a new draw. The rise from 80 to 90 is draw-to-draw variation, since the new check does not change the search, and 41 of the 100 planet hosts appear in both.
 

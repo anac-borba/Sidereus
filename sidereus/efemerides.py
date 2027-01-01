@@ -48,7 +48,7 @@ def ligar(curvas, semente=None, folga=0.2):
         numerados = [(int(np.round((t - t0) / periodo)), t, e) for t, e in tempos]
         periodo, t0, ep, et = efemeride(numerados)
     sinal = ajustar(curvas[base_i], base.periodo, base.t0, base.duracao)
-    return replace(sinal, periodo=periodo, t0=t0, erro_periodo=ep, erro_t0=et), sorted(int(curvas[i].setor[0]) for i in usados), len(tempos)
+    return replace(sinal, destaque=base.destaque, periodo=periodo, t0=t0, erro_periodo=ep, erro_t0=et), sorted(int(curvas[i].setor[0]) for i in usados), len(tempos)
 
 
 def prever_o_ultimo(curvas, semente=None):
