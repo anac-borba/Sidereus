@@ -2,7 +2,7 @@ name: Coleta
 on:
   workflow_dispatch:
     inputs:
-      comando: {description: Comando do sidereus, required: true, type: choice, options: [indexar, coletar, investigar, plantar, publicados]}
+      comando: {description: Comando do sidereus, required: true, type: choice, options: [cegas, indexar, coletar, investigar, plantar, publicados]}
       argumentos: {description: Argumentos do comando, default: ""}
 permissions: {contents: read}
 jobs:
