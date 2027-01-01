@@ -1,7 +1,15 @@
+from pathlib import Path
+
+import numpy as np
+from astropy.io import fits
+
 from .busca import procurar
 from .curva import juntar, ler
 from .fontes import baixar_estrela
 from .triagem import nota_fisica, triar
+
+COLUNAS = ("TIME", "PDCSAP_FLUX", "PDCSAP_FLUX_ERR", "SAP_FLUX", "QUALITY", "MOM_CENTR1", "MOM_CENTR2", "POS_CORR1", "POS_CORR2")
+CABECALHO = ("TICID", "TESSMAG", "TEFF", "RADIUS", "RA_OBJ", "DEC_OBJ", "SECTOR")
 
 REENCONTRO = (
     {"nome": "WASP-18 b", "tic": 100100827, "setores": (2, 3), "periodo": 0.94145},
@@ -31,3 +39,15 @@ def prova_do_reencontro(pasta, origem):
         resultado = reencontrar(juntar([ler(a) for a in arquivos]), alvo["periodo"])
         saida.append({"nome": alvo["nome"], "tic": alvo["tic"], "periodo_publicado": alvo["periodo"], "arquivos": [a.name for a in arquivos], **resultado})
     return {"passou": all(x["achou"] for x in saida), "planetas": saida}
+
+
+def guardar_amostras(pasta, origem, destino):
+    destino = Path(destino)
+    destino.mkdir(parents=True, exist_ok=True)
+    for alvo in REENCONTRO:
+        for arquivo in baixar_estrela(alvo["tic"], alvo["setores"], pasta, origem):
+            with fits.open(arquivo, memmap=False) as aberto:
+                topo, tabela = aberto[0].header, aberto[1].data
+                colunas = {n: np.asarray(tabela[n]).astype(np.int32 if n == "QUALITY" else np.float64 if n == "TIME" else np.float32) for n in COLUNAS}
+                cabecalho = np.array([float(topo.get(c) or np.nan) for c in CABECALHO])
+            np.savez_compressed(destino / f"{alvo['tic']}_s{topo['SECTOR']:02d}.npz", cabecalho=cabecalho, **colunas)

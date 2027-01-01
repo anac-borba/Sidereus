@@ -13,7 +13,7 @@ from .fontes import CANDIDATOS, PLANETAS, SemAcesso, baixar_estrela, consultar
 from .injecao import campanha, mapa
 from .previsoes import conferir, lacrar, proximos
 from .previsoes import ler as ler_livro
-from .provas import prova_do_reencontro
+from .provas import guardar_amostras, prova_do_reencontro
 from .triagem import nota_fisica, triar
 
 CRU, ORIGEM, RESULTADOS = Path("dados/cru"), Path("dados/origem.jsonl"), Path("resultados")
@@ -116,6 +116,7 @@ def principal(argumentos=None):
     s.add_argument("--quantos", type=int, default=1)
     s.add_argument("--lacrar", action="store_true")
     novo("reencontro", comando_reencontro, "reencontra três planetas conhecidos sem saber o período")
+    novo("amostras", lambda a: guardar_amostras(CRU, ORIGEM, "tests/ceu_real"), "guarda as curvas reais usadas nos testes")
     s = novo("plantar", comando_plantar, "planta planetas falsos e mede quantos acha", True)
     s.add_argument("--quantidade", type=int, default=200)
     s.add_argument("--semente", type=int, default=0)

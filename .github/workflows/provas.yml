@@ -23,11 +23,13 @@ jobs:
         if: steps.reencontro.outcome == 'success'
         run: python -m sidereus plantar --tic 261136679 --setor 1 --quantidade "$PLANTADOS"
         env: {PLANTADOS: "${{ inputs.plantados }}"}
+      - name: Guardar as curvas reais usadas nos testes
+        run: "[ -d tests/ceu_real ] || python -m sidereus amostras"
       - name: Guardar o resultado, bom ou ruim
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in resultados dados/origem.jsonl; do [ ! -e "$f" ] || git add "$f"; done
+          for f in resultados dados/origem.jsonl tests/ceu_real; do [ ! -e "$f" ] || git add "$f"; done
           git diff --cached --quiet || { git commit -qm "Provas com dados reais de $(date -u +%d/%m/%Y)"; git push; }
       - name: Nada avança se o reencontro falhar
         if: steps.reencontro.outcome != 'success'

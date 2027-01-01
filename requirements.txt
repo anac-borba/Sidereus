@@ -4,3 +4,4 @@ astropy==8.0.3
 scikit-learn==1.9.1
 ruff==0.17.8
 pytest==9.1.1
+pygments==2.21.0
