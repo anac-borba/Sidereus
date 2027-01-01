@@ -166,3 +166,7 @@ button,select{cursor:pointer}
 .funil strong{font-size:clamp(30px,4vw,46px);line-height:1;font-weight:780;font-stretch:125%;font-variant-numeric:tabular-nums}
 .funil i{grid-column:1/-1;height:10px;background:#0f6b4f}
 .candidatos section{margin-top:52px}.candidatos canvas{width:100%;display:block;align-self:end}
+
+.barras{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:24px 48px;font-size:17px}
+.barras b{display:block;margin-bottom:6px}.barras div{display:grid;grid-template-columns:76px 1fr 52px;gap:10px;align-items:center;padding:3px 0}
+.barras i{height:22px;background:#c2410c;min-width:2px}.barras div:nth-of-type(1) i{background:#eab08f}.barras strong{text-align:right;font-variant-numeric:tabular-nums}
