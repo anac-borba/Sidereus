@@ -18,9 +18,10 @@ class Juiz:
     modelo: object
     estrelas: frozenset
     corte: str | None = None
+    vivas: object = None
 
     def nota(self, x):
-        return self.modelo.predict_proba(x)[:, 1]
+        return self.modelo.predict_proba(np.where(self.vivas, x, 0.0))[:, 1]
 
 
 def separar(tics, teste=0.25, semente=0):
@@ -52,9 +53,18 @@ def treinar(x, y, tics, semente=0, datas=None, corte=None):
     dobras = min(5, len(np.unique(tics[y == 1])), len(np.unique(tics[y == 0])))
     if dobras < 2:
         raise ValueError("faltam exemplos de uma das classes")
+    vivas = np.isfinite(x).sum(axis=0) >= max(20, 0.02 * len(x))
     base = HistGradientBoostingClassifier(max_iter=200, learning_rate=0.06, max_leaf_nodes=15, min_samples_leaf=10, l2_regularization=1.0, random_state=semente)
     cortes = list(GroupKFold(dobras).split(x, y, tics))
-    return Juiz(CalibratedClassifierCV(base, method="sigmoid", cv=cortes).fit(x, y), frozenset(tics.tolist()), corte)
+    return Juiz(CalibratedClassifierCV(base, method="sigmoid", cv=cortes).fit(np.where(vivas, x, 0.0), y), frozenset(tics.tolist()), corte, vivas)
+
+
+def rigor(x, y, tics, semente=0, aceitos=0.05):
+    x, y, tics = np.asarray(x, dtype=float), np.asarray(y, dtype=int), np.asarray(tics)
+    notas = np.zeros(len(y))
+    for treino, prova in GroupKFold(min(5, len(np.unique(tics)))).split(x, y, tics):
+        notas[prova] = treinar(x[treino], y[treino], tics[treino], semente).nota(x[prova])
+    return float(max(0.5, np.quantile(notas[y == 0], 1 - aceitos)))
 
 
 def regra_simples(x):

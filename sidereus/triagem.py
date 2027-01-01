@@ -106,13 +106,13 @@ def deslocamento(limpa, sinal):
     for eixo in (limpa.centro_x, limpa.centro_y):
         a, b = eixo[no][np.isfinite(eixo[no])], eixo[perto][np.isfinite(eixo[perto])]
         if len(a) < 5 or len(b) < 10:
-            return np.nan, np.nan
+            return np.nan, np.nan, [np.nan] * 4
         d = np.mean(a) - np.mean(b)
         eventos = max(sinal.transitos, 1)
         e = ruido(b) * np.sqrt(1 / len(a) + 1 / len(b)) * np.sqrt(max(1.0, len(a) / eventos / 6))
         partes.append((d, e))
     (dx, ex), (dy, ey) = partes
-    return float(np.hypot(dx / ex, dy / ey)), float(np.hypot(dx, dy))
+    return float(np.hypot(dx / ex, dy / ey)), float(np.hypot(dx, dy)), [float(v) for v in (dx, dy, ex, ey)]
 
 
 def raio_em_terras(profundidade, raio_estrela, mistura=1.0):
@@ -126,7 +126,7 @@ def triar(bruta, sinal, mistura=1.0):
     itens = profundidades(limpa, sinal)
     sigma2, prof2, fase2 = segunda_queda(limpa, sinal)
     chato = forma(limpa, sinal)
-    desvio, pixels = deslocamento(limpa, sinal)
+    desvio, pixels, vetor = deslocamento(limpa, sinal)
     raio = raio_em_terras(sinal.profundidade, bruta.estrela.raio, mistura) if np.isfinite(bruta.estrela.raio) else np.nan
     _, sn = medir(limpa, sinal.periodo, sinal.t0, sinal.duracao)
     razao2 = prof2 / sinal.profundidade if np.isfinite(prof2) and sinal.profundidade > 0 else np.nan
@@ -143,7 +143,7 @@ def triar(bruta, sinal, mistura=1.0):
     ]
     extras = {
         "raio_terras": raio, "segunda_profundidade": prof2, "segunda_fase": fase2, "segunda_sigma": sigma2, "fundo_chato": chato,
-        "deslocamento_pixels": pixels, "quedas": itens, "ruido": ruido(limpa.fluxo[~dentro(limpa.tempo, sinal.periodo, sinal.t0, sinal.duracao, 1.5)]),
+        "deslocamento_pixels": pixels, "deslocamento_vetor": vetor, "quedas": itens, "ruido": ruido(limpa.fluxo[~dentro(limpa.tempo, sinal.periodo, sinal.t0, sinal.duracao, 1.5)]),
     }  # fmt: skip
     return testes, extras, limpa
 

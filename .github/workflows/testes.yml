@@ -2,7 +2,7 @@ name: Testes e site
 on:
   push: {branches: [main]}
   pull_request:
-  workflow_run: {workflows: [Provas com dados reais], types: [completed], branches: [main]}
+  workflow_run: {workflows: [Provas com dados reais, Coleta, Varredura, Vigília], types: [completed], branches: [main]}
   workflow_dispatch:
 permissions: {contents: read}
 concurrency: {group: "testes-${{ github.ref }}", cancel-in-progress: true}

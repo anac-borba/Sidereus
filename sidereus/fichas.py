@@ -11,6 +11,7 @@ from .juizes import _partes, _x, rotulados
 from .modelo import treinar
 from .previsoes import proximos
 from .triagem import nota_fisica
+from .vizinhas import comparar, guardar, outra_estrela
 
 ESTRELAS = (100100827, 22529346, 261136679, 402026209, 149603524, 230982885, 267263253, 144065872, 36734222, 458478250, 239154970, 413162396)
 
@@ -41,6 +42,9 @@ def fazer(tic, pasta, origem, exemplos, agora=None):
     melhor = next(c for c in curvas if int(c.setor[0]) == usados[0])
     item = extrair(melhor, sinal)
     e = melhor.estrela
+    perto = guardar([{"tic": tic, "ra": e.ra, "dec": e.dec}]).get(tic, [])
+    item |= {"sinal": sinal.como_dict(), "magnitude": e.magnitude}
+    item["vizinhas"] = comparar(item, perto)
     luz = agrupar(melhor, 30.0)
     try:
         volta = prever_o_ultimo(curvas)
@@ -49,7 +53,7 @@ def fazer(tic, pasta, origem, exemplos, agora=None):
     return {
         "tic": tic, "nome": nome_publicado(tic, sinal.periodo, consultar(PLANETAS, "planetas.csv", pasta, origem)), "ra": e.ra, "dec": e.dec, "magnitude": e.magnitude,
         "temperatura": e.temperatura, "raio_estrela": e.raio, "setores": vistos, "setores_usados": usados, "passagens_medidas": tempos, "sinal": sinal.como_dict(),
-        "raio_terras": item["extras"]["raio_terras"], "testes": [t.como_dict() for t in item["testes"]], "fisica": nota_fisica(item["testes"]), "nota_sidereus": nota_sem_a_estrela(exemplos, tic, item),
+        "raio_terras": item["extras"]["raio_terras"], "testes": [t.como_dict() for t in item["testes"]], "fisica": nota_fisica(item["testes"]), "outra_estrela": outra_estrela(item["vizinhas"]), "vizinhas_no_gaia": len(perto), "nota_sidereus": nota_sem_a_estrela(exemplos, tic, item),
         "dobrada": dobrada(item["limpa"], sinal), "luz": [[round(float(a), 3), round(float((b - 1) * 1e6))] for a, b in zip(luz.tempo, luz.fluxo, strict=True)], "setor_da_luz": int(melhor.setor[0]),
         "previsao_do_passado": volta, "quedas": proximos(sinal, agora + timedelta(hours=12), e.ra, e.dec, 6),
     }  # fmt: skip

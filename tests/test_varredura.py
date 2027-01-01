@@ -1,0 +1,102 @@
+import gzip
+import json
+from dataclasses import replace
+from datetime import UTC, datetime
+
+import numpy as np
+
+from sidereus import varredura, vigilia
+from sidereus.atributos import VIZINHAS, extrair
+from sidereus.busca import procurar
+from sidereus.injecao import comparar_setores
+from sidereus.previsoes import proximos
+from sidereus.transito import curva_modelo
+from sidereus.vizinhas import comparar, outra_estrela
+
+from .ceu_falso import curva_falsa, gravar_fits
+
+SOZINHA = [0.0, 0.0, 10.0, 1.0, 2.0, 0.0, None, 10.0, 0.8]
+VIZINHA = [1.5, 0.0, 12.0, 1.0, None, 0.0, None, 1.0, 1.2]
+
+
+def medir(curva):
+    sinal = procurar(curva)[0]
+    item = extrair(curva, sinal)
+    return item | {"sinal": sinal.como_dict(), "magnitude": 10.0}
+
+
+def test_diz_quando_a_queda_vem_da_vizinha():
+    vazia = curva_falsa(razao=0, semente=3)
+    fundo = 10 ** (-0.8) * np.exp(-0.5 * 1.5**2)
+    parte = fundo / (1 + fundo)
+    queda = (1 - curva_modelo(vazia.tempo, 3.1, 1326, 0.35)) * parte
+    culpada = replace(vazia, fluxo=vazia.fluxo * (1 - queda), centro_x=vazia.centro_x - queda * 1.5 * (1 - parte))
+    valores = comparar(medir(culpada), [SOZINHA, VIZINHA])
+    assert len(valores) == len(VIZINHAS)
+    assert outra_estrela(valores) == ["uma vizinha explica melhor"]
+    assert outra_estrela(comparar(medir(curva_falsa(periodo=3.1, t0=1326)), [SOZINHA, VIZINHA])) == []
+
+
+def test_dupla_conhecida_com_o_mesmo_ritmo_derruba_o_sinal():
+    dupla = [*VIZINHA[:6], 1 / 6.2, *VIZINHA[7:]]
+    assert "há uma dupla de estrelas com o mesmo ritmo" in outra_estrela(comparar(medir(curva_falsa(periodo=3.1, t0=1326)), [SOZINHA, dupla]))
+
+
+def test_mesmo_ritmo_em_estrelas_diferentes_e_defeito_do_telescopio():
+    def linha(tic, periodo, t0, setores=(1, 2, 3)):
+        return {"tic": tic, "setores": list(setores), "sinal": {"periodo": periodo, "t0": t0, "duracao": 0.1}}
+
+    linhas = [linha(1, 3.0, 1326.0), linha(2, 3.001, 1326.01), linha(3, 3.0, 1327.2), linha(4, 5.0, 1326.0), linha(5, 3.0, 1326.0, (9, 10, 11))]
+    assert varredura.repetidos(linhas) == {1, 2}
+
+
+def test_sorteio_deixa_setores_para_conferir():
+    por_setor = {s: dict.fromkeys(range(30 if s < 6 else 5), "a") for s in range(1, 9)}
+    estrelas, universo = varredura.sortear(10, 1, {3}, por_setor)
+    assert universo == 29 and len(estrelas) == 10 and 3 not in {e["tic"] for e in estrelas}
+    assert all(len(e["setores"]) == 3 and e["outros"] and not set(e["setores"]) & set(e["outros"]) for e in estrelas)
+    assert varredura.juntos([1, 10, 30, 31, 32, 60]) == [30, 31, 32]
+
+
+def test_so_confirma_o_que_volta_em_dados_novos(tmp_path, monkeypatch):
+    for setor, inicio, razao in ((1, 1325.3, 0.03), (2, 1353.3, 0.03), (3, 1381.3, 0.03), (4, 1409.3, 0.03), (5, 1409.3, 0.0)):
+        gravar_fits(tmp_path / f"{setor}.fits", curva_falsa(razao=razao, inicio=inicio, setor=setor, semente=setor))
+    monkeypatch.setattr(varredura, "baixar_estrela", lambda tic, setores, pasta, origem: [tmp_path / f"{s}.fits" for s in setores])
+    assert varredura.confirmar({"tic": 100, "setores": [1, 2, 3], "outros": [4]}, None, None)["voltou"]
+    assert not varredura.confirmar({"tic": 100, "setores": [1, 2, 3], "outros": [5]}, None, None)["voltou"]
+
+
+def test_olhar_guarda_o_que_a_peneira_precisa(tmp_path, monkeypatch):
+    for setor, inicio in ((1, 1325.3), (2, 1353.3), (3, 1381.3)):
+        gravar_fits(tmp_path / f"{setor}.fits", curva_falsa(inicio=inicio, setor=setor))
+    monkeypatch.setattr(varredura, "caminho_no_balde", lambda a: a)
+    monkeypatch.setattr(varredura, "baixar", lambda url, destino, origem: destino)
+    linha = varredura.olhar(({"tic": 100, "setores": [1, 2, 3], "outros": [4]}, ["1.fits", "2.fits", "3.fits"], str(tmp_path), ""))
+    assert "erro" not in linha and abs(linha["sinal"]["periodo"] - 3.7) < 0.01 and len(linha["fonte"]) == 5
+    with gzip.open(tmp_path / "x.gz", "wt") as saida:
+        saida.write(json.dumps(linha, default=float))
+
+
+def test_vigilia_julga_a_previsao_com_a_luz_nova(tmp_path, monkeypatch):
+    antiga, nova = curva_falsa(), curva_falsa(inicio=1381.3, setor=3, semente=9)
+    gravar_fits(tmp_path / "n.fits", nova)
+    sinal = procurar(antiga)[0]
+    quedas = proximos(sinal, datetime(2018, 9, 25, tzinfo=UTC), 84.3, -80.5, 3)
+    folha = {"lacre": "x", "previsao": {"tic": 100, "periodo": sinal.periodo, "quedas": quedas}}
+    setores = {3: (datetime(2018, 9, 20, tzinfo=UTC), datetime(2018, 10, 18, tzinfo=UTC))}
+    monkeypatch.setattr(vigilia, "arquivos_do_setor", lambda *a: {100: "n"})
+    monkeypatch.setattr(vigilia, "baixar_estrela", lambda *a: [tmp_path / "n.fits"])
+    r = vigilia.vigiar([folha], [], None, None, datetime(2018, 11, 1, tzinfo=UTC), setores)
+    assert [x["estado"] for x in r] == ["acertou"] * 3
+    deslocada = {**folha, "previsao": {**folha["previsao"], "quedas": [{**q, "meio_btjd": q["meio_btjd"] + 0.03} for q in quedas]}}
+    assert vigilia.vigiar([deslocada], [], None, None, datetime(2018, 11, 1, tzinfo=UTC), setores)[0]["estado"] == "errou"
+    assert vigilia.vigiar([folha], [], None, None, datetime(2018, 11, 1, tzinfo=UTC), {})[0]["estado"] == "aguardando"
+    assert vigilia.vencidas([folha], datetime(2018, 11, 1, tzinfo=UTC)) == {100}
+
+
+def test_mais_setores_mostram_planeta_menor():
+    estrelas = [[curva_falsa(razao=0, inicio=1325.3 + 28 * k, setor=k + 1, semente=40 + k, ruido=6e-4) for k in range(3)]]
+    linhas = comparar_setores(estrelas, 6, raios=(1.9, 2.3), periodos=(2, 5), trabalhadores=2)
+    um, tres = (sum(x["tentativas"][i]["achou"] for x in linhas) for i in (0, 1))
+    assert tres >= um and tres >= 4
+    assert all(x["tentativas"][1]["forca"] > x["tentativas"][0]["forca"] for x in linhas)

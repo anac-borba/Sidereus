@@ -105,3 +105,20 @@ def test_hora_na_terra_bate_com_o_astropy():
         certo = (t.tdb + t.light_travel_time(SkyCoord(ra, dec, unit="deg"), "barycentric", ephemeris="builtin")).jd - 2457000
         assert para_btjd(quando, ra, dec) == pytest.approx(certo, abs=1 / 86400)
         assert abs((datetime.fromisoformat(para_data(certo, ra, dec)) - quando).total_seconds()) <= 2
+
+
+def test_centro_da_luz_vira_posicao_no_ceu(tmp_path):
+    from astropy.io import fits
+
+    from sidereus.curva import para_o_ceu
+
+    curva = curva_falsa()
+    gravar_fits(tmp_path / "a.fits", curva)
+    with fits.open(tmp_path / "a.fits") as aberto:
+        imagem = fits.ImageHDU(np.zeros((11, 11), dtype=np.int32))
+        imagem.header.update({"PC1_1": 0.0, "PC1_2": -1.0, "PC2_1": 1.0, "PC2_2": 0.0, "CDELT1": -21 / 3600, "CDELT2": 21 / 3600})
+        aberto.append(imagem)
+        aberto.writeto(tmp_path / "b.fits")
+    with fits.open(tmp_path / "b.fits") as aberto:
+        assert para_o_ceu(aberto) @ np.array([1.0, 0.0]) == pytest.approx([0.0, 1.0])
+        assert para_o_ceu(aberto) @ np.array([0.0, 1.0]) == pytest.approx([1.0, 0.0])

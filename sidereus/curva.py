@@ -7,6 +7,7 @@ from scipy.ndimage import median_filter
 
 QUALIDADE_RUIM = 1 | 2 | 4 | 8 | 16 | 32 | 128 | 512 | 2048 | 4096 | 16384
 LACUNA = 0.5
+PIXEL = 21.0
 MENOR_TRECHO = 1.5
 
 
@@ -18,6 +19,7 @@ class Estrela:
     raio: float = np.nan
     ra: float = np.nan
     dec: float = np.nan
+    pureza: float = np.nan
 
     @property
     def raio_ou_padrao(self):
@@ -53,6 +55,15 @@ def _numero(cabecalho, chave):
     return float(valor) if isinstance(valor, int | float) else np.nan
 
 
+def para_o_ceu(arquivo):
+    if len(arquivo) < 3:
+        return np.eye(2)
+    c = arquivo[2].header
+    escala = [c.get("CDELT1", 1.0), c.get("CDELT2", 1.0)]
+    m = np.array([[c.get(f"PC{i}_{j}", float(i == j)) * escala[i - 1] for j in (1, 2)] for i in (1, 2)], dtype=float) * 3600 / PIXEL
+    return m if np.isfinite(m).all() and 0.5 < abs(np.linalg.det(m)) < 2 else np.eye(2)
+
+
 def ler(caminho):
     with fits.open(caminho, memmap=False) as arquivo:
         topo, tabela = arquivo[0].header, arquivo[1].data
@@ -63,7 +74,9 @@ def ler(caminho):
             raio=_numero(topo, "RADIUS"),
             ra=_numero(topo, "RA_OBJ"),
             dec=_numero(topo, "DEC_OBJ"),
+            pureza=_numero(arquivo[1].header, "CROWDSAP"),
         )
+        giro = para_o_ceu(arquivo)
         coluna = {n: np.asarray(tabela[n], dtype=float) for n in ("TIME", "PDCSAP_FLUX", "PDCSAP_FLUX_ERR", "MOM_CENTR1", "MOM_CENTR2", "POS_CORR1", "POS_CORR2")}
         qualidade = np.asarray(tabela["QUALITY"], dtype=int)
         setor = int(topo["SECTOR"])
@@ -74,14 +87,15 @@ def ler(caminho):
     nivel = np.median(coluna["PDCSAP_FLUX"][bom])
     if not nivel > 0:
         raise ValueError(f"{caminho}: brilho mediano não é positivo")
+    leste, norte = giro @ np.array([(coluna[f"MOM_CENTR{i}"] - coluna[f"POS_CORR{i}"])[bom] for i in (1, 2)])
     return Curva(
         estrela=estrela,
         tempo=coluna["TIME"][bom],
         fluxo=coluna["PDCSAP_FLUX"][bom] / nivel,
         erro=coluna["PDCSAP_FLUX_ERR"][bom] / nivel,
         setor=np.full(bom.sum(), setor),
-        centro_x=(coluna["MOM_CENTR1"] - coluna["POS_CORR1"])[bom],
-        centro_y=(coluna["MOM_CENTR2"] - coluna["POS_CORR2"])[bom],
+        centro_x=leste,
+        centro_y=norte,
         origem=(str(caminho),),
     )
 

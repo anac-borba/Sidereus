@@ -1,25 +1,28 @@
 import argparse
 import json
 import sys
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import numpy as np
 
 from . import __version__
-from .busca import procurar
+from .busca import Sinal, procurar
 from .curva import juntar, ler
 from .exemplos import carregar, coletar
 from .exominer import casar
 from .fichas import ESTRELAS, fazer, pode_lacrar
-from .fontes import CANDIDATOS, PLANETAS, SemAcesso, baixar_estrela, consultar, indexar
-from .injecao import campanha, mapa
+from .fontes import CANDIDATOS, INDICE, PLANETAS, SemAcesso, arquivos_do_setor, baixar_estrela, consultar, indexar
+from .injecao import campanha, comparar_setores, mapa
 from .investigacao import investigar
 from .juizes import maquina_do_tempo, prova_do_modelo
 from .previsoes import conferir, lacrar, proximos
 from .previsoes import ler as ler_livro
 from .provas import guardar_amostras, prova_as_cegas, prova_do_reencontro
 from .triagem import nota_fisica, triar
+from .varredura import juntos, peneirar, varrer
+from .vigilia import vencidas, vigiar
+from .vizinhas import guardar
 
 CRU, ORIGEM, RESULTADOS = Path("dados/cru"), Path("dados/origem.jsonl"), Path("resultados")
 LIVRO = RESULTADOS / "previsoes.jsonl"
@@ -153,6 +156,55 @@ def comando_plantar(a):
     print(f"achou {sum(x['achou'] for x in linhas)} de {len(linhas)}")
 
 
+def comando_vizinhas(a):
+    exemplos = [e for e in carregar("dados/exemplos.jsonl.gz") if e.get("sinal")]
+    print(len(guardar(exemplos)), "de", len(exemplos), "estrelas com vizinhas do Gaia")
+
+
+def comando_pequenos(a):
+    sorteio = json.loads((RESULTADOS / "cegas.json").read_text(encoding="utf-8"))
+    quietas = [x["tic"] for x in sorteio["estrelas"] if x["grupo"] == "sem" and not x.get("sinal") and "erro" not in x]
+    estrelas = []
+    for tic in quietas:
+        vistos = [s for s in sorted(int(c.stem) for c in INDICE.glob("*.npz")) if tic in arquivos_do_setor(s, CRU, ORIGEM)]
+        if len(vistos) >= 4 and len(estrelas) < a.estrelas:
+            estrelas.append([ler(c) for c in baixar_estrela(tic, juntos(vistos, 4), CRU, ORIGEM)])
+    linhas = comparar_setores(estrelas, a.quantidade, a.semente)
+    gravar("pequenos.json", {"semente": a.semente, "estrelas": len(estrelas), "plantados": linhas})
+    for i in range(2):
+        print(linhas[0]["tentativas"][i]["setores"], "setores:", sum(x["tentativas"][i]["achou"] for x in linhas), "de", len(linhas))
+
+
+def comando_varrer(a):
+    varrer(CRU, ORIGEM, f"saida/varredura-{a.parte:02d}.jsonl.gz", a.quantas, a.semente, a.parte, a.partes)
+
+
+def comando_peneirar(a):
+    resultado = peneirar(sorted(Path("saida").glob("**/varredura-*.jsonl.gz")), CRU, ORIGEM)
+    gravar("varredura.json", {"semente": a.semente, **resultado})
+    print(json.dumps(resultado["funil"], ensure_ascii=False))
+
+
+def comando_vigiar(a):
+    arquivo = RESULTADOS / "conferidas.json"
+    antes = json.loads(arquivo.read_text(encoding="utf-8"))["quedas"] if arquivo.exists() else []
+    livro = ler_livro(LIVRO)
+    if conferir(livro) is not None:
+        raise ValueError("o livro de previsões foi alterado")
+    quedas = vigiar(livro, antes, CRU, ORIGEM)
+    gravar("conferidas.json", {"quedas": quedas})
+    agora = datetime.now(UTC)
+    for tic in sorted(vencidas(livro, agora)):
+        ficha = json.loads((RESULTADOS / f"estrelas/{tic}.json").read_text(encoding="utf-8"))
+        novas = proximos(Sinal(**ficha["sinal"]), agora + timedelta(hours=12), ficha["ra"], ficha["dec"], 6)
+        if all(q["util"] for q in novas):
+            s = ficha["sinal"]
+            previsao = {"tic": tic, "nome": ficha["nome"], "feita_em": agora.isoformat(timespec="seconds"), "versao": __version__, "periodo": s["periodo"]}
+            lacrar(previsao | {"erro_periodo": s["erro_periodo"], "t0_btjd": s["t0"], "setores": ficha["setores_usados"], "quedas": novas}, LIVRO)
+            print(tic, "renovada")
+    print({e: sum(x["estado"] == e for x in quedas) for e in {x["estado"] for x in quedas}})
+
+
 def comando_catalogos(a):
     print(len(consultar(CANDIDATOS, "toi.csv", CRU, ORIGEM)), "candidatos;", len(consultar(PLANETAS, "planetas.csv", CRU, ORIGEM)), "planetas confirmados")
 
@@ -203,6 +255,19 @@ def principal(argumentos=None):
     novo("exominer", lambda a: print(casar(RESULTADOS)), "liga as notas do ExoMiner++ às estrelas")
     novo("publicados", comando_publicados, "guarda as medidas publicadas que o site mostra")
     novo("catalogos", comando_catalogos, "baixa os catálogos da NASA")
+    novo("vizinhas", comando_vizinhas, "pergunta ao Gaia que estrelas ficam ao lado de cada exemplo")
+    s = novo("pequenos", comando_pequenos, "planta planetas pequenos e compara um setor com quatro")
+    s.add_argument("--quantidade", type=int, default=600)
+    s.add_argument("--estrelas", type=int, default=40)
+    s.add_argument("--semente", type=int, default=7)
+    s = novo("varrer", comando_varrer, "procura em estrelas sorteadas que não têm planeta conhecido")
+    s.add_argument("--quantas", type=int, default=10_000)
+    s.add_argument("--semente", type=int, default=2027)
+    s.add_argument("--parte", type=int, default=0)
+    s.add_argument("--partes", type=int, default=1)
+    s = novo("peneirar", comando_peneirar, "junta as partes da varredura e fica só com o que resiste")
+    s.add_argument("--semente", type=int, default=2027)
+    novo("vigiar", comando_vigiar, "compara as previsões com os dados novos do TESS")
     novo("conferir", comando_conferir, "confere os lacres das previsões")
     a = p.parse_args(argumentos)
     if hasattr(a, "arquivo") and not a.arquivo and not (a.tic and a.setor) and not getattr(a, "sorteadas", 0):

@@ -7,7 +7,7 @@ import pytest
 
 from sidereus import fontes
 from sidereus.__main__ import principal
-from sidereus.atributos import NOMES, extrair, tabela
+from sidereus.atributos import NOMES, VIZINHAS, extrair, tabela
 from sidereus.busca import procurar
 from sidereus.modelo import Vazamento, avaliar, conferir_datas, conferir_estrelas, regra_simples, separar, treinar
 from sidereus.previsoes import conferir, lacrar, ler, proximos
@@ -57,7 +57,7 @@ def test_atributos_e_regra_simples():
     curva = curva_falsa()
     item = extrair(curva, procurar(curva)[0])
     x = tabela([item])
-    assert x.shape == (1, len(NOMES) + 92)
+    assert x.shape == (1, len(NOMES) + 92 + 3 + len(VIZINHAS))
     assert item["perto"].min() == pytest.approx(-1, abs=0.35)
     assert regra_simples(x)[0] == 1
 

@@ -9,6 +9,9 @@ from .atributos import extrair
 from .busca import procurar
 from .curva import juntar, ler
 from .fontes import CANDIDATOS, PLANETAS, SemAcesso, arquivos_do_setor, baixar, caminho_no_balde, consultar
+from .vizinhas import ARQUIVO as VIZINHAS
+from .vizinhas import comparar
+from .vizinhas import ler as ler_vizinhas
 
 PLANETA, IMPOSTOR = ("CP", "KP"), ("FP", "FA")
 
@@ -56,12 +59,14 @@ def montar(tarefa):
     try:
         caminhos = [baixar(caminho_no_balde(a), Path(pasta) / a, origem) for a in estrela["arquivos"]]
         curva = juntar([ler(c) for c in caminhos])
+        saida |= {"ra": curva.estrela.ra, "dec": curva.estrela.dec, "magnitude": curva.estrela.magnitude}
         achados = procurar(curva, maior=13.5)
         if achados:
             sinal = achados[0]
             item = extrair(curva, sinal)
             saida["sinal"] = sinal.como_dict()
             saida["numeros"], saida["toda"], saida["perto"] = (np.round(item[k], 5).tolist() for k in ("numeros", "toda", "perto"))
+            saida["fonte"] = [None if not np.isfinite(v) else round(float(v), 4) for v in item["fonte"]]
             certo = [c for c in estrela["candidatos"] if abs(sinal.periodo / c["periodo"] - 1) < 0.01]
             saida["rotulo"] = certo[0] if certo else None
     except (ValueError, SemAcesso, FloatingPointError, np.linalg.LinAlgError) as erro:
@@ -84,6 +89,11 @@ def coletar(pasta, origem, destino, setores=range(1, 70), limite=None, trabalhad
                 print(i, flush=True)
 
 
-def carregar(caminho):
+def carregar(caminho, vizinhas=VIZINHAS):
     with gzip.open(caminho, "rt", encoding="utf-8") as arquivo:
-        return [json.loads(x) for x in arquivo]
+        itens = [json.loads(x) for x in arquivo]
+    perto = ler_vizinhas(vizinhas)
+    for i in itens:
+        if i.get("sinal") and i["tic"] in perto:
+            i["vizinhas"] = comparar(i, perto[i["tic"]])
+    return itens
