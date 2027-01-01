@@ -26,7 +26,7 @@ function mostrar(d) {
   const nota = JSON.parse(notas ?? '{}')[tic], juiz = (n, v, t) => `<li><div><b>${n}</b><span>${t}</span></div><strong>${v}</strong></li>`;
   por('juizes').innerHTML = juiz('Física', `${d.fisica.passou} de ${d.fisica.feitos}`, 'Testes aprovados, sem inteligência artificial')
     + juiz('Sidereus', `${numero(d.nota_sidereus * 100)}%`, 'Modelo do projeto, treinado sem ver esta estrela')
-    + juiz('ExoMiner++', nota === undefined ? 'Sem nota' : `${numero(nota * 100)}%`, 'Modelo da NASA, sem nenhuma alteração');
+    + juiz('ExoMiner++', nota === undefined ? 'Sem nota' : `${Math.floor(nota * 100)}%`, 'Modelo da NASA, sem nenhuma alteração');
   if (impostor) por('discordam').textContent = 'Os testes de física aprovaram, e os dois modelos desconfiaram. O telescópio Gaia resolveu: a estrela balança com a força de outra estrela.';
   else if (nota !== undefined && (nota > 0.5) !== (d.nota_sidereus > 0.5)) por('discordam').textContent = 'Os dois modelos discordam neste caso.';
   por('mes').textContent = `O brilho da estrela no setor ${d.setor_da_luz}, como o telescópio mediu, antes de qualquer limpeza.`;
