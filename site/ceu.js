@@ -95,7 +95,7 @@ function escolher(m, mover = true) {
   por('nome').textContent = m.nome; por('resumo').textContent = n === 1 ? 'Um planeta que passa na frente dela' : `${['', '', 'Dois', 'Três', 'Quatro'][n]} planetas passam na frente dela`;
   por('ficha').innerHTML = [['Ascensão reta', sexagesimal(m.ra / 15, ['h', 'm'])], ['Declinação', sexagesimal(m.dec, ['°', '′'])], ['Agora em Goiânia', '', 'altura'], ['Temperatura', `${numero(m.temp)} K`], ['Tamanho', `${numero(m.raio, 2)} do Sol`], ['Distância', `${numero(m.anos)} anos-luz`]].map(linha).join('');
   por('planetas').innerHTML = m.planetas.map((p) => linha([`${m.nome} ${p.letra}`, `${duracao(p.periodo)}, ${numero(p.raio, 1)} Terras`])).join('');
-  por('fonte').textContent = `Valores publicados por ${m.fonte}. Estrelas do mapa: d3-celestial.`;
+  por('fonte').textContent = 'Medidas do NASA Exoplanet Archive. Estrelas do mapa: d3-celestial.';
   history.replaceState(null, '', `#${encodeURIComponent(m.nome)}`);
   if (mover) voar(m.v); else pedir();
 }

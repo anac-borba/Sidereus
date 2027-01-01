@@ -1,7 +1,7 @@
 const lista = [
-  { nome: 'TOI-700 d', temp: '3.460 K', ano: '37 dias', queda: '0,05%', razao: 0.0233, fundo: '#f0642f', estrela: '#ffb585' },
-  { nome: 'Pi Mensae c', temp: '5.870 K', ano: '6 dias', queda: '0,03%', razao: 0.0171, fundo: '#f3bd1d', estrela: '#fff1bd' },
-  { nome: 'KELT-9 b', temp: '10.170 K', ano: '1 dia e meio', queda: '0,7%', razao: 0.0823, fundo: '#7ea5ff', estrela: '#dbe7ff' },
+  { nome: 'TOI-700 d', temp: '3.460 K', ano: '37 dias', queda: '0,07%', razao: 0.0255, fundo: '#f0642f', estrela: '#ffb585' },
+  { nome: 'Pi Mensae c', temp: '6.000 K', ano: '6 dias', queda: '0,03%', razao: 0.0162, fundo: '#f3bd1d', estrela: '#fff1bd' },
+  { nome: 'KELT-9 b', temp: '9.270 K', ano: '1 dia e meio', queda: '0,7%', razao: 0.0822, fundo: '#7ea5ff', estrela: '#dbe7ff' },
 ];
 const por = (id) => document.getElementById(id);
 const botoes = lista.map((e, i) => {

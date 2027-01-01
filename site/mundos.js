@@ -1,11 +1,22 @@
 export const mundos = [
-  { nome: 'TOI-700', ra: 97.096, dec: -65.579, temp: 3459, raio: 0.421, anos: 101.4, fonte: 'Gilbert e colegas, 2023', planetas: [
-    { letra: 'b', periodo: 9.977, raio: 0.914, eixo: 0.0677 }, { letra: 'c', periodo: 16.051, raio: 2.6, eixo: 0.0929 },
-    { letra: 'e', periodo: 27.81, raio: 0.953, eixo: 0.134 }, { letra: 'd', periodo: 37.424, raio: 1.073, eixo: 0.1633 }] },
-  { nome: 'Pi Mensae', ra: 84.291, dec: -80.469, temp: 5870, raio: 1.1, anos: 59.7, fonte: 'Gandolfi e colegas, 2018', planetas: [{ letra: 'c', periodo: 6.2679, raio: 2.06, eixo: 0.0684 }] },
-  { nome: 'WASP-18', ra: 24.354, dec: -45.678, temp: 6400, raio: 1.23, anos: 403, fonte: 'Shporer e colegas, 2019', planetas: [{ letra: 'b', periodo: 0.94145, raio: 13.4, eixo: 0.0204 }] },
-  { nome: 'WASP-121', ra: 107.6, dec: -39.097, temp: 6460, raio: 1.458, anos: 880, fonte: 'Delrez e colegas, 2016', planetas: [{ letra: 'b', periodo: 1.27493, raio: 20.9, eixo: 0.0254 }] },
-  { nome: 'LHS 3844', ra: 340.49, dec: -69.172, temp: 3036, raio: 0.189, anos: 48.6, fonte: 'Vanderspek e colegas, 2019', planetas: [{ letra: 'b', periodo: 0.46293, raio: 1.3, eixo: 0.0062 }] },
+  { nome: 'TOI-700', ra: 97.096, dec: -65.579, temp: 3459, raio: 0.41, anos: 101.5, planetas: [
+    { letra: 'b', periodo: 9.97722, raio: 0.96, eixo: 0.0678 },
+    { letra: 'c', periodo: 16.05110, raio: 2.54, eixo: 0.0931 },
+    { letra: 'e', periodo: 27.81012, raio: 0.92, eixo: 0.1336 },
+    { letra: 'd', periodo: 37.42346, raio: 1.15, eixo: 0.1642 },
+  ] },
+  { nome: 'Pi Mensae', ra: 84.299, dec: -80.465, temp: 5998, raio: 1.19, anos: 59.6, planetas: [
+    { letra: 'c', periodo: 6.26782, raio: 2.11, eixo: 0.069 },
+  ] },
+  { nome: 'WASP-18', ra: 24.354, dec: -45.678, temp: 6432, raio: 1.319, anos: 402.7, planetas: [
+    { letra: 'b', periodo: 0.94145, raio: 13.9, eixo: 0.0202 },
+  ] },
+  { nome: 'WASP-121', ra: 107.6, dec: -39.097, temp: 6628, raio: 1.461, anos: 880.3, planetas: [
+    { letra: 'b', periodo: 1.27493, raio: 19.53, eixo: 0.0257 },
+  ] },
+  { nome: 'LHS 3844', ra: 340.496, dec: -69.172, temp: 3080, raio: 0.189, anos: 48.5, planetas: [
+    { letra: 'b', periodo: 0.46293, raio: 1.29, eixo: 0.0062 },
+  ] },
 ];
 export const numero = (v, casas = 0) => v.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
 export function duracao(dias) {
