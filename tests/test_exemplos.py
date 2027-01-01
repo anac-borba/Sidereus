@@ -16,3 +16,24 @@ def test_cada_rotulo_leva_a_data_em_que_ficou_conhecido():
     assert [x["tic"] for x in saida] == [10, 11, 14]
     assert saida[0]["setores"] == [1, 2]
     assert [x["candidatos"][0]["data"] for x in saida] == ["2026-02", "2025-03-01", ""]
+
+
+def test_maquina_do_tempo_nao_treina_com_o_futuro():
+    import numpy as np
+
+    from sidereus.atributos import NOMES
+    from sidereus.juizes import maquina_do_tempo
+
+    sorte = np.random.default_rng(1)
+    exemplos = []
+    for t in range(160):
+        planeta, tarde = bool(t % 2), t >= 120
+        c = {"toi": f"{t}.01", "periodo": 3.0, "planeta": planeta, "data": "2026-03" if tarde else "2024-05"}
+        numeros = sorte.normal(size=len(NOMES))
+        numeros[3] += 0 if planeta else 4
+        item = {"tic": t, "candidatos": [c], "sinal": {"periodo": 3.0}, "rotulo": c, "numeros": numeros.tolist(), "toda": [0.0] * 61, "perto": [0.0] * 31}
+        exemplos.append(item if t != 121 else {**item, "rotulo": None})
+    r = maquina_do_tempo(exemplos)
+    assert r["data_mais_recente_no_treino"] <= "2025-12" and r["treino"] == 120
+    assert r["total"] == 20 and r["achados"] == 19 and r["acertos"] >= 15
+    assert r["impostores_apontados"] <= 4

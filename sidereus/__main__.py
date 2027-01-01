@@ -9,10 +9,11 @@ import numpy as np
 from . import __version__
 from .busca import procurar
 from .curva import juntar, ler
-from .exemplos import coletar
+from .exemplos import carregar, coletar
 from .fontes import CANDIDATOS, PLANETAS, SemAcesso, baixar_estrela, consultar, indexar
 from .injecao import campanha, mapa
 from .investigacao import investigar
+from .juizes import maquina_do_tempo, prova_do_modelo
 from .previsoes import conferir, lacrar, proximos
 from .previsoes import ler as ler_livro
 from .provas import guardar_amostras, prova_as_cegas, prova_do_reencontro
@@ -97,6 +98,15 @@ def comando_investigar(a):
         print(tic, "pronto", flush=True)
 
 
+def comando_treinar(a):
+    exemplos = carregar("dados/exemplos.jsonl.gz")
+    modelo, maquina = prova_do_modelo(exemplos), maquina_do_tempo(exemplos)
+    gravar("modelo.json", modelo)
+    gravar("maquina.json", maquina)
+    print(f"modelo: AUC {modelo['modelo']['auc']['valor']:.3f}; regra simples: {modelo['regra']['auc']['valor']:.3f}")
+    print(f"máquina do tempo: {maquina['acertos']} de {maquina['total']} planetas; {maquina['impostores_apontados']} de {maquina['impostores']} impostores")
+
+
 def comando_publicados(a):
     nomes = {"TOI-700", "WASP-18", "WASP-121", "LHS 3844", "KELT-9", "HD 39091"}
     gravar("publicados.json", {"planetas": [p for p in consultar(PLANETAS, "planetas.csv", CRU, ORIGEM) if p["hostname"] in nomes]})
@@ -157,6 +167,7 @@ def principal(argumentos=None):
     s = novo("indexar", lambda a: indexar(range(a.de, a.ate + 1), CRU, ORIGEM), "guarda quais estrelas cada setor observou")
     s.add_argument("--de", type=int, default=1)
     s.add_argument("--ate", type=int, default=96)
+    novo("treinar", comando_treinar, "treina o modelo e roda a máquina do tempo")
     novo("publicados", comando_publicados, "guarda as medidas publicadas que o site mostra")
     novo("catalogos", comando_catalogos, "baixa os catálogos da NASA")
     novo("conferir", comando_conferir, "confere os lacres das previsões")
