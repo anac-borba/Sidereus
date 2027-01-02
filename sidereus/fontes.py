@@ -205,3 +205,6 @@ def perguntar_em_lote(adql, estrelas=(), espera=8, limite=1800):
             raise SemAcesso(f"o Gaia não terminou: {_abrir(f'{tarefa}/error').decode(errors='replace')[-700:]}")
         time.sleep(espera)
     raise SemAcesso("o Gaia demorou demais")
+
+
+DO_KEPLER = "select kepid, kepoi_name, kepler_name, koi_disposition, koi_period, ra, dec from cumulative"

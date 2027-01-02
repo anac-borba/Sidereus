@@ -125,6 +125,9 @@ def test_peneira_inteira_com_planeta_impostor_e_controle(tmp_path, monkeypatch):
     monkeypatch.setattr(varredura, "baixar", lambda url, destino, origem: tmp_path / "copia" / destino.name)
     monkeypatch.setattr(varredura, "baixar_estrela", lambda tic, setores, pasta, origem: [tmp_path / f"{s}.fits" for s in setores])
     monkeypatch.setattr(varredura, "_conhecidas", lambda *a: (set(), []))
+    monkeypatch.setattr(
+        varredura, "consultar", lambda *a: [{"kepler_name": "", "kepoi_name": "K1", "koi_disposition": "CANDIDATE", "koi_period": "3.7", "ra": "84.3", "dec": "-80.5"}]
+    )
     monkeypatch.setattr(varredura, "carregar", lambda *a: rotulados)
     monkeypatch.setattr(varredura, "guardar", lambda estrelas, arquivo: {e["tic"]: [SOZINHA] for e in estrelas})
     linhas = []
@@ -140,6 +143,7 @@ def test_peneira_inteira_com_planeta_impostor_e_controle(tmp_path, monkeypatch):
     r = varredura.peneirar([tmp_path / "v.gz"], tmp_path, None)
     assert r["funil"]["aprovadas_na_fisica"] == 1 and r["funil"]["voltaram_em_dados_novos"] == 1
     assert r["controle"]["voltaram_em_dados_novos"] == 1 and r["candidatos"][0]["tic"] == 100
+    assert r["candidatos"][0]["ja_vista"]["nome"] == "K1"
 
 
 def test_consulta_ao_gaia_junta_as_duas_tabelas(tmp_path, monkeypatch):
@@ -160,3 +164,18 @@ def test_consulta_ao_gaia_junta_as_duas_tabelas(tmp_path, monkeypatch):
     monkeypatch.setattr(vizinhas, "perguntar_em_lote", lambda adql, estrelas=(): [linha] if estrelas else [{"source_id": "7", "frequency": "0.25"}])
     r = vizinhas.guardar([{"tic": 9, "ra": 84.3, "dec": -80.5}], tmp_path / "v.gz")
     assert r[9] == [[0.0, 0.0, 10.0, 1.0, None, 0.0, 0.25, 5.0, 0.8]] == vizinhas.ler(tmp_path / "v.gz")[9]
+
+
+def test_um_mes_forte_sozinho_nao_confirma():
+    def mes(queda, forca):
+        return {"setor": 1, "queda_ppm": queda, "sinal_ruido": forca}
+
+    assert varredura.veredito([mes(1000, 6), mes(1100, 7)], 1000)["voltou"]
+    assert not varredura.veredito([mes(2400, 26), mes(10, 0.1), mes(-50, -0.5)], 1000)["voltou"]
+
+
+def test_queda_longa_demais_e_estrela_quente_ficam_de_fora():
+    linha = {"tic": 1, "raio_estrela": 1.1, "temperatura": 6100.0, "sinal": {"periodo": 1.1, "duracao": 0.07, "profundidade": 3e-4}}
+    assert varredura.parece_variavel(linha) == []
+    assert varredura.parece_variavel({**linha, "sinal": {**linha["sinal"], "duracao": 0.145}}) == ["a queda dura mais do que a órbita permite"]
+    assert varredura.parece_variavel({**linha, "temperatura": 7700.0}) == ["estrela quente, do tipo que pulsa"]

@@ -9,7 +9,7 @@ RAIZ = Path(__file__).parent.parent
 PASTA = RAIZ / "docs/artigo"
 ETAPAS = (
     ("lidas", "Searched"), ("com_sinal", "Repeating dip"), ("aprovadas_na_fisica", "Passed physical tests"), ("iguais_em_cada_setor", "Same depth in all three sectors"), ("sem_eco_do_telescopio", "Not shared between stars"),
-    ("sem_outra_estrela", "Not caused by another star"), ("aprovadas_no_modelo", "Classifier, strict mode"), ("voltaram_em_dados_novos", "Seen again in held-back data"),
+    ("nao_variaveis", "Duration fits the orbit, star not hot"), ("sem_outra_estrela", "Not caused by another star"), ("aprovadas_no_modelo", "Classifier, strict mode"), ("voltaram_em_dados_novos", "Seen again in held-back data"),
 )  # fmt: skip
 
 

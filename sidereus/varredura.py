@@ -7,12 +7,13 @@ import numpy as np
 
 from .atributos import extrair, tabela
 from .busca import medir, procurar
-from .curva import agrupar, dentro, juntar, ler, limpar
+from .curva import Estrela, agrupar, dentro, juntar, ler, limpar
 from .exemplos import carregar
-from .fontes import CANDIDATOS, INDICE, PLANETAS, SemAcesso, arquivos_do_setor, baixar, baixar_estrela, caminho_no_balde, consultar
+from .fontes import CANDIDATOS, DO_KEPLER, INDICE, PLANETAS, SemAcesso, arquivos_do_setor, baixar, baixar_estrela, caminho_no_balde, consultar
 from .investigacao import dobrada
 from .juizes import _partes, rotulados
 from .modelo import rigor, treinar
+from .transito import duracao as duracao_do_transito
 from .triagem import nota_fisica
 from .vizinhas import comparar, guardar, outra_estrela
 
@@ -136,6 +137,15 @@ def repetidos(linhas, tolerancia=0.002):
     return suspeitos
 
 
+def ja_vista(linha, kepler, graus=0.006):
+    for k in kepler:
+        if not k["koi_period"] or abs(float(k["dec"]) - linha["dec"]) > graus or abs(float(k["ra"]) - linha["ra"]) * np.cos(np.radians(linha["dec"])) > graus:
+            continue
+        if any(abs(linha["sinal"]["periodo"] * m / float(k["koi_period"]) - 1) < 0.002 for m in (0.5, 1, 2)):
+            return {"nome": k["kepler_name"] or k["kepoi_name"], "situacao": k["koi_disposition"]}
+    return None
+
+
 def eco(linha, toi, graus=0.2):
     for c in toi:
         if not c["pl_orbper"] or not c["pl_tranmid"] or abs(float(c["dec"]) - linha["dec"]) > graus:
@@ -167,14 +177,36 @@ def confirmar(linha, pasta, origem, quantos=5):
         passos = np.arange(-lado, lado + 1) * sinal.duracao / 4 if erro > 0.1 * sinal.duracao else np.zeros(1)
         queda, forca, passo = max(((*medir(limpa, sinal.periodo, sinal.t0 + d, sinal.duracao), d) for d in passos), key=lambda m: m[1])
         medidas.append({"setor": setor, "queda_ppm": queda * 1e6, "sinal_ruido": forca, "atraso_horas": float(passo * 24)})
+    return {"setores": medidas, **veredito(medidas, sinal.profundidade * 1e6)}
+
+
+def veredito(medidas, esperada, sigmas=6.0, folga=3.0):
     certas = [m for m in medidas if "incerto" not in m and m["sinal_ruido"] != 0]
     if not certas:
-        return {"setores": medidas, "motivo": "sem outro setor com hora certa"}
-    pesos = np.array([(m["sinal_ruido"] / m["queda_ppm"]) ** 2 for m in certas])
+        return {"motivo": "sem outro setor com hora certa"}
     quedas = np.array([m["queda_ppm"] for m in certas])
-    media, erro = float((pesos * quedas).sum() / pesos.sum()), float(1 / np.sqrt(pesos.sum()))
-    esperada = sinal.profundidade * 1e6
-    return {"setores": medidas, "queda_ppm": media, "erro_ppm": erro, "esperada_ppm": esperada, "voltou": bool(media / erro > 6 and 0.5 < media / esperada < 2)}
+    erros = np.array([m["queda_ppm"] / m["sinal_ruido"] for m in certas])
+    pesos = 1 / np.hypot(erros, 0.1 * esperada) ** 2
+    media, erro = float((pesos * quedas).sum() / pesos.sum()), float(1 / np.sqrt((1 / erros**2).sum()))
+    iguais = np.abs(quedas - esperada) < folga * np.hypot(erros, 0.25 * esperada)
+    return {"queda_ppm": media, "erro_ppm": erro, "esperada_ppm": esperada, "voltou": bool(media / erro > sigmas and 0.5 < media / esperada < 2 and iguais.all())}
+
+
+def cabe_na_orbita(linha, folga=1.25):
+    s, raio = linha["sinal"], linha["raio_estrela"]
+    if not raio or not np.isfinite(raio):
+        return None
+    estrela = Estrela(linha["tic"], raio=raio)
+    return bool(s["duracao"] <= folga * duracao_do_transito(s["periodo"], np.sqrt(max(s["profundidade"], 0)), 0.0, raio, estrela.massa_aproximada))
+
+
+def parece_variavel(linha, quente=6800.0):
+    motivos = []
+    if cabe_na_orbita(linha) is False:
+        motivos.append("a queda dura mais do que a órbita permite")
+    if (linha.get("temperatura") or 0) > quente:
+        motivos.append("estrela quente, do tipo que pulsa")
+    return motivos
 
 
 def _etapas(linhas, juiz, exigente, perto, do_telescopio, toi):
@@ -183,8 +215,9 @@ def _etapas(linhas, juiz, exigente, perto, do_telescopio, toi):
     aprovadas = [x for x in com if not x["fisica"]["reprovado_em"]]
     firmes = [x for x in aprovadas if x["constante"]]
     sozinhas = [x for x in firmes if x["tic"] not in do_telescopio]
+    calmas = [x for x in sozinhas if not parece_variavel(x)]
     limpas, culpadas = [], []
-    for s in sozinhas:
+    for s in calmas:
         s["vizinhas"] = comparar(s, perto.get(s["tic"], []))
         s["nota"] = float(juiz.nota(tabela([s]))[0])
         s["porque_nao"] = outra_estrela(s["vizinhas"])
@@ -196,7 +229,7 @@ def _etapas(linhas, juiz, exigente, perto, do_telescopio, toi):
     finais = sorted((s for s in limpas if s["nota"] >= exigente), key=lambda s: -s["nota"])
     funil = {
         "sorteadas": len(linhas), "gigantes": sum("fora" in x for x in linhas), "com_erro": sum("erro" in x for x in linhas), "lidas": len(lidas), "com_sinal": len(com), "aprovadas_na_fisica": len(aprovadas),
-        "iguais_em_cada_setor": len(firmes), "sem_eco_do_telescopio": len(sozinhas), "sem_outra_estrela": len(limpas), "aprovadas_no_modelo": len(finais),
+        "iguais_em_cada_setor": len(firmes), "sem_eco_do_telescopio": len(sozinhas), "nao_variaveis": len(calmas), "sem_outra_estrela": len(limpas), "aprovadas_no_modelo": len(finais),
     }  # fmt: skip
     return finais, culpadas, funil
 
@@ -236,8 +269,11 @@ def peneirar(arquivos, pasta, origem, exemplos="dados/exemplos.jsonl.gz"):
     certas, _, funil_controle = _etapas(conhecidas, juiz, exigente, perto, do_telescopio, toi)
     certas = [s for s in certas if any(abs(s["sinal"]["periodo"] / p - 1) < 0.01 for p in s["controle"])]
     funil_controle |= {"aprovadas_no_modelo": len(certas), "voltaram_em_dados_novos": _conferir_finais(certas, pasta, origem)}
+    kepler = consultar(DO_KEPLER, "kepler.csv", pasta, origem)
+    for s in finais:
+        s["ja_vista"] = ja_vista(s, kepler)
     jogar = {"universo", "numeros", "toda", "perto", "constante"}
     return {
-        "funil": funil, "controle": funil_controle, "nota_exigente": exigente, "treino": len(y), "candidatos": [{k: v for k, v in s.items() if k not in jogar} for s in finais],
+        "funil": funil, "controle": funil_controle, "controle_estrelas": [{"tic": s["tic"], "nota": s["nota"], "outros_setores": s["outros_setores"]} for s in certas], "nota_exigente": exigente, "treino": len(y), "candidatos": [{k: v for k, v in s.items() if k not in jogar} for s in finais],
         "descartadas_por_vizinha": [{"tic": s["tic"], "periodo": s["sinal"]["periodo"], "nota": s["nota"], "porque_nao": s["porque_nao"]} for s in culpadas],
     }  # fmt: skip
