@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 from .curva import PIXEL
-from .fontes import SemAcesso, perguntar, perguntar_em_lote
+from .fontes import SemAcesso, perguntar_em_lote
 
 ARQUIVO = Path("dados/vizinhas.json.gz")
 RAIO = 63.0
@@ -44,11 +44,11 @@ def buscar(estrelas):
     return saida
 
 
-def ritmos(codigos, quantos=400):
+def ritmos(codigos, quantos=3000):
     saida = {}
     for i in range(0, len(codigos), quantos):
         lista = ",".join(codigos[i : i + quantos])
-        for x in perguntar("gaia", f"SELECT source_id, frequency FROM gaiadr3.vari_eclipsing_binary WHERE source_id IN ({lista})", corpo=True):
+        for x in perguntar_em_lote(f"SELECT source_id, frequency FROM gaiadr3.vari_eclipsing_binary WHERE source_id IN ({lista})"):
             saida[x["source_id"]] = _numero(x["frequency"])
     return saida
 

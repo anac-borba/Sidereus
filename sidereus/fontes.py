@@ -33,10 +33,10 @@ def caminho_no_balde(arquivo):
     return f"{BALDE}/tess/public/tid/s{setor}/{tic[:4]}/{tic[4:8]}/{tic[8:12]}/{tic[12:]}/{arquivo}"
 
 
-def _abrir(url, tentativas=4, espera=2.0, prazo=120, corpo=None):
+def _abrir(url, tentativas=4, espera=2.0, prazo=120):
     for vez in range(tentativas):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, data=corpo, headers={"User-Agent": AGENTE}), timeout=prazo) as resposta:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENTE}), timeout=prazo) as resposta:
                 return resposta.read()
         except urllib.error.HTTPError as erro:
             if erro.code not in (429, 500, 502, 503, 504) or vez == tentativas - 1:
@@ -168,9 +168,9 @@ SERVICOS = {
 }
 
 
-def perguntar(servico, adql, corpo=False):
+def perguntar(servico, adql):
     pedido = urllib.parse.urlencode({"request": "doQuery", "lang": "adql", "format": "csv", "query": " ".join(adql.split())})
-    texto = _abrir(SERVICOS[servico] + ("" if corpo else "?" + pedido), tentativas=3, prazo=60, corpo=pedido.encode() if corpo else None).decode("utf-8")
+    texto = _abrir(SERVICOS[servico] + "?" + pedido, tentativas=3, prazo=60).decode("utf-8")
     if texto.lstrip().startswith("<"):
         raise SemAcesso(f"{servico} recusou a consulta: {' '.join(texto.split())[:400]}")
     return list(csv.DictReader(io.StringIO(texto)))
@@ -191,12 +191,12 @@ def _enviar(url, campos, arquivo=None):
         raise SemAcesso(f"{url}: {erro} {detalhe}") from erro
 
 
-def perguntar_em_lote(adql, estrelas, espera=10, limite=1800):
+def perguntar_em_lote(adql, estrelas=(), espera=8, limite=1800):
     linhas = "".join(f"<TR><TD>{int(e['tic'])}</TD><TD>{float(e['ra'])!r}</TD><TD>{float(e['dec'])!r}</TD></TR>" for e in estrelas)
     campos = '<FIELD name="tic" datatype="long"/><FIELD name="alvo_ra" datatype="double" unit="deg"/><FIELD name="alvo_dec" datatype="double" unit="deg"/>'
     tabela = f'<?xml version="1.0" encoding="UTF-8"?><VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3"><RESOURCE><TABLE name="alvos">{campos}<DATA><TABLEDATA>{linhas}</TABLEDATA></DATA></TABLE></RESOURCE></VOTABLE>'
-    pedido = {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "PHASE": "RUN", "QUERY": " ".join(adql.split()), "UPLOAD": "alvos,param:tabela"}
-    tarefa = _enviar(SERVICOS["gaia"].replace("/sync", "/async"), pedido, tabela)
+    pedido = {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "PHASE": "RUN", "QUERY": " ".join(adql.split())} | ({"UPLOAD": "alvos,param:tabela"} if estrelas else {})
+    tarefa = _enviar(SERVICOS["gaia"].replace("/sync", "/async"), pedido, tabela if estrelas else None)
     for _ in range(limite // espera):
         fase = _abrir(f"{tarefa}/phase").decode().strip()
         if fase == "COMPLETED":
