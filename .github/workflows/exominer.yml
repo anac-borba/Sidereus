@@ -1,6 +1,8 @@
 name: ExoMiner++ da NASA
 on:
   workflow_dispatch:
+    inputs:
+      estrelas: {description: 'Só estas, como 594723:106-106 594723:107-107', default: ''}
 permissions: {contents: read}
 jobs:
   rodar:
@@ -10,9 +12,10 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Montar a lista de estrelas
+        env: {SO: "${{ inputs.estrelas }}"}
         run: |
           mkdir -p /tmp/saida && chmod 777 /tmp/saida
-          { echo "tic_id,sector_run"; jq -r '"\(.tic),\(.setor_da_luz)-\(.setor_da_luz)"' resultados/estrelas/*.json; } | tee /tmp/estrelas.csv
+          { echo "tic_id,sector_run"; if [ -n "$SO" ]; then tr ' ' '\n' <<< "$SO" | tr ':' ','; else jq -r '"\(.tic),\(.setor_da_luz)-\(.setor_da_luz)"' resultados/estrelas/*.json; fi; } | tee /tmp/estrelas.csv
       - name: Rodar o modelo original, sem mudança
         run: |
           docker run --pids-limit=-1 --shm-size=4g -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e TF_NUM_INTRAOP_THREADS=2 \
@@ -23,11 +26,13 @@ jobs:
       - if: always()
         run: sudo find /tmp/saida -maxdepth 2 | head -60; sudo tail -40 /tmp/saida/run_main.log || true
       - name: Guardar o resultado
+        env: {SO: "${{ inputs.estrelas }}"}
         run: |
           mkdir -p resultados/exominer
-          sudo cp "$(sudo find /tmp/saida -name 'predictions_*.csv' | head -1)" resultados/exominer/notas.csv
-          sudo chown "$USER" resultados/exominer/notas.csv
-          cp /tmp/imagem.txt /tmp/estrelas.csv resultados/exominer/
+          DESTINO=resultados/exominer/$([ -n "$SO" ] && echo extras || echo notas).csv
+          sudo cp "$(sudo find /tmp/saida -name 'predictions_*.csv' | head -1)" "$DESTINO"
+          sudo chown "$USER" "$DESTINO"
+          [ -n "$SO" ] || cp /tmp/imagem.txt /tmp/estrelas.csv resultados/exominer/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add resultados/exominer
