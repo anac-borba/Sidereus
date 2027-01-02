@@ -1,1 +1,102 @@
-{}
+{
+ "c_netuno_0": {
+  "titulo": "File:Neptune, Earth size comparison 2b.jpg",
+  "tam": [
+   3000,
+   2251
+  ],
+  "licenca": "CC BY 2.0",
+  "autor": "<p>NASA (image modified by <a href=\"//commons.wikimedia.org/wiki/User:Jcpag2012\" title=\"User:Jcpag2012\">Jcpag2012</a>) and \n</p>\nNASA / JPL / Voyager-ISS / <a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/132160802@N06\">Justin Cowart</a>",
+  "url": "https://commons.wikimedia.org/wiki/File:Neptune,_Earth_size_comparison_2b.jpg"
+ },
+ "c_netuno_1": {
+  "titulo": "File:Neptune - Voyager 2 (29347980845).png",
+  "tam": [
+   1500,
+   1500
+  ],
+  "licenca": "Public domain",
+  "autor": "NASA / JPL / Voyager-ISS / <a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/132160802@N06\">Justin Cowart</a>",
+  "url": "https://commons.wikimedia.org/wiki/File:Neptune_-_Voyager_2_(29347980845).png"
+ },
+ "c_netuno_2": {
+  "titulo": "File:Neptune - Voyager 2 (29347980845) flatten crop.jpg",
+  "tam": [
+   1000,
+   1000
+  ],
+  "licenca": "Public domain",
+  "autor": "NASA / JPL / Voyager-ISS / <a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/132160802@N06\">Aster Cowart</a>",
+  "url": "https://commons.wikimedia.org/wiki/File:Neptune_-_Voyager_2_(29347980845)_flatten_crop.jpg"
+ },
+ "c_netuno_3": {
+  "titulo": "File:Neptune - Voyager 2 (29347980845) flatten crop2.png",
+  "tam": [
+   1000,
+   1000
+  ],
+  "licenca": "CC BY 2.0",
+  "autor": "NASA / JPL / Voyager-ISS / <a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/132160802@N06\">Justin Cowart</a>",
+  "url": "https://commons.wikimedia.org/wiki/File:Neptune_-_Voyager_2_(29347980845)_flatten_crop2.png"
+ },
+ "c_netuno_4": {
+  "titulo": "File:Neptune - Voyager 2 (29347980845) half crop.jpg",
+  "tam": [
+   900,
+   900
+  ],
+  "licenca": "Public domain",
+  "autor": "NASA / JPL / Voyager-ISS / <a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/132160802@N06\">Justin Cowart</a>",
+  "url": "https://commons.wikimedia.org/wiki/File:Neptune_-_Voyager_2_(29347980845)_half_crop.jpg"
+ },
+ "c_leitosa_0": {
+  "titulo": "File:Cascading Milky Way.jpg",
+  "tam": [
+   7815,
+   2936
+  ],
+  "licenca": "CC BY 4.0",
+  "autor": "ESO/S. Brunier",
+  "url": "https://commons.wikimedia.org/wiki/File:Cascading_Milky_Way.jpg"
+ },
+ "c_leitosa_1": {
+  "titulo": "File:Cascading Milky Way (potw1224a).tiff",
+  "tam": [
+   7815,
+   2936
+  ],
+  "licenca": "CC BY 4.0",
+  "autor": "ESO/S. Brunier",
+  "url": "https://commons.wikimedia.org/wiki/File:Cascading_Milky_Way_(potw1224a).tiff"
+ },
+ "c_leitosa_2": {
+  "titulo": "File:ESO - Milky Way.jpg",
+  "tam": [
+   6000,
+   3000
+  ],
+  "licenca": "CC BY 4.0",
+  "autor": "ESO/<a href=\"https://en.wikipedia.org/wiki/Serge_Brunier\" class=\"extiw\" title=\"w:Serge Brunier\">S. Brunier</a>",
+  "url": "https://commons.wikimedia.org/wiki/File:ESO_-_Milky_Way.jpg"
+ },
+ "c_leitosa_3": {
+  "titulo": "File:ESO - Milky Way (cropped).jpg",
+  "tam": [
+   6000,
+   567
+  ],
+  "licenca": "CC BY 4.0",
+  "autor": "ESO/<a href=\"https://en.wikipedia.org/wiki/Serge_Brunier\" class=\"extiw\" title=\"w:Serge Brunier\">S. Brunier</a>",
+  "url": "https://commons.wikimedia.org/wiki/File:ESO_-_Milky_Way_(cropped).jpg"
+ },
+ "c_leitosa_4": {
+  "titulo": "File:The Milky Way panorama.tif",
+  "tam": [
+   6000,
+   3000
+  ],
+  "licenca": "CC BY 4.0",
+  "autor": "ESO/S. Brunier",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Milky_Way_panorama.tif"
+ }
+}
