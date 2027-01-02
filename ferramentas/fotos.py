@@ -17,10 +17,10 @@ for n,u in fixas.items():
     try: guardar(n,abrir(u))
     except Exception as e: print(n,"ERRO",e,flush=True)
 creditos={}
-buscas={"venus":"SDO Venus Transit 2012 HMI","venus304":"SDO Ultra-high Definition View 2012 Venus Transit full disc","mercurio":"Mercury transit SDO HMI 2019","tess":"TESS southern sky mosaic","jupiter":"Jupiter Hubble full disk","netuno":"Neptune Voyager 2 flatten crop","hr":"HR 8799 Webb NIRCam","terra":"Blue Marble Apollo 17"}
+buscas={"venus":"Venus transit SDO","hmi":"HMI Venus transit 2012","mercurio":"Mercury transit SDO 2019","tess":"TESS southern sky","jupiter":"Jupiter Hubble 2019","netuno":"Neptune Voyager flatten","hr":"HR 8799","terra":"The Blue Marble Apollo 17","sol":"Sun Solar Dynamics Observatory 2010","leitosa":"Milky Way panorama ESO Brunier"}
 for n,q in buscas.items():
     try:
-        p=urllib.parse.urlencode({"action":"query","format":"json","generator":"search","gsrsearch":q+" filetype:bitmap","gsrnamespace":6,"gsrlimit":5,"prop":"imageinfo","iiprop":"url|size|extmetadata","iiurlwidth":1920})
+        p=urllib.parse.urlencode({"action":"query","format":"json","generator":"search","gsrsearch":q,"gsrnamespace":6,"gsrlimit":5,"prop":"imageinfo","iiprop":"url|size|extmetadata","iiurlwidth":1920})
         for i,pg in enumerate(json.loads(abrir("https://commons.wikimedia.org/w/api.php?"+p))["query"]["pages"].values()):
             f=pg["imageinfo"][0];m=f["extmetadata"]
             k=f"c_{n}_{i}";creditos[k]={"titulo":pg["title"],"tam":[f["width"],f["height"]],"licenca":m.get("LicenseShortName",{}).get("value"),"autor":m.get("Artist",{}).get("value","")[:300],"url":f["descriptionurl"]}
