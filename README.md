@@ -30,8 +30,8 @@ Quando um planeta passa na frente da estrela, a luz dela cai um pouco, sempre no
 | Máquina do Tempo, só com o que se sabia até 2025 | apontou 46 dos 74 planetas confirmados em 2026; aceitou por engano 21 de 153 impostores (modo exigente: 45 e 11) |
 | Previsão no passado: esconder o último mês de dados e prever as quedas dele | 10 estrelas, diferença de 0,03 a 2,5 minutos, até 3 anos depois |
 | Contra o ExoMiner++, da NASA, em 12 estrelas | os dois concordam nas 12 |
-| Varredura: 16.644 estrelas sem planeta conhecido | nenhum planeta novo; reencontrou sozinho o KOI-531.01, candidato do telescópio Kepler |
-| A mesma peneira em 296 estrelas com planeta confirmado | 170 chegaram ao fim |
+| Varredura: 63.409 estrelas sem planeta conhecido | dois [candidatos novos](https://anac-borba.github.io/Sidereus/candidatos.html), sem confirmação: TIC 594723 e TIC 322705950; reencontrou sozinho KOI-531.01 e KOI-1465.01, candidatos do telescópio Kepler |
+| A mesma peneira em 296 estrelas com planeta confirmado | 149 chegaram ao fim |
 
 O ExoMiner++ roda sem mudança, na imagem oficial, e as notas dele nunca entram no treino do Sidereus. Os 11 planetas da comparação são famosos e podem ter feito parte do treino dele, então a concordância não mede qual dos dois é melhor. A 12ª estrela é a anã vermelha TIC 413162396: 3% para o ExoMiner++ e 7% para o Sidereus.
 

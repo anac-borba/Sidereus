@@ -7,6 +7,7 @@ import numpy as np
 
 from .atributos import extrair, tabela
 from .busca import medir, procurar
+from .conferencia import conferir_de_novo
 from .curva import Estrela, agrupar, dentro, juntar, ler, limpar
 from .exemplos import carregar
 from .fontes import CANDIDATOS, DO_KEPLER, INDICE, PLANETAS, SemAcesso, arquivos_do_setor, baixar, baixar_estrela, caminho_no_balde, consultar
@@ -248,9 +249,14 @@ def _etapas(linhas, juiz, exigente, perto, do_telescopio, toi):
 def _conferir_uma(tarefa):
     linha, pasta, origem = tarefa
     try:
-        return confirmar(linha, pasta, origem)
+        r = confirmar(linha, pasta, origem)
+        return {**r, "conferencia": conferir_de_novo(linha, pasta, origem)} if r.get("voltou") else r
     except ERROS as erro:
         return {"setores": [], "motivo": str(erro)[:200]}
+
+
+def resistiu(s):
+    return bool(s["outros_setores"].get("conferencia", {}).get("resistiu"))
 
 
 def _conferir_finais(finais, pasta, origem, trabalhadores=4):
@@ -260,7 +266,7 @@ def _conferir_finais(finais, pasta, origem, trabalhadores=4):
         for s, r in zip(finais, grupo.map(_conferir_uma, poucas), strict=True):
             s["outros_setores"] = r
             print(s["tic"], "controle" if "controle" in s else "nova", round(s["nota"], 3), r.get("voltou"), flush=True)
-    return sum(bool(s["outros_setores"].get("voltou")) for s in finais)
+    return sum(bool(s["outros_setores"].get("voltou")) for s in finais), sum(resistiu(s) for s in finais)
 
 
 def peneirar(arquivos, pasta, origem, exemplos="dados/exemplos.jsonl.gz"):
@@ -276,10 +282,16 @@ def peneirar(arquivos, pasta, origem, exemplos="dados/exemplos.jsonl.gz"):
     x, y, tics = _partes([e for e in rotulados(carregar(exemplos)) if e["tic"] not in de_fora])
     juiz, exigente = treinar(x, y, tics, 2027), rigor(x, y, tics, 2027)
     finais, culpadas, funil = _etapas(novas, juiz, exigente, perto, do_telescopio, toi)
-    funil |= {"possiveis": max((x.get("universo", 0) for x in linhas), default=0), "voltaram_em_dados_novos": _conferir_finais(finais, pasta, origem)}
+    funil |= {
+        "possiveis": max((x.get("universo", 0) for x in linhas), default=0),
+        **dict(zip(("voltaram_em_dados_novos", "resistiram_a_conferencia"), _conferir_finais(finais, pasta, origem), strict=True)),
+    }
     certas, _, funil_controle = _etapas(conhecidas, juiz, exigente, perto, do_telescopio, toi)
     certas = [s for s in certas if any(abs(s["sinal"]["periodo"] / p - 1) < 0.01 for p in s["controle"])]
-    funil_controle |= {"aprovadas_no_modelo": len(certas), "voltaram_em_dados_novos": _conferir_finais(certas, pasta, origem)}
+    funil_controle |= {
+        "aprovadas_no_modelo": len(certas),
+        **dict(zip(("voltaram_em_dados_novos", "resistiram_a_conferencia"), _conferir_finais(certas, pasta, origem), strict=True)),
+    }
     kepler = consultar(DO_KEPLER, "kepler.csv", pasta, origem)
     for s in finais:
         s["ja_vista"] = ja_vista(s, kepler)

@@ -10,7 +10,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}\noindent
-Sidereus is an open-source pipeline that searches TESS 2-minute light curves for transiting planets and explains each decision. I describe the search, the physical tests and the classifier, and measure them in four ways: blind recovery of confirmed planets, injected planets, a ``time machine'' test that trains only on labels known before 2026, and a survey of 16,644 stars with no known planet. In the blind test the search recovered the period of 90 of 100 planet hosts from a single sector. With four sectors instead of one, recovery of injected planets between 1.25 and 1.75 Earth radii rose from 12\% to 53\%. The survey left 1 signal that reappeared in held-back data, and kept 170 of 296 confirmed hosts used as controls. That signal turned out to be KOI-531.01, a candidate already known from Kepler. All code, results and predictions are public.
+Sidereus is an open-source pipeline that searches TESS 2-minute light curves for transiting planets and explains each decision. I describe the search, the physical tests and the classifier, and measure them in four ways: blind recovery of confirmed planets, injected planets, a ``time machine'' test that trains only on labels known before 2026, and a survey of 63,409 stars with no known planet. In the blind test the search recovered the period of 90 of 100 planet hosts from a single sector. With four sectors instead of one, recovery of injected planets between 1.25 and 1.75 Earth radii rose from 12\% to 53\%. The survey left 4 signals that reappeared in held-back data at the right time, two of them not listed anywhere I could find, and kept 149 of 296 confirmed hosts used as controls. The other two are Kepler candidates recovered independently. The two new ones are candidates, not planets. All code, results and predictions are public.
 \end{abstract}
 
 \section{Motivation}
@@ -58,27 +58,31 @@ Radius (Earth radii) & Injected & One sector & Four sectors\\\midrule
 \end{table}
 
 \section{Survey of stars without known planets}
-I drew 20,000 stars at random from the 69,074 with at least four observed sectors and no TOI or published transiting planet. The search saw three sectors per star; the remaining sectors were held back. A signal survives only if the dip reappears in held-back data at more than six sigma with a compatible depth. A control group of stars with confirmed planets went through the same steps, scored by a model trained without them.
+I drew 80,000 stars at random from the 117,579 with at least four observed sectors and no TOI or published transiting planet. The search saw three sectors per star; the remaining sectors were held back. A signal survives only if the dip reappears in held-back data at more than six sigma with a compatible depth, and then passes a second check: a single linear ephemeris is fitted outwards from the search sectors, up to twelve held-back sectors are measured at the predicted times, and their combined strength must stand more than five standard deviations above the same measurement at other orbital phases of the same star. A control group of stars with confirmed planets went through the same steps, scored by a model trained without them.
 
 \begin{table}[h]\centering
 \begin{tabular}{lrr}\toprule
 Step & New stars & Control\\\midrule
-Searched & 16,644 & 296\\
-Repeating dip & 7,658 & 286\\
-Passed physical tests & 2,296 & 223\\
-Same depth in all three sectors & 1,628 & 215\\
-Not shared between stars & 1,347 & 208\\
-Duration fits the orbit, star not hot & 252 & 203\\
-Not caused by another star & 223 & 203\\
-Classifier, strict mode & 63 & 183\\
-Seen again in held-back data & 1 & 170\\
+Searched & 63,409 & 296\\
+Repeating dip & 32,448 & 286\\
+Passed physical tests & 8,661 & 223\\
+Same depth in all three sectors & 5,963 & 215\\
+Not shared between stars & 3,782 & 198\\
+Duration fits the orbit, star not hot & 858 & 194\\
+Not caused by another star & 774 & 194\\
+Classifier, strict mode & 208 & 175\\
+Seen again in held-back data & 13 & 163\\
+One ephemeris, above the noise of the star & 4 & 149\\
 \bottomrule
 \end{tabular}
 \caption{Survivors after each step.}
 \end{table}
 
-Surviving signal: TIC 158561812 (3.6877 d, 5459 ppm). This signal is not new: it is KOI-531.01, a planet candidate from the Kepler mission around the same star. Sidereus measures a period of $3.68770\pm0.00022$ days and a radius of 6.2 Earth radii; the Kepler DR25 values are 3.68747 days and 5.8 Earth radii. The Kepler table was consulted only after the search, so this is an independent recovery from TESS data. The first version of the sieve left 161 signals. Three cuts were added after looking at that list: a duration allowed by the orbit, which 115 of them failed; a stellar temperature below 6800~K, which 77 failed, since hot stars often pulsate (35 failed both); and agreement between all held-back sectors, which removed three of the remaining four. The final count is therefore not a blind result.
- The control group shows the price of these cuts: 170 of 296 hosts of confirmed planets reached the end.
+Surviving signals: TIC 322705950 (10.8667 d, 1101 ppm); TIC 405688374 (9.7705 d, 6937 ppm); TIC 594723 (2.0518 d, 15904 ppm); TIC 158561812 (3.6877 d, 5459 ppm). Two of them are Kepler candidates, KOI-531.01 and KOI-1465.01; the Kepler table was consulted only after the search, so these are independent recoveries from TESS data.
+
+The other two appear in neither the TESS Objects of Interest, the community candidates of ExoFOP, the NASA Exoplanet Archive, nor the T16 catalogue of Cycle 1 candidates, as checked on 2 January 2027. \textbf{TIC~594723} dips by 1.6\% every 2.0518 days in all five observed sectors, with a flat bottom and no photocentre motion above 0.001 pixel, which excludes the neighbour 33 arcseconds away as the source. The implied radius is 16 Earth radii: an inflated hot Jupiter, a brown dwarf or a very low-mass star. The unmodified ExoMiner++, run on single sectors, scores it 0.93 in sector 107 and 0.68 in sector 109, and the NASA SPOC pipeline detects it as a threshold crossing event. \textbf{TIC~322705950} is an early M dwarf 60 parsecs away with a 0.11\% dip every 10.866 days, seen in seven transits over four sectors, which implies 2.2 Earth radii. Its period rests on few events, and no single sector is enough for ExoMiner++ to judge it. Radial velocities and high-resolution imaging are needed for both.
+
+Nine other signals passed the six-sigma test and failed the second check, which was added after seeing them. The first test let the arrival time drift independently in each sector and kept the best value, which inflates weak signals. Two of the nine shared the same 10.54-day period on unrelated stars, and one star has a Gaia RUWE of 18, typical of a binary. The second check keeps 149 of the 163 control hosts that reached it. Three earlier cuts were also added after a first look at the data: a duration allowed by the orbit, a stellar temperature below 6800~K, and agreement between held-back sectors. The final count is therefore not a blind result. The control group shows the price of these cuts: 149 of 296 hosts of confirmed planets reached the end.
 
 \section{Sealed predictions}
 Future transits of 12 stars were published before happening, in an append-only file where each entry carries the SHA-256 of the previous one. A weekly job compares them with new TESS sectors and publishes the outcome, right or wrong.

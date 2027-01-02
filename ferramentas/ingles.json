@@ -3,12 +3,13 @@
  ", adaptado. Os planetas da viagem são ilustrações.": ", adapted. The planets in the journey are illustrations.",
  ", com cor suavizada ou em preto e branco.": ", with softened colour or in black and white.",
  ", recortada.": ", cropped.",
+ ", à espera de confirmação": ", awaiting confirmation",
  "1,6%": "1.6%",
- "16.644": "16,644",
+ "63.409": "63,409",
  "95%": "95%",
  "A borda da Terra vista do espaço, com a Lua ao fundo": "The edge of Earth seen from space, with the Moon behind",
  "A busca do Sidereus em estrelas que não têm planeta conhecido.": "The Sidereus search of stars with no known planet.",
- "A busca olha três meses de luz de cada estrela e guarda os outros meses. No fim, a queda precisa aparecer de novo nos meses guardados, com a mesma profundidade. O telescópio Gaia ajuda a descartar quedas que vêm de uma estrela vizinha.": "The search looks at three months of light from each star and holds back the other months. At the end, the dip has to show up again in the held-back months, equally deep. The Gaia telescope helps discard dips that come from a neighbouring star.",
+ "A busca olha três meses de luz de cada estrela e guarda os outros meses. No fim, a queda precisa aparecer de novo nos meses guardados, na hora certa e acima do ruído daquela estrela. O telescópio Gaia ajuda a descartar quedas que vêm de uma estrela vizinha.": "The search looks at three months of light from each star and holds back the other months. At the end, the dip has to show up again in the held-back months, at the right time and above that star’s own noise. The Gaia telescope helps discard dips that come from a neighbouring star.",
  "A busca por planetas novos.": "The search for new planets.",
  "A imagem da estrela é uma foto do Sol, da NASA/SDO, com a cor da temperatura dela.": "The star image is a photo of the Sun, from NASA/SDO, in the colour of its temperature.",
  "A luz da estrela, dia a dia": "The star’s light, day by day",
@@ -73,7 +74,6 @@
  "Júpiter": "Jupiter",
  "Júpiter: NASA, ESA e A. Simon (Goddard), e NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill. Vênus: NASA/JPL-Caltech. Terra: NASA, Apollo 17. Netuno: NASA/JPL, Voyager 2. Sol: NASA/SDO.": "Jupiter: NASA, ESA and A. Simon (Goddard), and NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill. Venus: NASA/JPL-Caltech. Earth: NASA, Apollo 17. Neptune: NASA/JPL, Voyager 2. Sun: NASA/SDO.",
  "Júpiter: NASA, ESA e A. Simon (Goddard).": "Jupiter: NASA, ESA and A. Simon (Goddard).",
- "KOI-531.01": "KOI-531.01",
  "Mais dados": "More data",
  "Mais tempo, planetas menores": "More time, smaller planets",
  "Manchas e erupções como esta, no Sol, mexem na luz. Antes de procurar, a busca tira essa variação sem apagar o planeta.": "Spots and eruptions like this one, on the Sun, disturb the light. Before searching, that variation is removed without erasing the planet.",
@@ -170,7 +170,8 @@
  "Viajar para outras estrelas": "Travel to other stars",
  "Vênus em várias posições, formando uma linha de pontos pretos na frente do Sol": "Venus in several positions, forming a line of black dots in front of the Sun",
  "Zona do TESS": "TESS Zone",
+ "candidatos a planeta": "planet candidates",
  "dos sinais que ele aponta como planeta são mesmo planetas, nos testes": "of the signals it calls planets really are planets, in testing",
  "estrelas sem planeta conhecido, já examinadas": "stars with no known planet, already examined",
- "sinal resistiu até o fim. O telescópio Kepler já o conhecia:": "signal survived to the end. The Kepler telescope already knew it:"
+ "sinais novos resistiram até o fim. São": "new signals survived to the end. They are"
 }

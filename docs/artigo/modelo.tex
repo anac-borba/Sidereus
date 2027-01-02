@@ -10,7 +10,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}\noindent
-Sidereus is an open-source pipeline that searches TESS 2-minute light curves for transiting planets and explains each decision. I describe the search, the physical tests and the classifier, and measure them in four ways: blind recovery of confirmed planets, injected planets, a ``time machine'' test that trains only on labels known before 2026, and a survey of <<v_lidas>> stars with no known planet. In the blind test the search recovered the period of <<cegas_achou>> of <<cegas_total>> planet hosts from a single sector. With four sectors instead of one, recovery of injected planets between 1.25 and 1.75 Earth radii rose from <<p_um>>\% to <<p_quatro>>\%. <<resumo_varredura>> That signal turned out to be KOI-531.01, a candidate already known from Kepler. All code, results and predictions are public.
+Sidereus is an open-source pipeline that searches TESS 2-minute light curves for transiting planets and explains each decision. I describe the search, the physical tests and the classifier, and measure them in four ways: blind recovery of confirmed planets, injected planets, a ``time machine'' test that trains only on labels known before 2026, and a survey of <<v_lidas>> stars with no known planet. In the blind test the search recovered the period of <<cegas_achou>> of <<cegas_total>> planet hosts from a single sector. With four sectors instead of one, recovery of injected planets between 1.25 and 1.75 Earth radii rose from <<p_um>>\% to <<p_quatro>>\%. <<resumo_varredura>> The other two are Kepler candidates recovered independently. The two new ones are candidates, not planets. All code, results and predictions are public.
 \end{abstract}
 
 \section{Motivation}
@@ -54,7 +54,7 @@ Radius (Earth radii) & Injected & One sector & Four sectors\\\midrule
 \end{table}
 
 \section{Survey of stars without known planets}
-I drew <<v_sorteadas>> stars at random from the <<v_possiveis>> with at least four observed sectors and no TOI or published transiting planet. The search saw three sectors per star; the remaining sectors were held back. A signal survives only if the dip reappears in held-back data at more than six sigma with a compatible depth. A control group of stars with confirmed planets went through the same steps, scored by a model trained without them.
+I drew <<v_sorteadas>> stars at random from the <<v_possiveis>> with at least four observed sectors and no TOI or published transiting planet. The search saw three sectors per star; the remaining sectors were held back. A signal survives only if the dip reappears in held-back data at more than six sigma with a compatible depth, and then passes a second check: a single linear ephemeris is fitted outwards from the search sectors, up to twelve held-back sectors are measured at the predicted times, and their combined strength must stand more than five standard deviations above the same measurement at other orbital phases of the same star. A control group of stars with confirmed planets went through the same steps, scored by a model trained without them.
 
 \begin{table}[h]\centering
 \begin{tabular}{lrr}\toprule

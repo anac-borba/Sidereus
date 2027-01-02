@@ -66,5 +66,5 @@ else {
 const ler = async (nome) => JSON.parse(await pegar(nome) ?? 'null');
 const [estrela, varredura, modelo] = await Promise.all(['estrelas/22529346.json', 'varredura.json', 'modelo.json'].map(ler));
 if (estrela) { pontos = estrela.dobrada; por('funda').textContent = `${numero(estrela.sinal.profundidade * 100, 1)}%`; pedir(); } else por('medida').hidden = true;
-if (varredura) { por('n-lidas').textContent = numero(varredura.funil.lidas); por('n-sinais').textContent = numero(varredura.funil.voltaram_em_dados_novos); }
+if (varredura) { por('n-lidas').textContent = numero(varredura.funil.lidas); por('n-sinais').textContent = numero(varredura.candidatos.filter((c) => c.outros_setores?.conferencia?.resistiu && !c.ja_vista).length); }
 if (modelo) por('n-precisao').textContent = `${numero(modelo.modelo.precisao * 100)}%`;

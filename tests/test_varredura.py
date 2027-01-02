@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 
 import numpy as np
 
-from sidereus import varredura, vigilia, vizinhas
+from sidereus import conferencia, varredura, vigilia, vizinhas
 from sidereus.atributos import VIZINHAS, extrair
 from sidereus.busca import procurar
 from sidereus.injecao import comparar_setores
@@ -124,6 +124,7 @@ def test_peneira_inteira_com_planeta_impostor_e_controle(tmp_path, monkeypatch):
     monkeypatch.setattr(varredura, "caminho_no_balde", lambda a: a)
     monkeypatch.setattr(varredura, "baixar", lambda url, destino, origem: tmp_path / "copia" / destino.name)
     monkeypatch.setattr(varredura, "baixar_estrela", lambda tic, setores, pasta, origem: [tmp_path / f"{s}.fits" for s in setores])
+    monkeypatch.setattr(conferencia, "baixar_estrela", lambda tic, setores, pasta, origem: [tmp_path / f"{s}.fits" for s in setores])
     monkeypatch.setattr(varredura, "_conhecidas", lambda *a: (set(), []))
     monkeypatch.setattr(
         varredura, "consultar", lambda *a: [{"kepler_name": "", "kepoi_name": "K1", "koi_disposition": "CANDIDATE", "koi_period": "3.7", "ra": "84.3", "dec": "-80.5"}]
@@ -143,6 +144,7 @@ def test_peneira_inteira_com_planeta_impostor_e_controle(tmp_path, monkeypatch):
     r = varredura.peneirar([tmp_path / "v.gz"], tmp_path, None)
     assert r["funil"]["aprovadas_na_fisica"] == 1 and r["funil"]["voltaram_em_dados_novos"] == 1
     assert r["controle"]["voltaram_em_dados_novos"] == 1 and r["candidatos"][0]["tic"] == 100
+    assert r["funil"]["resistiram_a_conferencia"] == 1 and varredura.resistiu(r["candidatos"][0])
     assert r["candidatos"][0]["ja_vista"]["nome"] == "K1"
 
 
@@ -189,3 +191,11 @@ def test_continuacao_nao_repete_estrelas(tmp_path):
     por_setor = {s: {1: "", 2: "", 4: "", 5: ""} for s in range(1, 6)}
     novas, _ = varredura.sortear(10, 1, feitas, por_setor)
     assert feitas == {1, 2} and {e["tic"] for e in novas} == {4, 5}
+
+
+def test_conferencia_derruba_sinal_que_some_nos_meses_guardados(tmp_path, monkeypatch):
+    for setor in range(1, 6):
+        gravar_fits(tmp_path / f"{setor}.fits", curva_falsa(inicio=1325.3 + 28 * (setor - 1), setor=setor, semente=setor, razao=0.1 if setor < 4 else 0))
+    monkeypatch.setattr(conferencia, "baixar_estrela", lambda tic, setores, pasta, origem: [tmp_path / f"{s}.fits" for s in setores])
+    r = conferencia.conferir_de_novo({"tic": 100, "setores": [1, 2, 3], "outros": [4, 5]}, tmp_path, None)
+    assert not r["resistiu"] and r["z"] < conferencia.LIMITE

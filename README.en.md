@@ -25,8 +25,8 @@ It removes the star's own variability, searches thousands of periods for repeati
 | Time machine, trained only on what was known by 2025 | flagged 46 of 74 planets confirmed in 2026; wrongly accepted 21 of 153 impostors (strict mode: 45 and 11) |
 | Hindcast: hide the last month of data and predict its transits | 10 stars, off by 0.03 to 2.5 minutes, up to 3 years ahead |
 | Against NASA's ExoMiner++ on 12 stars | both agree on all 12 |
-| Survey of 16,644 stars with no known planet | no new planet; independently recovered KOI-531.01, a Kepler candidate |
-| The same sieve on 296 stars with confirmed planets | 170 reached the end |
+| Survey of 63,409 stars with no known planet | two new, unconfirmed [candidates](https://anac-borba.github.io/Sidereus/en/candidatos.html), TIC 594723 and TIC 322705950; independently recovered KOI-531.01 and KOI-1465.01, Kepler candidates |
+| The same sieve on 296 stars with confirmed planets | 149 reached the end |
 
 ExoMiner++ runs unmodified from the official image, and its scores never enter Sidereus training. The 11 planets compared are famous and may have been in its training set, so agreement does not say which is better. The 12th star is the red dwarf TIC 413162396: 3% from ExoMiner++, 7% from Sidereus.
 
