@@ -68,6 +68,8 @@ python -m sidereus vigiar
 
 ## Artigo técnico
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25898303.svg)](https://doi.org/10.5281/zenodo.25898303)
+
 O método, os resultados e os limites estão em [docs/artigo/sidereus.pdf](docs/artigo/sidereus.pdf), em inglês. Os números saem direto dos arquivos em `resultados/`, com `python ferramentas/artigo.py`. Não passou por revisão por pares.
 
 ## O que ele ainda não faz

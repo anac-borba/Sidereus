@@ -46,6 +46,8 @@ python -m sidereus procurar --tic 261136679 --setor 1 4
 
 ## Paper
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25898303.svg)](https://doi.org/10.5281/zenodo.25898303)
+
 Method, results and limits: [docs/artigo/sidereus.pdf](docs/artigo/sidereus.pdf). Every number is read from `resultados/`. It has not been peer reviewed.
 
 ## Limits
