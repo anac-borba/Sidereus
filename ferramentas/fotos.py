@@ -1,4 +1,4 @@
-import csv,io,json,sys,urllib.request
+import csv,dataclasses,io,json,sys,urllib.request
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np
@@ -7,6 +7,7 @@ from sidereus.busca import medir,procurar
 from sidereus.curva import agrupar,dentro,juntar,ler,limpar
 from sidereus.fontes import INDICE,arquivos_do_setor,baixar_estrela
 from sidereus.investigacao import catalogos,dobrada
+from sidereus.varredura import juntos
 from sidereus.triagem import nota_fisica,triar
 P,O=Path("dados/cru"),Path("dados/origem.jsonl")
 def limpo(c,per,t0,dur): return agrupar(limpar(c,1.0,dentro(c.tempo,per,t0,dur,1.6)),5.0)
@@ -34,9 +35,9 @@ def olhar(c):
             m=[medir(ls[s],per,t,dur) for s in fora];m=[(a,a/b) for a,b in m if b];w=np.array([1/e**2 for _,e in m]);return float((w*np.array([a for a,_ in m])).sum()/np.sqrt(w.sum()))
         fases=np.linspace(2*dur,per-2*dur,int(min(160,max(20,per/dur*1.5))));nulo=np.array([soma(t0+f) for f in fases]);v=soma(t0)
         r["fora"]={"sn":v,"ruido_sd":float(nulo.std()),"ruido_max":float(nulo.max()),"z":float((v-nulo.mean())/nulo.std()),"n":len(fora)}
-        tudo=juntar([curvas[s] for s in usar]);sin.periodo,sin.t0=per,t0
+        tudo=juntar([curvas[s] for s in usar]);sin=dataclasses.replace(sin,periodo=per,t0=t0)
         testes,extra,l=triar(tudo,sin);r["testes"]=[t.como_dict() for t in testes];r["raio_terras"]=extra["raio_terras"];r["segunda"]=[extra["segunda_sigma"],extra["segunda_profundidade"]*1e6];r["dobrada"]=dobrada(l,sin)
-        r["catalogos"]=catalogos(tic,c["ra"],c["dec"])
+        if "controle" not in c: r["catalogos"]=catalogos(tic,c["ra"],c["dec"])
         for a in P.rglob(f"*{tic}*"): a.unlink(missing_ok=True)
     except Exception as e: r["erro"]=repr(e)[:400]
     return r
@@ -52,4 +53,14 @@ for nome,u in (("ctoi","https://exofop.ipac.caltech.edu/tess/download_ctoi.php?s
 if __name__=="__main__":
     with ProcessPoolExecutor(4) as g:
         for r in g.map(olhar,L): saida["feito"].append(r);print(r["tic"],r.get("erro"),r.get("fora"),flush=True)
-    json.dump(saida,open("fotos/conferencia.json","w"),default=float)
+        vistas={}
+        for s in sorted(int(x.stem) for x in INDICE.glob("*.npz")):
+            for k in arquivos_do_setor(s,P,O): vistas.setdefault(k,[]).append(s)
+        C=[]
+        for x in v["controle_estrelas"]:
+            s=juntos(vistas[x["tic"]]);C.append({"tic":x["tic"],"setores":s,"outros":[q for q in vistas[x["tic"]] if q not in s],"controle":1,"raio_estrela":None,"temperatura":None,"voltou":x["outros_setores"].get("voltou")})
+        saida["controles"]=[]
+        for c,r in zip(C,g.map(olhar,C)):
+            r.pop("dobrada",None);saida["controles"].append({**r,"voltou":c["voltou"]})
+        print("controles",len(C),sum("erro" in r for r in saida["controles"]))
+    Path("fotos").mkdir(exist_ok=True);json.dump(saida,open("fotos/conferencia.json","w"),default=float)
