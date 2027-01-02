@@ -1,6 +1,7 @@
 import { lerFits, simular } from './luz.js';
 import { en, L } from './lingua.js';
 import { duracao, numero, tom } from './mundos.js';
+import { criarPassagem } from './passagem.js';
 const por = (id) => document.getElementById(id);
 const estrelas = [
   { nome: L('Estrela simulada 1', 'Simulated star 1'), periodo: 3.7, razao: 0.045, semente: 11 },
@@ -50,11 +51,20 @@ function desenharDetalhes() {
   g.fillStyle = tom('destaque'); soma.forEach((s, k) => { if (conta[k]) { g.beginPath(); g.arc((k + 0.5) / 60 * l, y(s / conta[k]), 4, 0, 7); g.fill(); } });
   g.fillStyle = tom('tinta'); g.fillText(`${numero(-faixa * 24, 1)} h`, 0, a - 6); g.textAlign = 'right'; g.fillText(`${numero(faixa * 24, 1)} h`, l, a - 6);
 }
+function encenar(a) {
+  const velha = por('passagem'), nova = velha.cloneNode(), faixa = Math.min(a.duracao * 2, a.periodo / 2), n = 70, soma = new Float64Array(n), conta = new Float64Array(n), { limpa } = resultado;
+  limpa.tempo.forEach((t, i) => { const f = fase(t, a), k = Math.floor((f + faixa) / (2 * faixa) * n); if (k >= 0 && k < n) { soma[k] += limpa.fluxo[i]; conta[k]++; } });
+  const pontos = [...soma].map((v, k) => [((k + 0.5) / n * 2 - 1) * faixa * 24, (v / conta[k] - 1) * 1e6]).filter((p) => Number.isFinite(p[1]));
+  velha.replaceWith(nova); por('cena').hidden = false;
+  criarPassagem(nova, { pontos, razao: Math.sqrt(a.queda), duracao: a.duracao * 24, cor: '#ffd9a0', tempo: 6500 });
+  por('cena').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+}
 function mostrar() {
   desenharLuz();
   const a = resultado?.achado;
   for (const id of ['detalhes', 'ressalva']) por(id).hidden = !resultado;
   por('achado').hidden = !a;
+  if (!a) por('cena').hidden = true;
   por('dobra').parentElement.hidden = !a;
   if (!resultado) return;
   desenharDetalhes();
@@ -83,6 +93,7 @@ por('procurar').onclick = () => {
     if (data.parte !== undefined) { por('procurar').textContent = data.parte === 1 ? L('Conferindo', 'Checking') : `${L('Procurando', 'Searching')}, ${Math.floor(data.parte * 100)}%`; return; }
     resultado = data; trabalho.terminate(); trabalho = null;
     por('procurar').disabled = false; por('procurar').textContent = L('Procurar', 'Search'); mostrar();
+    if (data.achado) encenar(data.achado);
   };
   trabalho.onerror = () => { por('procurar').disabled = false; por('procurar').textContent = L('Procurar', 'Search'); por('aviso').textContent = L('A busca parou. Tente de novo.', 'The search stopped. Try again.'); };
   trabalho.postMessage(curva);

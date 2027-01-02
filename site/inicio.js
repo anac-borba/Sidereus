@@ -1,5 +1,7 @@
 import { L } from './lingua.js';
-import { numero, pegar, tom } from './mundos.js';
+import { mundos, numero, pegar, tom } from './mundos.js';
+import { contar } from './viagem.js';
+import { criarVoo } from './voo.js';
 
 const por = (id) => document.getElementById(id);
 const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -48,6 +50,19 @@ addEventListener('scroll', pedir, { passive: true });
 addEventListener('resize', pedir);
 quadro();
 
+const cena = por('viagem');
+if (calmo) cena.hidden = true;
+else {
+  let voar = null, pedindo = 0, perto = false;
+  const voo = (agora) => {
+    const k = andou(cena), p = prende((k - 0.06) / 0.84);
+    contar(voar(p, agora), por('voo-dist'), por('voo-ano'));
+    por('voo-1').style.opacity = 1 - trecho(k, 0.03, 0.12); por('voo-2').style.opacity = trecho(k, 0.9, 0.97); por('voo-2').style.pointerEvents = k > 0.93 ? 'auto' : 'none';
+    cena.querySelector('.vg-conta').style.opacity = trecho(k, 0.1, 0.18) * (1 - trecho(k, 0.84, 0.9));
+    if (perto) pedindo = requestAnimationFrame(voo);
+  };
+  new IntersectionObserver(async ([v]) => { perto = v.isIntersecting; cancelAnimationFrame(pedindo); if (!perto) return; voar ??= await criarVoo(por('voo'), por('voo-ceu'), mundos[0]); if (perto) pedindo = requestAnimationFrame(voo); }, { rootMargin: '60% 0px' }).observe(cena);
+}
 const ler = async (nome) => JSON.parse(await pegar(nome) ?? 'null');
 const [estrela, varredura, modelo] = await Promise.all(['estrelas/22529346.json', 'varredura.json', 'modelo.json'].map(ler));
 if (estrela) { pontos = estrela.dobrada; por('funda').textContent = `${numero(estrela.sinal.profundidade * 100, 1)}%`; pedir(); } else por('medida').hidden = true;
