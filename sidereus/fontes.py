@@ -202,6 +202,6 @@ def perguntar_em_lote(adql, estrelas, espera=10, limite=1800):
         if fase == "COMPLETED":
             return list(csv.DictReader(io.StringIO(_abrir(f"{tarefa}/results/result", prazo=300).decode("utf-8"))))
         if fase in ("ERROR", "ABORTED"):
-            raise SemAcesso(f"o Gaia não terminou: {_abrir(f'{tarefa}/error').decode(errors='replace')[:600]}")
+            raise SemAcesso(f"o Gaia não terminou: {_abrir(f'{tarefa}/error').decode(errors='replace')[-700:]}")
         time.sleep(espera)
     raise SemAcesso("o Gaia demorou demais")
