@@ -10,7 +10,7 @@ from .fontes import SemAcesso, perguntar, perguntar_em_lote
 ARQUIVO = Path("dados/vizinhas.json.gz")
 RAIO = 63.0
 ESPALHA = 1.0
-MAIS_FRACA = 18.0
+MAIS_FRACA = 18.5
 CAMPOS = ("leste", "norte", "brilho", "ruwe", "velocidade", "dupla", "frequencia", "paralaxe", "cor")
 
 
@@ -25,7 +25,7 @@ def buscar(estrelas):
     linhas = perguntar_em_lote(
         f"""SELECT a.tic, a.alvo_ra, a.alvo_dec, g.source_id, g.ra, g.dec, g.phot_rp_mean_mag, g.phot_g_mean_mag, g.ruwe, g.rv_amplitude_robust, g.non_single_star, g.parallax, g.bp_rp
         FROM tap_upload.alvos AS a JOIN gaiadr3.gaia_source AS g
-        ON 1 = CONTAINS(POINT('ICRS', a.alvo_ra, a.alvo_dec), CIRCLE('ICRS', g.ra, g.dec, {RAIO / 3600})) WHERE g.phot_g_mean_mag < {MAIS_FRACA}""",
+        ON 1 = CONTAINS(POINT('ICRS', a.alvo_ra, a.alvo_dec), CIRCLE('ICRS', g.ra, g.dec, {RAIO / 3600}))""",
         estrelas,
     )
     if len(linhas) >= 50_000:
@@ -33,6 +33,8 @@ def buscar(estrelas):
     saida = {int(e["tic"]): [] for e in estrelas}
     for x in linhas:
         brilho = _numero(x["phot_rp_mean_mag"]) or _numero(x["phot_g_mean_mag"])
+        if brilho is None or brilho > MAIS_FRACA:
+            continue
         dec = _numero(x["alvo_dec"])
         leste = (_numero(x["ra"]) - _numero(x["alvo_ra"]) + 180) % 360 - 180
         ruwe, velocidade, dupla, paralaxe, cor = (_numero(x[c]) for c in ("ruwe", "rv_amplitude_robust", "non_single_star", "parallax", "bp_rp"))
@@ -58,7 +60,7 @@ def ler(caminho=ARQUIVO):
         return {int(k): v for k, v in json.load(arquivo).items()}
 
 
-def guardar(estrelas, caminho=ARQUIVO, por_vez=400):
+def guardar(estrelas, caminho=ARQUIVO, por_vez=80):
     tudo = ler(caminho)
     faltam = [e for e in estrelas if e["tic"] not in tudo and e.get("ra") is not None and np.isfinite(e["ra"])]
     novas = {}
