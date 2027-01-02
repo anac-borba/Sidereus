@@ -1,5 +1,5 @@
 import { L } from './lingua.js';
-import { duracao, numero, pegar } from './mundos.js';
+import { duracao, numero, pegar, tom } from './mundos.js';
 
 const por = (id) => document.getElementById(id);
 const v = JSON.parse(await pegar('varredura.json') ?? 'null');
@@ -31,9 +31,9 @@ else {
   ].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div><canvas id="c${i}" height="260" role="img" aria-label="${L('Queda de luz da estrela', 'Light dip of star')} TIC ${Number(c.tic)}"></canvas></article>`).join('');
   const desenhar = () => sobrou.forEach((c, i) => {
     const tela = por(`c${i}`), e = devicePixelRatio || 1, l = tela.clientWidth, a = 260, g = tela.getContext('2d'), d = c.dobrada, todos = d.map((x) => x[1]), b = Math.min(...todos), t = Math.max(...todos);
-    tela.width = l * e; tela.height = a * e; tela.style.height = `${a}px`; g.scale(e, e); g.fillStyle = '#0f6b4f';
+    tela.width = l * e; tela.height = a * e; tela.style.height = `${a}px`; g.scale(e, e); g.fillStyle = tom('destaque');
     for (const [h, q] of d) { g.beginPath(); g.arc((h - d[0][0]) / (d.at(-1)[0] - d[0][0]) * (l - 12) + 6, 14 + (t - q) / (t - b) * (a - 64), 4, 0, 7); g.fill(); }
-    g.fillStyle = '#0c0c0f'; g.font = '500 15px Archivo'; g.fillText(`${numero(d[0][0], 1)} h`, 0, a - 6); g.textAlign = 'right'; g.fillText(`${numero(d.at(-1)[0], 1)} h`, l, a - 6);
+    g.fillStyle = tom('tinta'); g.font = '500 15px Archivo'; g.fillText(`${numero(d[0][0], 1)} h`, 0, a - 6); g.textAlign = 'right'; g.fillText(`${numero(d.at(-1)[0], 1)} h`, l, a - 6);
   });
   if (sobrou.length) { await document.fonts.load('500 15px Archivo'); desenhar(); addEventListener('resize', desenhar); }
 }

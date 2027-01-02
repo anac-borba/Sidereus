@@ -39,7 +39,6 @@
  "Escondemos Planetas Para Ver Se Ele Acha.": "We Hide Planets to See If It Finds Them.",
  "Esta é a busca rápida. Um sinal aqui ainda precisa passar pelos testes que separam planetas de impostores, como duas estrelas que se cobrem.": "This is the quick search. A signal here still has to pass the tests that separate planets from impostors, such as two stars eclipsing each other.",
  "Estrela": "Star",
- "Estrela e planeta em escala real, com medidas publicadas. A cor da página vem da temperatura da estrela.": "Star and planet to true scale, from published measurements. The page colour comes from the star’s temperature.",
  "Estrela escolhida": "Selected star",
  "Força do sinal em cada período testado": "Signal strength at each period tested",
  "Grade": "Grid",
@@ -115,5 +114,6 @@
  "É um Planeta.": "Is a Planet.",
  "0,07%": "0.07%",
  "Mais Tempo, Planetas Menores": "More Time, Smaller Planets",
- "Registro com DOI": "Record with DOI"
+ "Registro com DOI": "Record with DOI",
+ "Estrela e planeta em escala real, com medidas publicadas. A cor vem da temperatura da estrela.": "Star and planet to true scale, from published measurements. The colour comes from the star’s temperature."
 }

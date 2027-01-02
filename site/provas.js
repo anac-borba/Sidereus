@@ -1,5 +1,5 @@
 import { L } from './lingua.js';
-import { numero, pegar } from './mundos.js';
+import { numero, pegar, tom } from './mundos.js';
 const por = (id) => document.getElementById(id);
 const faltando = (id) => { por(id).className = 'espera'; por(id).textContent = L('Ainda não rodou com dados reais', 'Not yet run on real data'); };
 const [r, p, m, c, j, i, q] = await Promise.all(['reencontro.json', 'plantados.json', 'maquina.json', 'cegas.json', 'modelo.json', 'investigados/413162396.json', 'pequenos.json'].map(async (n) => JSON.parse(await pegar(n) ?? 'null')));
@@ -28,8 +28,8 @@ if (i) {
     const tela = por('impostor'), e = devicePixelRatio || 1, l = tela.clientWidth, a = 260, g = tela.getContext('2d'), d = i.junto.dobrada;
     tela.width = l * e; tela.height = a * e; tela.style.height = `${a}px`; g.scale(e, e);
     const fundo = Math.min(...d.map((v) => v[1])), x = (h) => (h - d[0][0]) / (d.at(-1)[0] - d[0][0]) * (l - 12) + 6, y = (q) => 20 + q / fundo * (a - 70);
-    g.fillStyle = '#c2410c'; for (const [h, q] of d) { g.beginPath(); g.arc(x(h), y(q), 4, 0, 7); g.fill(); }
-    g.fillStyle = '#0c0c0f'; g.font = '500 15px Archivo'; g.fillText(`${numero(d[0][0], 1)} h`, 0, a - 6); g.textAlign = 'right'; g.fillText(`${numero(d.at(-1)[0], 1)} h`, l, a - 6); g.textAlign = 'center'; g.fillText(`${L('a luz cai', 'the light dips')} ${numero(-fundo / 1e4, 1)}%`, l / 2, a - 6);
+    g.fillStyle = tom('destaque'); for (const [h, q] of d) { g.beginPath(); g.arc(x(h), y(q), 4, 0, 7); g.fill(); }
+    g.fillStyle = tom('tinta'); g.font = '500 15px Archivo'; g.fillText(`${numero(d[0][0], 1)} h`, 0, a - 6); g.textAlign = 'right'; g.fillText(`${numero(d.at(-1)[0], 1)} h`, l, a - 6); g.textAlign = 'center'; g.fillText(`${L('a luz cai', 'the light dips')} ${numero(-fundo / 1e4, 1)}%`, l / 2, a - 6);
   };
   desenhar(); addEventListener('resize', desenhar);
 }

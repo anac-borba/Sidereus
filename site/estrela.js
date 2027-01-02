@@ -1,5 +1,5 @@
 import { L, local, pergunta } from './lingua.js';
-import { corDaEstrela, duracao, numero, pegar } from './mundos.js';
+import { corDaEstrela, duracao, numero, pegar, tom } from './mundos.js';
 import { tocar } from './som.js';
 const por = (id) => document.getElementById(id);
 const tic = Number(new URLSearchParams(location.search).get('tic')) || 100100827;
@@ -12,7 +12,7 @@ function tela(id) {
   const c = por(id), e = devicePixelRatio || 1, l = c.clientWidth;
   c.dataset.a ??= c.getAttribute('height');
   const a = Number(c.dataset.a), g = c.getContext('2d');
-  c.width = l * e; c.height = a * e; c.style.height = `${a}px`; g.scale(e, e); g.font = '500 15px Archivo'; g.fillStyle = '#0c0c0f';
+  c.width = l * e; c.height = a * e; c.style.height = `${a}px`; g.scale(e, e); g.font = '500 15px Archivo'; g.fillStyle = tom('tinta');
   return { g, l, a };
 }
 function mostrar(d) {
@@ -40,11 +40,11 @@ function mostrar(d) {
 }
 function desenhar(d) {
   { const { g, l, a } = tela('queda'), v = d.dobrada, m = Math.min(...v.map((x) => x[1])), h = v.at(-1)[0];
-    g.fillStyle = '#d9480f'; for (const [t, q] of v) { g.beginPath(); g.arc((t + h) / (2 * h) * (l - 12) + 6, 24 + q / m * (a - 84), 4.5, 0, 7); g.fill(); }
-    g.fillStyle = '#0c0c0f'; g.fillText(`${numero(-h, 1)} h`, 0, a - 6); g.textAlign = 'center'; g.fillText(L('meio da passagem', 'mid-transit'), l / 2, a - 6); g.textAlign = 'right'; g.fillText(`${numero(h, 1)} h`, l, a - 6); }
+    g.fillStyle = tom('destaque'); for (const [t, q] of v) { g.beginPath(); g.arc((t + h) / (2 * h) * (l - 12) + 6, 24 + q / m * (a - 84), 4.5, 0, 7); g.fill(); }
+    g.fillStyle = tom('tinta'); g.fillText(`${numero(-h, 1)} h`, 0, a - 6); g.textAlign = 'center'; g.fillText(L('meio da passagem', 'mid-transit'), l / 2, a - 6); g.textAlign = 'right'; g.fillText(`${numero(h, 1)} h`, l, a - 6); }
   { const { g, l, a } = tela('luz'), v = d.luz, s = d.sinal, o = v.map((x) => x[1]).sort((x, y) => x - y), b = o[Math.floor(o.length * 0.002)], t = o[Math.floor(o.length * 0.998)], t0 = v[0][0], t1 = v.at(-1)[0];
-    for (const [x, q] of v) { const f = ((x - s.t0 + s.periodo / 2) % s.periodo + s.periodo) % s.periodo - s.periodo / 2, no = Math.abs(f) < s.duracao / 2; g.fillStyle = no ? '#d9480f' : '#77777f'; const r = no ? 4 : 2.4; g.fillRect((x - t0) / (t1 - t0) * (l - 4), 14 + (t - Math.max(b, Math.min(t, q))) / (t - b) * (a - 56), r, r); }
-    g.fillStyle = '#0c0c0f'; g.fillText(L('dia 0', 'day 0'), 0, a - 6); g.textAlign = 'right'; g.fillText(`${L('dia', 'day')} ${numero(t1 - t0)}`, l, a - 6); }
+    for (const [x, q] of v) { const f = ((x - s.t0 + s.periodo / 2) % s.periodo + s.periodo) % s.periodo - s.periodo / 2, no = Math.abs(f) < s.duracao / 2; g.fillStyle = no ? tom('destaque') : tom('apagado'); const r = no ? 4 : 2.4; g.fillRect((x - t0) / (t1 - t0) * (l - 4), 14 + (t - Math.max(b, Math.min(t, q))) / (t - b) * (a - 56), r, r); }
+    g.fillStyle = tom('tinta'); g.fillText(L('dia 0', 'day 0'), 0, a - 6); g.textAlign = 'right'; g.fillText(`${L('dia', 'day')} ${numero(t1 - t0)}`, l, a - 6); }
 }
 if (!cru) { por('nome').textContent = L('Estrela não encontrada', 'Star not found'); por('resumo').innerHTML = L('Esta estrela ainda não tem página. Veja o <a href="catalogo.html">catálogo</a>.', 'This star has no page yet. See the <a href="catalogo.html">catalogue</a>.'); document.querySelector('.conteudo').hidden = true; } else {
   const d = JSON.parse(cru); await document.fonts.load('500 15px Archivo'); mostrar(d); addEventListener('resize', () => desenhar(d));

@@ -14,7 +14,7 @@ const botoes = lista.map((e, i) => {
 });
 function escolher(i) {
   const e = lista[i];
-  por('pagina').style.backgroundColor = e.fundo;
+  por('pagina').style.setProperty('--fundo-estrela', e.fundo);
   por('pagina').style.setProperty('--estrela', e.estrela);
   const lado = `${Math.round(1180 * e.razao)}px`;
   por('planeta').style.width = lado; por('planeta').style.height = lado;

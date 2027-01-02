@@ -40,3 +40,4 @@ export function corDaEstrela(t) {
 export async function pegar(nome) {
   try { const r = await trazer(`resultados/${nome}`); return r.ok ? await r.text() : null; } catch { return null; }
 }
+export const tom = (nome) => getComputedStyle(document.body).getPropertyValue(`--${nome}`).trim();
