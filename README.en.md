@@ -54,7 +54,7 @@ A dwarf star is as big as a large planet and passes all eight checks; only the s
 
 ## Use of AI
 
-Conceived and directed by Ana Clara Alcântara. The code was written with help from Anthropic's Claude.
+Conceived and directed by Ana Clara Alcântara.
 
 ## Data and licences
 

@@ -77,7 +77,7 @@ Os oito testes não veem tudo. Uma estrela anã tem o tamanho de um planeta gran
 
 ## Uso de IA
 
-O projeto foi pensado e dirigido por Ana Clara Alcântara. O código foi escrito com ajuda do Claude, da Anthropic.
+O projeto foi pensado e dirigido por Ana Clara Alcântara.
 
 ## Dados e licenças
 
