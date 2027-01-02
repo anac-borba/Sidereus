@@ -1,0 +1,37 @@
+# Run: outputs
+# Created: 2027-01-02T17:19:14.700153
+# Version Number: 2.4.0
+# Git Commit Hash: 59d3f43
+# Release Date: 2026-10-12 22:40:51+00:00
+# Task: planet-validation
+# ExoMiner Model: single
+# Label Map: {'PC': 1, 'NOT_PC': 0}
+# Data Collection Mode: 2min
+# Stellar Parameters Source: tess-spoc
+# RUWE Source: gaiadr2
+# Classification Threshold: 0.5
+# Disposition Definitions: ========================
+# PC: planet candidate
+# NOT_PC: not a planet candidate
+# Column Definitions: ========================
+# Column: uid: Unique SPOC TCE identifier with pattern <tic_id>-<tce_plnt_num>-S<sector_run_id> (e.g., 123456789-1-S1, 123456789-1-S1-3) (string)
+# Column: target_id: TIC ID of the target star ( int)
+# Column: sector_run: SPOC sector run identifier. If single sector run follows format <sector>. If multisector runs follows format <start_sector>-<end_sector> (string)
+# Column: tce_plnt_num: SPOC TCE planet number (int)
+# Column: tce_period: TCE period in days (float)
+# Column: tce_duration: TCE duration in hours (float)
+# Column: tce_time0bk: TCE time of first transit in BTJD (float)
+# Column: tce_depth: TCE depth in ppm (float)
+# Column: ruwe: Renormalized Unit Weight Error from Gaia (float)
+# Column: tce_prad: TCE planet radius in Earth radii (float)
+# Column: tce_max_mult_ev: TCE max multiple event statistic (float)
+# Column: toiId: target star TOI ID (e.g., "1234" or "not_toi" if it has not been deemed a TOI yet) (string)
+# Column: toiMatchId: matched TOI ID from SPOC DV (e.g., "1234.01" or "not_matched" if no match found) (string)
+# Column: toiMatchCorrelation: correlation score between TCE and matched TOI in range zero through 1 (-1 if no match found) (float)
+# Column: score/score_<disp>: The ExoMiner prediction score (mean score if using an ensemble). (float). For Photometric Vetting, this generates three columns (score_PC, score_AFP, score_NTP) representing the scores for each disposition category, which sum to 1.0. For Planet Validation, this generates a single score column where a value closer to 1.0 indicates higher confidence that the TCE is a true planet.
+# Column: score_std/score_std_<disp>: The uncertainty in the ExoMiner prediction, calculated as the standard deviation across an ensemble (will be 0.0 if using a single model). (float). For Photometric Vetting, this generates three columns (score_std_PC, score_std_AFP, score_std_NTP) representing the uncertainty for each respective disposition. For Planet Validation, this generates a single score_std column representing the uncertainty of the validation score.
+# Column: prediction: predicted disposition based on classification threshold and ExoMiner score (string)
+uid,target_id,sector_run,tce_plnt_num,tce_period,tce_duration,tce_time0bk,tce_depth,ruwe,tce_prad,tce_max_mult_ev,toiId,toiMatchId,toiMatchCorrelation,score,score_std,prediction
+594723-1-S107,594723,107,1,2.051605701446533,2.853779554367064,4263.80224609375,16534.396484375,1.0124447345733645,15.569169998168944,23.804367065429688,not_toi,not_matched,-1.0,0.92611015,0.0,PC
+594723-1-S109,594723,109,1,2.051659345626831,2.8540289998054487,4319.201171875,17038.228515625,1.0124447345733645,15.983250617980955,20.748554229736328,not_toi,not_matched,-1.0,0.6823283,0.0,PC
+322705950-1-S40,322705950,40,1,14.243246078491213,3.528335094451903,2400.77783203125,1141.64794921875,1.1670267581939695,2.08858323097229,7.166846752166748,not_toi,not_matched,-1.0,0.00088826526,0.0,NOT_PC
