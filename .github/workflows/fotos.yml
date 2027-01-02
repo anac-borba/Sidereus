@@ -9,6 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: which convert || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
+      - run: pip install -q -r requirements.txt
       - run: python3 ferramentas/fotos.py
       - run: |
           git config user.name "github-actions[bot]"
