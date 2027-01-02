@@ -4,7 +4,8 @@ on:
     inputs:
       quantas: {description: Quantas estrelas sortear, default: "10000"}
       semente: {description: Semente do sorteio, default: "2027"}
-permissions: {contents: read}
+      anterior: {description: Número da varredura que esta continua, default: ""}
+permissions: {contents: read, actions: read}
 concurrency: {group: varredura}
 jobs:
   varrer:
@@ -18,16 +19,19 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: {python-version: "3.13", cache: pip, cache-dependency-path: requirements.txt}
       - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: inputs.anterior != ''
+        with: {path: feitas, run-id: "${{ inputs.anterior }}", github-token: "${{ github.token }}"}
       - name: Procurar nas estrelas desta parte
-        run: python -m sidereus varrer --quantas "$QUANTAS" --semente "$SEMENTE" --parte "$PARTE" --partes 16
-        env: {QUANTAS: "${{ inputs.quantas }}", SEMENTE: "${{ inputs.semente }}", PARTE: "${{ matrix.parte }}", OMP_NUM_THREADS: "1"}
+        run: python -m sidereus varrer --quantas "$QUANTAS" --semente "$SEMENTE" --parte "$PARTE" --partes 16 ${ANTERIOR:+--feitas feitas}
+        env: {ANTERIOR: "${{ inputs.anterior }}", QUANTAS: "${{ inputs.quantas }}", SEMENTE: "${{ inputs.semente }}", PARTE: "${{ matrix.parte }}", OMP_NUM_THREADS: "1"}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: {name: "parte-${{ matrix.parte }}", path: saida, retention-days: 30}
   peneirar:
     needs: varrer
     runs-on: ubuntu-latest
     timeout-minutes: 340
-    permissions: {contents: write}
+    permissions: {contents: write, actions: read}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {ref: main}
@@ -35,7 +39,10 @@ jobs:
         with: {python-version: "3.13", cache: pip, cache-dependency-path: requirements.txt}
       - run: pip install -r requirements.txt
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with: {path: saida}
+        with: {path: saida/nova}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: inputs.anterior != ''
+        with: {path: saida/anterior, run-id: "${{ inputs.anterior }}", github-token: "${{ github.token }}"}
       - name: Ficar só com o que resiste
         run: python -m sidereus peneirar --semente "$SEMENTE"
         env: {SEMENTE: "${{ inputs.semente }}"}

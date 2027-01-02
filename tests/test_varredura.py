@@ -179,3 +179,13 @@ def test_queda_longa_demais_e_estrela_quente_ficam_de_fora():
     assert varredura.parece_variavel(linha) == []
     assert varredura.parece_variavel({**linha, "sinal": {**linha["sinal"], "duracao": 0.145}}) == ["a queda dura mais do que a órbita permite"]
     assert varredura.parece_variavel({**linha, "temperatura": 7700.0}) == ["estrela quente, do tipo que pulsa"]
+
+
+def test_continuacao_nao_repete_estrelas(tmp_path):
+    (tmp_path / "parte-0").mkdir()
+    with gzip.open(tmp_path / "parte-0" / "varredura-00.jsonl.gz", "wt", encoding="utf-8") as saida:
+        saida.write('{"tic": 1}\n{"tic": 2, "erro": "x"}\n')
+    feitas = varredura.ja_lidas(tmp_path)
+    por_setor = {s: {1: "", 2: "", 4: "", 5: ""} for s in range(1, 6)}
+    novas, _ = varredura.sortear(10, 1, feitas, por_setor)
+    assert feitas == {1, 2} and {e["tic"] for e in novas} == {4, 5}

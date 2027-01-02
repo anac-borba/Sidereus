@@ -107,11 +107,22 @@ def olhar(tarefa):
     return saida
 
 
-def varrer(pasta, origem, destino, quantas=10_000, semente=2027, parte=0, partes=1, trabalhadores=4):
+def ja_lidas(pasta):
+    lidas = set()
+    for arquivo in sorted(Path(pasta).glob("**/varredura-*.jsonl.gz")):
+        with gzip.open(arquivo, "rt", encoding="utf-8") as entrada:
+            lidas |= {json.loads(x)["tic"] for x in entrada}
+    return lidas
+
+
+def varrer(pasta, origem, destino, quantas=10_000, semente=2027, parte=0, partes=1, trabalhadores=4, feitas=None):
     por_setor = {int(c.stem): arquivos_do_setor(int(c.stem), pasta, origem) for c in sorted(INDICE.glob("*.npz"))}
     conhecidas, toi = _conhecidas(pasta, origem)
-    estrelas, universo = sortear(quantas, semente, conhecidas, por_setor)
-    estrelas += controle(toi, por_setor, min(300, quantas // 4), semente)
+    _, universo = sortear(0, semente, conhecidas, por_setor)
+    anteriores = ja_lidas(feitas) if feitas else set()
+    estrelas, _ = sortear(quantas, semente, conhecidas | anteriores, por_setor)
+    if not anteriores:
+        estrelas += controle(toi, por_setor, min(300, quantas // 4), semente)
     minhas = estrelas[parte::partes]
     print(len(minhas), "estrelas nesta parte, de", universo, "possíveis", flush=True)
     Path(destino).parent.mkdir(parents=True, exist_ok=True)
