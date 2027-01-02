@@ -10,11 +10,11 @@
 \begin{document}
 \maketitle
 \begin{abstract}\noindent
-Sidereus is an open-source pipeline that searches TESS 2-minute light curves for transiting planets and explains each decision. I describe the search, the physical tests and the classifier, and measure them in four ways: blind recovery of confirmed planets, injected planets, a ``time machine'' test that trains only on labels known before 2026, and a survey of <<v_lidas>> stars with no known planet. In the blind test the search recovered the period of <<cegas_achou>> of <<cegas_total>> planet hosts from a single sector. With four sectors instead of one, recovery of injected planets between 1.25 and 1.75 Earth radii rose from <<p_um>>\% to <<p_quatro>>\%. <<resumo_varredura>> All code, results and predictions are public.
+Sidereus is an open-source pipeline that searches TESS 2-minute light curves for transiting planets and explains each decision. I describe the search, the physical tests and the classifier, and measure them in four ways: blind recovery of confirmed planets, injected planets, a ``time machine'' test that trains only on labels known before 2026, and a survey of <<v_lidas>> stars with no known planet. In the blind test the search recovered the period of <<cegas_achou>> of <<cegas_total>> planet hosts from a single sector. With four sectors instead of one, recovery of injected planets between 1.25 and 1.75 Earth radii rose from <<p_um>>\% to <<p_quatro>>\%. <<resumo_varredura>> That signal turned out to be KOI-531.01, a candidate already known from Kepler. All code, results and predictions are public.
 \end{abstract}
 
 \section{Motivation}
-Vetting transit signals is a hard classification problem, and the strongest published tool for TESS 2-minute data is ExoMiner++ \cite{exominer}. Sidereus does not try to replace it. Its goal is a small, readable pipeline whose claims anyone can check, including the cases where it fails.
+Vetting transit signals is a hard classification problem, and ExoMiner++ \cite{exominer}, from NASA Ames, is a leading tool for TESS 2-minute data. Sidereus does not try to replace it. Its goal is a small, readable pipeline whose claims anyone can check, including the cases where it fails.
 
 \section{Method}
 \textbf{Data.} PDCSAP light curves from the TESS mission \cite{ricker}, read from the public MAST bucket. Labels and published parameters come from the TOI table and the NASA Exoplanet Archive.

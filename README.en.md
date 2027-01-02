@@ -20,12 +20,15 @@ It removes the star's own variability, searches thousands of periods for repeati
 | 100 randomly drawn stars with a confirmed planet, one sector each | right period in 90; 69 passed every check |
 | 100 randomly drawn stars with no known candidate | 1 false alarm |
 | 800 fake planets injected into the real light of 40 stars | 536 found (67%); almost none smaller than 1.5 Earth radii |
-| Classifier, on 368 signals from unseen stars | 94% of what it calls a planet is one (fixed rules: 80%) |
-| Time machine, trained only on what was known by 2025 | flagged 44 of 74 planets confirmed in 2026; wrongly accepted 29 of 153 impostors |
+| The same 600 small planets in one and in four months of light (11 stars) | between 1.25 and 1.75 Earth radii, recovery rose from 12% to 53% |
+| Classifier, on 368 signals from unseen stars | 95% of what it calls a planet is one (fixed rules: 80%) |
+| Time machine, trained only on what was known by 2025 | flagged 46 of 74 planets confirmed in 2026; wrongly accepted 21 of 153 impostors (strict mode: 45 and 11) |
 | Hindcast: hide the last month of data and predict its transits | 10 stars, off by 0.03 to 2.5 minutes, up to 3 years ahead |
 | Against NASA's ExoMiner++ on 12 stars | both agree on all 12 |
+| Survey of 16,644 stars with no known planet | no new planet; independently recovered KOI-531.01, a Kepler candidate |
+| The same sieve on 296 stars with confirmed planets | 170 reached the end |
 
-ExoMiner++ runs unmodified from the official image, and its scores never enter Sidereus training. The 11 planets compared are famous and may have been in its training set, so agreement does not say which is better. The 12th star is the red dwarf TIC 413162396: 3% from ExoMiner++, 20% from Sidereus.
+ExoMiner++ runs unmodified from the official image, and its scores never enter Sidereus training. The 11 planets compared are famous and may have been in its training set, so agreement does not say which is better. The 12th star is the red dwarf TIC 413162396: 3% from ExoMiner++, 7% from Sidereus.
 
 The [first predictions](https://anac-borba.github.io/Sidereus/previsoes.html) were sealed on 1 January 2027: 72 transits of 12 stars.
 
@@ -40,6 +43,10 @@ pip install -r requirements.txt
 python -m sidereus reencontro
 python -m sidereus procurar --tic 261136679 --setor 1 4
 ```
+
+## Paper
+
+Method, results and limits: [docs/artigo/sidereus.pdf](docs/artigo/sidereus.pdf). Every number is read from `resultados/`. It is a draft and has not been peer reviewed.
 
 ## Limits
 

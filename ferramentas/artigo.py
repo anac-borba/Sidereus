@@ -44,7 +44,7 @@ def valores():
         "tabela_pequenos": "".join(f"{a}--{b} & {len(faixa(a, b))} & {parte(faixa(a, b), 0):.0f}\\% & {parte(faixa(a, b), 1):.0f}\\%\\\\\n" for a, b in ((0.8, 1.25), (1.25, 1.75), (1.75, 2.5), (2.5, 4))),
         "v_sorteadas": f"{f['sorteadas']:,}", "v_possiveis": f"{f['possiveis']:,}", "v_lidas": f"{f['lidas']:,}", "tabela_varredura": "".join(f"{nome} & {f[e]:,} & {k[e]:,}\\\\\n" for e, nome in ETAPAS),
         "resumo_varredura": f"The survey left {fim if fim else 'no'} signal{'' if fim == 1 else 's'} that reappeared in held-back data, and kept {fim_controle} of {k['lidas']} confirmed hosts used as controls.",
-        "texto_varredura": (f"Surviving signals: {lista}. " if sobrou else "No new signal survived every step. ") + detalhe
+        "texto_varredura": (f"Surviving signal{'' if fim == 1 else 's'}: {lista}. " if sobrou else "No new signal survived every step. ") + detalhe
         + f" The control group shows the price of these cuts: {fim_controle} of {k['lidas']} hosts of confirmed planets reached the end.",
         "l_estrelas": len({x["previsao"]["tic"] for x in livro}),
     }  # fmt: skip

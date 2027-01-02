@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,booktabs,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\title{Sidereus: an open transit search for TESS 2-minute data, with honest tests and sealed predictions}
+\author{Ana Clara Alc\^antara\\\small Independent student project, Goi\^ania, Brazil\\\small \url{https://github.com/anac-borba/Sidereus}}
+\date{Draft generated on 2027-01-01 from the result files of the repository}
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+Sidereus is an open-source pipeline that searches TESS 2-minute light curves for transiting planets and explains each decision. I describe the search, the physical tests and the classifier, and measure them in four ways: blind recovery of confirmed planets, injected planets, a ``time machine'' test that trains only on labels known before 2026, and a survey of 16,644 stars with no known planet. In the blind test the search recovered the period of 90 of 100 planet hosts from a single sector. With four sectors instead of one, recovery of injected planets between 1.25 and 1.75 Earth radii rose from 12\% to 53\%. The survey left 1 signal that reappeared in held-back data, and kept 170 of 296 confirmed hosts used as controls. That signal turned out to be KOI-531.01, a candidate already known from Kepler. All code, results and predictions are public.
+\end{abstract}
+
+\section{Motivation}
+Vetting transit signals is a hard classification problem, and ExoMiner++ \cite{exominer}, from NASA Ames, is a leading tool for TESS 2-minute data. Sidereus does not try to replace it. Its goal is a small, readable pipeline whose claims anyone can check, including the cases where it fails.
+
+\section{Method}
+\textbf{Data.} PDCSAP light curves from the TESS mission \cite{ricker}, read from the public MAST bucket. Labels and published parameters come from the TOI table and the NASA Exoplanet Archive.
+
+\textbf{Cleaning and search.} Segments shorter than 1.5 days are dropped, stellar variability is removed with a robust B-spline that ignores points far below the trend, and a box least-squares search \cite{bls} scans periods from 0.5 to 13.5 days. Each signal is refitted with the transit masked, and its period and epoch errors come from the individual transit times.
+
+\textbf{Physical tests.} Eight tests must pass: signal above 7.1 times the red noise, prominence of the period, at least three transits, equal odd and even depths, no secondary eclipse, a flat-bottomed shape, no centroid shift, and a radius below two Jupiter radii.
+
+\textbf{Neighbouring stars.} The centroid shift is rotated to sky coordinates and divided by the depth, which gives the position of the star that dims. It is compared with every Gaia DR3 source \cite{gaia} within 63 arcseconds that is bright enough to cause the dip. Sources flagged as non-single, or listed as eclipsing binaries with the same period, reject the signal.
+
+\textbf{Classifier.} A calibrated gradient-boosted tree model uses the test values, the folded light curve, and the Gaia quantities. A star never appears in both training and test sets; an automatic test enforces it. ``Strict mode'' sets the threshold so that 5\% of impostors pass in cross-validation inside the training set.
+
+\section{Tests}
+\begin{table}[h]\centering
+\begin{tabular}{lr}\toprule
+Test & Result\\\midrule
+Blind recovery, one sector, confirmed hosts & 90 / 100\\
+Blind false alarms, stars with no candidate & 1 / 100\\
+Precision on 368 held-out signals & 95\% (fixed rules: 80\%)\\
+ROC AUC on the same signals & 0.981 (0.967--0.992)\\
+Time machine: planets confirmed in 2026 & 46 / 74\\
+Time machine: impostors wrongly accepted & 21 / 153\\
+Time machine, strict: planets; impostors & 45 / 74; 11 / 153\\
+Injected planets with S/N $\geq 8$ recovered, four sectors & 330 / 338\\\bottomrule
+\end{tabular}
+\caption{Main tests. The interval is a 95\% bootstrap over stars.}
+\end{table}
+
+The time machine trains only on labels dated up to December 2025 and is then asked about planets and false positives settled in 2026. 25 of the 74 planets were lost in the search, before the classifier. The same 2026 set was used to compare versions of the classifier, so the numbers above are not fully blind.
+
+\begin{table}[h]\centering
+\begin{tabular}{lrrr}\toprule
+Radius (Earth radii) & Injected & One sector & Four sectors\\\midrule
+0.8--1.25 & 151 & 3\% & 13\%\\
+1.25--1.75 & 128 & 12\% & 53\%\\
+1.75--2.5 & 138 & 51\% & 78\%\\
+2.5--4 & 183 & 74\% & 82\%\\
+\bottomrule
+\end{tabular}
+\caption{The same 600 planets, with periods from 0.6 to 12 days, injected in real light curves of 11 quiet stars.}
+\end{table}
+
+\section{Survey of stars without known planets}
+I drew 20,000 stars at random from the 69,074 with at least four observed sectors and no TOI or published transiting planet. The search saw three sectors per star; the remaining sectors were held back. A signal survives only if the dip reappears in held-back data at more than six sigma with a compatible depth. A control group of stars with confirmed planets went through the same steps, scored by a model trained without them.
+
+\begin{table}[h]\centering
+\begin{tabular}{lrr}\toprule
+Step & New stars & Control\\\midrule
+Searched & 16,644 & 296\\
+Repeating dip & 7,658 & 286\\
+Passed physical tests & 2,296 & 223\\
+Same depth in all three sectors & 1,628 & 215\\
+Not shared between stars & 1,347 & 208\\
+Duration fits the orbit, star not hot & 252 & 203\\
+Not caused by another star & 223 & 203\\
+Classifier, strict mode & 63 & 183\\
+Seen again in held-back data & 1 & 170\\
+\bottomrule
+\end{tabular}
+\caption{Survivors after each step.}
+\end{table}
+
+Surviving signal: TIC 158561812 (3.6877 d, 5459 ppm). This signal is not new: it matches KOI-531.01 (K00531.01), a planet candidate found by the Kepler mission, with the same period. The pipeline had no access to the Kepler table during the search, so this is an independent recovery from TESS data. The first version of the sieve left 161 signals, mostly pulsating hot stars and dips present in a single held-back sector. Three cuts were added after looking at that list: agreement between all held-back sectors, a duration allowed by the orbit, and stellar temperature below 6800~K. The final count is therefore not a blind result.
+ The control group shows the price of these cuts: 170 of 296 hosts of confirmed planets reached the end.
+
+\section{Sealed predictions}
+Future transits of 12 stars were published before happening, in an append-only file where each entry carries the SHA-256 of the previous one. A weekly job compares them with new TESS sectors and publishes the outcome, right or wrong.
+
+\section{Limits}
+The training stars were chosen by astronomers as interesting, so precision on ordinary stars is lower than in Table~1. A late red dwarf has the radius of a giant planet and passes every light-curve test; only radial velocities separate them. Single transits and periods above 13.5 days are not searched. The injected planets come from 11 stars only. Nothing here confirms a planet: surviving signals are candidates that need independent follow-up.
+
+\section*{Use of AI}
+The project was conceived and directed by the author. Code and text were written with the help of Claude, by Anthropic.
+
+\section*{Acknowledgements}
+This work uses data collected by the TESS mission, obtained from MAST at the Space Telescope Science Institute, the NASA Exoplanet Archive, operated by Caltech under contract with NASA, and data from the ESA mission Gaia, processed by the Gaia DPAC. The project is independent and has no affiliation with NASA.
+
+\begin{thebibliography}{9}
+\bibitem{exominer} Valizadegan, H., et al. 2025, AJ, 170, 287, \href{https://doi.org/10.3847/1538-3881/ae03a4}{doi:10.3847/1538-3881/ae03a4}
+\bibitem{ricker} Ricker, G. R., et al. 2015, JATIS, 1, 014003, \href{https://doi.org/10.1117/1.JATIS.1.1.014003}{doi:10.1117/1.JATIS.1.1.014003}
+\bibitem{bls} Kov\'acs, G., Zucker, S., \& Mazeh, T. 2002, A\&A, 391, 369, \href{https://doi.org/10.1051/0004-6361:20020802}{doi:10.1051/0004-6361:20020802}
+\bibitem{gaia} Gaia Collaboration, Vallenari, A., et al. 2023, A\&A, 674, A1, \href{https://doi.org/10.1051/0004-6361/202243940}{doi:10.1051/0004-6361/202243940}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: Se usar o Sidereus, cite este repositório.
+title: "Sidereus: an open transit search for TESS 2-minute data, with honest tests and sealed predictions"
+type: software
+authors:
+  - family-names: Alcântara
+    given-names: Ana Clara
+repository-code: https://github.com/anac-borba/Sidereus
+url: https://anac-borba.github.io/Sidereus/
+license: MIT
+version: 0.1.0

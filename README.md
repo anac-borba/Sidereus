@@ -25,12 +25,15 @@ Quando um planeta passa na frente da estrela, a luz dela cai um pouco, sempre no
 | Às cegas: 100 estrelas sorteadas com planeta confirmado, um mês de luz de cada | achou o período de 90; 69 passaram em todos os testes |
 | Às cegas: 100 estrelas sem candidato conhecido | 1 alarme falso |
 | 800 planetas falsos plantados na luz real de 40 estrelas | achou 536 (67%); quase nenhum menor que 1,5 raio da Terra |
-| Modelo, em 368 sinais de estrelas nunca vistas | 94% do que chama de planeta é planeta (regras fixas: 80%) |
-| Máquina do Tempo, só com o que se sabia até 2025 | apontou 44 dos 74 planetas confirmados em 2026; aceitou por engano 29 de 153 impostores |
+| Os mesmos 600 planetas pequenos em um mês e em quatro meses de luz (11 estrelas) | entre 1,25 e 1,75 raio da Terra, subiu de 12% para 53% |
+| Modelo, em 368 sinais de estrelas nunca vistas | 95% do que chama de planeta é planeta (regras fixas: 80%) |
+| Máquina do Tempo, só com o que se sabia até 2025 | apontou 46 dos 74 planetas confirmados em 2026; aceitou por engano 21 de 153 impostores (modo exigente: 45 e 11) |
 | Previsão no passado: esconder o último mês de dados e prever as quedas dele | 10 estrelas, diferença de 0,03 a 2,5 minutos, até 3 anos depois |
 | Contra o ExoMiner++, da NASA, em 12 estrelas | os dois concordam nas 12 |
+| Varredura: 16.644 estrelas sem planeta conhecido | nenhum planeta novo; reencontrou sozinho o KOI-531.01, candidato do telescópio Kepler |
+| A mesma peneira em 296 estrelas com planeta confirmado | 170 chegaram ao fim |
 
-O ExoMiner++ roda sem mudança, na imagem oficial, e as notas dele nunca entram no treino do Sidereus. Os 11 planetas da comparação são famosos e podem ter feito parte do treino dele, então a concordância não mede qual dos dois é melhor. A 12ª estrela é a anã vermelha TIC 413162396: 3% para o ExoMiner++ e 20% para o Sidereus.
+O ExoMiner++ roda sem mudança, na imagem oficial, e as notas dele nunca entram no treino do Sidereus. Os 11 planetas da comparação são famosos e podem ter feito parte do treino dele, então a concordância não mede qual dos dois é melhor. A 12ª estrela é a anã vermelha TIC 413162396: 3% para o ExoMiner++ e 7% para o Sidereus.
 
 As [primeiras previsões](https://anac-borba.github.io/Sidereus/previsoes.html) foram lacradas em 1º de janeiro de 2027: 72 quedas em 12 estrelas. LHS 3844 ficou de fora porque o ano dela dura 11 horas, abaixo do limite de 12 horas da busca.
 
@@ -49,6 +52,9 @@ python -m sidereus plantar --tic 261136679 --setor 1 --quantidade 200
 python -m sidereus investigar --tic 413162396
 python -m sidereus treinar
 python -m sidereus conferir
+python -m sidereus varrer --quantas 100
+python -m sidereus peneirar
+python -m sidereus vigiar
 ```
 
 ## Regras de honestidade
@@ -57,10 +63,16 @@ python -m sidereus conferir
 - A Máquina do Tempo recusa qualquer informação com data depois do corte.
 - Cada arquivo baixado fica registrado com endereço, data e assinatura em `dados/origem.jsonl`.
 - Cada previsão carrega a assinatura da anterior. Mudar uma quebra todas as seguintes.
+- Toda segunda-feira, um programa compara as previsões com os dados novos do TESS e publica o resultado, certo ou errado.
 - Um sinal aprovado aqui é um candidato. Só outras observações confirmam um planeta.
+
+## Artigo técnico
+
+O método, os resultados e os limites estão em [docs/artigo/sidereus.pdf](docs/artigo/sidereus.pdf), em inglês. Os números saem direto dos arquivos em `resultados/`, com `python ferramentas/artigo.py`. É um rascunho, sem revisão por pares.
 
 ## O que ele ainda não faz
 
+A varredura não procura planetas em estrelas acima de 6.800 K, porque muitas pulsam e imitam a queda de um planeta. 
 Os oito testes não veem tudo. Uma estrela anã tem o tamanho de um planeta grande e passa por todos: só a velocidade da estrela, medida pelo Gaia ou por telescópios em terra, separa os dois. O modelo aprendeu com estrelas que os astrônomos já tinham escolhido olhar, e pode acertar menos em estrelas comuns. Planetas com uma só passagem nos dados ficam de fora.
 
 ## Uso de IA
@@ -69,4 +81,4 @@ O projeto foi pensado e dirigido por Ana Clara Alcântara. O código foi escrito
 
 ## Dados e licenças
 
-Código sob licença MIT. Curvas de luz do TESS, da NASA, pelo arquivo MAST. Estrelas do mapa: [d3-celestial](https://github.com/ofrohn/d3-celestial), BSD. Fontes sob a Open Font License.
+Código sob licença MIT. Curvas de luz do TESS, da NASA, pelo arquivo MAST. Posições e medidas de estrelas: missão Gaia, da ESA. Cidades: GeoNames, CC BY. Estrelas da viagem: [HYG](https://github.com/astronexus/HYG-Database), CC BY-SA. Estrelas do mapa: [d3-celestial](https://github.com/ofrohn/d3-celestial), BSD. Fontes sob a Open Font License.

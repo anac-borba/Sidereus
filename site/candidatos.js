@@ -14,16 +14,17 @@ const ETAPAS = [
   ['aprovadas_no_modelo', L('convenceram o modelo no modo exigente', 'convinced the model in strict mode')],
   ['voltaram_em_dados_novos', L('apareceram de novo nos meses guardados', 'showed up again in the held-back months')],
 ];
+const koi = (n) => n.replace(/^K0*(\d+\.\d+)$/, 'KOI-$1');
 if (!v) por('estado').textContent = L('A varredura está rodando. O resultado aparece aqui, com ou sem achados.', 'The survey is running. The result will appear here, with or without findings.');
 else {
-  const f = v.funil, maior = Math.log10(f.lidas + 1);
-  por('funil').innerHTML = ETAPAS.map(([k, t]) => `<li><strong>${numero(f[k])}</strong><span>${t}</span><i style="width:${Math.max(0.6, Math.log10(f[k] + 1) / maior * 100)}%"></i></li>`).join('');
+  const f = v.funil, maior = f.lidas;
+  por('funil').innerHTML = ETAPAS.map(([k, t]) => `<li><strong>${numero(f[k])}</strong><span>${t}</span><i style="width:${Math.max(0.2, f[k] / maior * 100)}%"></i></li>`).join('');
   const k = v.controle;
   if (k?.lidas) por('controle').textContent = L(`Para testar a peneira, misturamos ${k.lidas} estrelas com planetas confirmados. ${k.voltaram_em_dados_novos} chegaram até o fim. Ou seja, ela também deixa planetas de verdade para trás.`, `To test the sieve, we mixed in ${k.lidas} stars with confirmed planets. ${k.voltaram_em_dados_novos} made it to the end. So it also leaves real planets behind.`);
   const voltou = v.candidatos.filter((c) => c.outros_setores?.voltou), sobrou = voltou.filter((c) => !c.ja_vista), vistas = voltou.filter((c) => c.ja_vista);
   const situacao = { CONFIRMED: L('planeta confirmado', 'confirmed planet'), CANDIDATE: L('candidato a planeta', 'planet candidate'), 'FALSE POSITIVE': L('falso planeta', 'false positive') };
   por('achados').hidden = !sobrou.length;
-  por('estado').textContent = [sobrou.length ? '' : L('Nenhum sinal novo resistiu até o fim nesta varredura.', 'No new signal survived to the end of this survey.'), ...vistas.map((c) => L(`O sinal da estrela TIC ${Number(c.tic)} resistiu, mas o telescópio Kepler já o conhecia: ${c.ja_vista.nome}, ${situacao[c.ja_vista.situacao]}.`, `The signal from star TIC ${Number(c.tic)} survived, but the Kepler telescope already knew it: ${c.ja_vista.nome}, ${situacao[c.ja_vista.situacao]}.`))].filter(Boolean).join(' ');
+  por('estado').textContent = [sobrou.length ? '' : L('Nenhum sinal novo resistiu até o fim nesta varredura.', 'No new signal survived to the end of this survey.'), ...vistas.map((c) => L(`O sinal da estrela TIC ${Number(c.tic)} resistiu, mas o telescópio Kepler já o conhecia: ${koi(c.ja_vista.nome)}, ${situacao[c.ja_vista.situacao]}.`, `The signal from star TIC ${Number(c.tic)} survived, but the Kepler telescope already knew it: ${koi(c.ja_vista.nome)}, ${situacao[c.ja_vista.situacao]}.`))].filter(Boolean).join(' ');
   por('lista').innerHTML = sobrou.map((c, i) => `<article class="duas folha"><div><h3 class="numero">TIC ${Number(c.tic)}</h3><dl class="testes">${[
     [L('A luz cai a cada', 'The light dips every'), duracao(c.sinal.periodo)], [L('Profundidade', 'Depth'), `${numero(c.sinal.profundidade * 100, 3)}%`], [L('Tamanho, se for planeta', 'Size, if it is a planet'), Number.isFinite(c.raio_terras) ? `${numero(c.raio_terras, 1)} ${L('Terras', 'Earths')}` : L('estrela sem medida', 'star not measured')],
     [L('Nota do modelo', 'Model score'), `${Math.floor(c.nota * 100)}%`], [L('Meses guardados que confirmaram', 'Held-back months that agree'), numero(c.outros_setores.setores.filter((s) => s.sinal_ruido > 3).length)],
