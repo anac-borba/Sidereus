@@ -1,6 +1,6 @@
 import gzip
 import json
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -201,13 +201,21 @@ def _etapas(linhas, juiz, exigente, perto, do_telescopio, toi):
     return finais, culpadas, funil
 
 
-def _conferir_finais(finais, pasta, origem):
-    for s in finais:
-        try:
-            s["outros_setores"] = confirmar(s, pasta, origem)
-        except ERROS as erro:
-            s["outros_setores"] = {"setores": [], "motivo": str(erro)[:200]}
-        print(s["tic"], "controle" if "controle" in s else "nova", round(s["nota"], 3), s["outros_setores"].get("voltou"), flush=True)
+def _conferir_uma(tarefa):
+    linha, pasta, origem = tarefa
+    try:
+        return confirmar(linha, pasta, origem)
+    except ERROS as erro:
+        return {"setores": [], "motivo": str(erro)[:200]}
+
+
+def _conferir_finais(finais, pasta, origem, trabalhadores=4):
+    print(len(finais), "para conferir em dados guardados", flush=True)
+    poucas = [({k: s[k] for k in ("tic", "setores", "outros")}, pasta, origem) for s in finais]
+    with ThreadPoolExecutor(1) if trabalhadores == 1 else ProcessPoolExecutor(trabalhadores) as grupo:
+        for s, r in zip(finais, grupo.map(_conferir_uma, poucas), strict=True):
+            s["outros_setores"] = r
+            print(s["tic"], "controle" if "controle" in s else "nova", round(s["nota"], 3), r.get("voltou"), flush=True)
     return sum(bool(s["outros_setores"].get("voltou")) for s in finais)
 
 
