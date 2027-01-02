@@ -1,0 +1,34 @@
+{
+  "title": "Sidereus: an open transit search for TESS 2-minute data, with honest tests and sealed predictions",
+  "upload_type": "software",
+  "version": "0.1.0",
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Alcântara, Ana Clara"
+    }
+  ],
+  "description": "<p>Open-source pipeline that searches TESS 2-minute light curves for transiting planets and explains each decision, with its result files, a technical paper (docs/artigo/sidereus.pdf) and transit predictions sealed before they happen. The paper has not been peer reviewed. Independent student project, not affiliated with NASA. Conceived and directed by the author; code and text were written with the help of Claude, by Anthropic.</p>",
+  "keywords": [
+    "exoplanets",
+    "transit",
+    "TESS",
+    "Gaia",
+    "machine learning",
+    "open science"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.3847/1538-3881/ae03a4",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1051/0004-6361/202243940",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

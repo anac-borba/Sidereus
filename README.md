@@ -68,7 +68,7 @@ python -m sidereus vigiar
 
 ## Artigo técnico
 
-O método, os resultados e os limites estão em [docs/artigo/sidereus.pdf](docs/artigo/sidereus.pdf), em inglês. Os números saem direto dos arquivos em `resultados/`, com `python ferramentas/artigo.py`. É um rascunho, sem revisão por pares.
+O método, os resultados e os limites estão em [docs/artigo/sidereus.pdf](docs/artigo/sidereus.pdf), em inglês. Os números saem direto dos arquivos em `resultados/`, com `python ferramentas/artigo.py`. Não passou por revisão por pares.
 
 ## O que ele ainda não faz
 

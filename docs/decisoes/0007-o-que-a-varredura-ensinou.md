@@ -2,7 +2,7 @@
 
 **Situação:** aceita em 02/01/2027, depois de ver a primeira lista.
 
-A primeira versão da peneira deixou 161 sinais em 16.644 estrelas. Quase metade vinha de estrelas quentes com ritmo de meio dia, que pulsam sozinhas. Outros tinham uma queda muito forte em um único setor guardado e nenhuma nos demais.
+A primeira versão da peneira deixou 161 sinais em 16.644 estrelas. Em 115, a queda durava mais do que a órbita permite. Em 77, a estrela era quente, do tipo que costuma pulsar (35 falharam nos dois). Dos 4 restantes, 3 não se repetiam em todos os setores guardados.
 
 - **Concordância:** a queda precisa aparecer em todos os setores guardados, não só na média.
 - **Duração:** uma queda não pode durar mais de 1,25 vez o que a órbita permite para aquela estrela.

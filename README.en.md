@@ -46,7 +46,7 @@ python -m sidereus procurar --tic 261136679 --setor 1 4
 
 ## Paper
 
-Method, results and limits: [docs/artigo/sidereus.pdf](docs/artigo/sidereus.pdf). Every number is read from `resultados/`. It is a draft and has not been peer reviewed.
+Method, results and limits: [docs/artigo/sidereus.pdf](docs/artigo/sidereus.pdf). Every number is read from `resultados/`. It has not been peer reviewed.
 
 ## Limits
 
