@@ -1,5 +1,5 @@
 {
-  "feito_em": "2027-01-01T17:00:08+00:00",
+  "feito_em": "2027-01-02T01:02:16+00:00",
   "versao": "0.1.0",
   "tic": 100100827,
   "nome": "WASP-18 b",
@@ -13,29 +13,39 @@
     3,
     29,
     30,
-    69
+    69,
+    96,
+    103,
+    104,
+    105,
+    106
   ],
   "setores_usados": [
     2,
     3,
     29,
     30,
-    69
+    69,
+    96,
+    103,
+    104,
+    105,
+    106
   ],
-  "passagens_medidas": 110,
+  "passagens_medidas": 221,
   "sinal": {
     "tic": 100100827,
-    "periodo": 0.9414523980410601,
-    "t0": 1993.7040377450055,
+    "periodo": 0.941452389880322,
+    "t0": 3074.491375810356,
     "duracao": 0.08333333333333333,
-    "profundidade": 0.010303972757809698,
-    "sinal_ruido": 282.2493100725238,
-    "destaque": 37.476191157244315,
-    "transitos": 27,
-    "erro_periodo": 5.8185423850543906e-08,
-    "erro_t0": 3.972761084676644e-05
+    "profundidade": 0.010184141790353984,
+    "sinal_ruido": 307.15849663622424,
+    "destaque": 29.215963346011918,
+    "transitos": 22,
+    "erro_periodo": 2.644203659725228e-08,
+    "erro_t0": 3.288276791607811e-05
   },
-  "raio_terras": 14.926160532394716,
+  "raio_terras": 14.839114158296967,
   "testes": [
     {
       "nome": "sinal",
@@ -49,7 +59,7 @@
       "nome": "destaque",
       "pergunta": "O período se destaca de todos os outros testados?",
       "passou": true,
-      "valor": 37.4762,
+      "valor": 29.216,
       "limite": 6.0,
       "unidade": "vezes o fundo"
     },
@@ -89,7 +99,7 @@
       "nome": "deslocamento",
       "pergunta": "A luz fica no mesmo lugar durante a queda?",
       "passou": true,
-      "valor": 1.9746,
+      "valor": 2.0518,
       "limite": 5.0,
       "unidade": "sigma"
     },
@@ -97,7 +107,7 @@
       "nome": "tamanho",
       "pergunta": "O corpo cabe no tamanho de um planeta?",
       "passou": true,
-      "valor": 14.9262,
+      "valor": 14.8391,
       "limite": 22.418,
       "unidade": "raios da Terra"
     }
@@ -108,7 +118,11 @@
     "total": 8,
     "reprovado_em": []
   },
-  "nota_sidereus": 0.9365875336713891,
+  "outra_estrela": [
+    "o Gaia diz que ela é dupla"
+  ],
+  "vizinhas_no_gaia": 6,
+  "nota_sidereus": 0.9586272203765823,
   "dobrada": [
     [
       -4.938,
@@ -5507,77 +5521,77 @@
   ],
   "setor_da_luz": 2,
   "previsao_do_passado": {
-    "setor": 69,
-    "dias_depois": 1040.5649018128506,
-    "diferenca_minutos": -0.16423146153101698,
-    "erro_minutos": 0.2904212623368406,
-    "sigmas": 0.565493931847647
+    "setor": 106,
+    "dias_depois": 2.4918140777526787,
+    "diferenca_minutos": 0.4779673034499865,
+    "erro_minutos": 0.3589627388267219,
+    "sigmas": 1.331523447286573
   },
   "quedas": [
     {
-      "orbita": 2565,
-      "meio_btjd": 4408.52944,
-      "meio_utc": "2027-01-03T00:42:29+00:00",
-      "de_utc": "2027-01-03T00:41:49+00:00",
-      "ate_utc": "2027-01-03T00:43:09+00:00",
-      "erro_horas": 0.004,
+      "orbita": 1417,
+      "meio_btjd": 4408.52941,
+      "meio_utc": "2027-01-03T00:42:26+00:00",
+      "de_utc": "2027-01-03T00:42:14+00:00",
+      "ate_utc": "2027-01-03T00:42:39+00:00",
+      "erro_horas": 0.001,
       "duracao_horas": 2.0,
-      "queda_ppm": 10304.0,
+      "queda_ppm": 10184.1,
       "util": true
     },
     {
-      "orbita": 2566,
-      "meio_btjd": 4409.47089,
-      "meio_utc": "2027-01-03T23:18:15+00:00",
-      "de_utc": "2027-01-03T23:17:35+00:00",
-      "ate_utc": "2027-01-03T23:18:55+00:00",
-      "erro_horas": 0.004,
+      "orbita": 1418,
+      "meio_btjd": 4409.47086,
+      "meio_utc": "2027-01-03T23:18:13+00:00",
+      "de_utc": "2027-01-03T23:18:00+00:00",
+      "ate_utc": "2027-01-03T23:18:26+00:00",
+      "erro_horas": 0.001,
       "duracao_horas": 2.0,
-      "queda_ppm": 10304.0,
+      "queda_ppm": 10184.1,
       "util": true
     },
     {
-      "orbita": 2567,
-      "meio_btjd": 4410.41234,
-      "meio_utc": "2027-01-04T21:54:02+00:00",
-      "de_utc": "2027-01-04T21:53:22+00:00",
-      "ate_utc": "2027-01-04T21:54:42+00:00",
-      "erro_horas": 0.004,
+      "orbita": 1419,
+      "meio_btjd": 4410.41232,
+      "meio_utc": "2027-01-04T21:54:00+00:00",
+      "de_utc": "2027-01-04T21:53:47+00:00",
+      "ate_utc": "2027-01-04T21:54:12+00:00",
+      "erro_horas": 0.001,
       "duracao_horas": 2.0,
-      "queda_ppm": 10304.0,
+      "queda_ppm": 10184.1,
       "util": true
     },
     {
-      "orbita": 2568,
-      "meio_btjd": 4411.3538,
-      "meio_utc": "2027-01-05T20:29:48+00:00",
-      "de_utc": "2027-01-05T20:29:08+00:00",
-      "ate_utc": "2027-01-05T20:30:28+00:00",
-      "erro_horas": 0.004,
+      "orbita": 1420,
+      "meio_btjd": 4411.35377,
+      "meio_utc": "2027-01-05T20:29:46+00:00",
+      "de_utc": "2027-01-05T20:29:33+00:00",
+      "ate_utc": "2027-01-05T20:29:59+00:00",
+      "erro_horas": 0.001,
       "duracao_horas": 2.0,
-      "queda_ppm": 10304.0,
+      "queda_ppm": 10184.1,
       "util": true
     },
     {
-      "orbita": 2569,
-      "meio_btjd": 4412.29525,
-      "meio_utc": "2027-01-06T19:05:35+00:00",
-      "de_utc": "2027-01-06T19:04:55+00:00",
-      "ate_utc": "2027-01-06T19:06:15+00:00",
-      "erro_horas": 0.004,
+      "orbita": 1421,
+      "meio_btjd": 4412.29522,
+      "meio_utc": "2027-01-06T19:05:33+00:00",
+      "de_utc": "2027-01-06T19:05:20+00:00",
+      "ate_utc": "2027-01-06T19:05:45+00:00",
+      "erro_horas": 0.001,
       "duracao_horas": 2.0,
-      "queda_ppm": 10304.0,
+      "queda_ppm": 10184.1,
       "util": true
     },
     {
-      "orbita": 2570,
-      "meio_btjd": 4413.2367,
-      "meio_utc": "2027-01-07T17:41:21+00:00",
-      "de_utc": "2027-01-07T17:40:41+00:00",
-      "ate_utc": "2027-01-07T17:42:01+00:00",
-      "erro_horas": 0.004,
+      "orbita": 1422,
+      "meio_btjd": 4413.23667,
+      "meio_utc": "2027-01-07T17:41:19+00:00",
+      "de_utc": "2027-01-07T17:41:06+00:00",
+      "ate_utc": "2027-01-07T17:41:32+00:00",
+      "erro_horas": 0.001,
       "duracao_horas": 2.0,
-      "queda_ppm": 10304.0,
+      "queda_ppm": 10184.1,
       "util": true
     }
   ]

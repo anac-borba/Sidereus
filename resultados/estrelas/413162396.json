@@ -1,5 +1,5 @@
 {
-  "feito_em": "2027-01-01T17:01:40+00:00",
+  "feito_em": "2027-01-02T01:06:43+00:00",
   "versao": "0.1.0",
   "tic": 413162396,
   "nome": null,
@@ -10,26 +10,32 @@
   "raio_estrela": 1.46912003,
   "setores": [
     8,
-    61
+    61,
+    88,
+    99,
+    109
   ],
   "setores_usados": [
     8,
-    61
+    61,
+    88,
+    99,
+    109
   ],
-  "passagens_medidas": 15,
+  "passagens_medidas": 36,
   "sinal": {
     "tic": 413162396,
-    "periodo": 2.672603361078375,
-    "t0": 2299.596063274919,
+    "periodo": 2.6726036911315187,
+    "t0": 3269.7512984070313,
     "duracao": 0.09583333333333333,
-    "profundidade": 0.018408811310363093,
-    "sinal_ruido": 92.14196645511277,
-    "destaque": 23.25516002545938,
+    "profundidade": 0.018369756914989432,
+    "sinal_ruido": 111.77133004714007,
+    "destaque": 22.503865123927476,
     "transitos": 8,
-    "erro_periodo": 5.255268150906388e-07,
-    "erro_t0": 0.0001418841298609781
+    "erro_periodo": 2.593970467315071e-07,
+    "erro_t0": 9.559753785838229e-05
   },
-  "raio_terras": 21.76625640584007,
+  "raio_terras": 21.743155530286327,
   "testes": [
     {
       "nome": "sinal",
@@ -43,7 +49,7 @@
       "nome": "destaque",
       "pergunta": "O período se destaca de todos os outros testados?",
       "passou": true,
-      "valor": 23.2552,
+      "valor": 22.5039,
       "limite": 6.0,
       "unidade": "vezes o fundo"
     },
@@ -83,7 +89,7 @@
       "nome": "deslocamento",
       "pergunta": "A luz fica no mesmo lugar durante a queda?",
       "passou": true,
-      "valor": 2.161,
+      "valor": 2.0675,
       "limite": 5.0,
       "unidade": "sigma"
     },
@@ -91,7 +97,7 @@
       "nome": "tamanho",
       "pergunta": "O corpo cabe no tamanho de um planeta?",
       "passou": true,
-      "valor": 21.7663,
+      "valor": 21.7432,
       "limite": 22.418,
       "unidade": "raios da Terra"
     }
@@ -102,7 +108,11 @@
     "total": 8,
     "reprovado_em": []
   },
-  "nota_sidereus": 0.20549602058736988,
+  "outra_estrela": [
+    "o Gaia diz que ela é dupla"
+  ],
+  "vizinhas_no_gaia": 13,
+  "nota_sidereus": 0.07167592806392152,
   "dobrada": [
     [
       -5.678,
@@ -3920,72 +3930,78 @@
     ]
   ],
   "setor_da_luz": 8,
-  "previsao_do_passado": null,
+  "previsao_do_passado": {
+    "setor": 109,
+    "dias_depois": 245.1330262259844,
+    "diferenca_minutos": -0.5050906981341541,
+    "erro_minutos": 0.407318642142627,
+    "sigmas": 1.240038254760977
+  },
   "quedas": [
     {
-      "orbita": 789,
-      "meio_btjd": 4408.28012,
-      "meio_utc": "2027-01-02T18:36:55+00:00",
-      "de_utc": "2027-01-02T18:35:01+00:00",
-      "ate_utc": "2027-01-02T18:38:48+00:00",
-      "erro_horas": 0.011,
+      "orbita": 426,
+      "meio_btjd": 4408.28047,
+      "meio_utc": "2027-01-02T18:37:26+00:00",
+      "de_utc": "2027-01-02T18:36:48+00:00",
+      "ate_utc": "2027-01-02T18:38:04+00:00",
+      "erro_horas": 0.004,
       "duracao_horas": 2.3,
-      "queda_ppm": 18408.8,
+      "queda_ppm": 18369.8,
       "util": true
     },
     {
-      "orbita": 790,
-      "meio_btjd": 4410.95272,
-      "meio_utc": "2027-01-05T10:45:18+00:00",
-      "de_utc": "2027-01-05T10:43:24+00:00",
-      "ate_utc": "2027-01-05T10:47:11+00:00",
-      "erro_horas": 0.011,
+      "orbita": 427,
+      "meio_btjd": 4410.95307,
+      "meio_utc": "2027-01-05T10:45:48+00:00",
+      "de_utc": "2027-01-05T10:45:10+00:00",
+      "ate_utc": "2027-01-05T10:46:26+00:00",
+      "erro_horas": 0.004,
       "duracao_horas": 2.3,
-      "queda_ppm": 18408.8,
+      "queda_ppm": 18369.8,
       "util": true
     },
     {
-      "orbita": 791,
-      "meio_btjd": 4413.62532,
-      "meio_utc": "2027-01-08T02:53:41+00:00",
-      "de_utc": "2027-01-08T02:51:47+00:00",
-      "ate_utc": "2027-01-08T02:55:35+00:00",
-      "erro_horas": 0.011,
+      "orbita": 428,
+      "meio_btjd": 4413.62568,
+      "meio_utc": "2027-01-08T02:54:12+00:00",
+      "de_utc": "2027-01-08T02:53:34+00:00",
+      "ate_utc": "2027-01-08T02:54:50+00:00",
+      "erro_horas": 0.004,
       "duracao_horas": 2.3,
-      "queda_ppm": 18408.8,
+      "queda_ppm": 18369.8,
       "util": true
     },
     {
-      "orbita": 792,
-      "meio_btjd": 4416.29793,
-      "meio_utc": "2027-01-10T19:02:05+00:00",
-      "de_utc": "2027-01-10T19:00:11+00:00",
-      "ate_utc": "2027-01-10T19:03:59+00:00",
-      "erro_horas": 0.011,
+      "orbita": 429,
+      "meio_btjd": 4416.29828,
+      "meio_utc": "2027-01-10T19:02:36+00:00",
+      "de_utc": "2027-01-10T19:01:58+00:00",
+      "ate_utc": "2027-01-10T19:03:14+00:00",
+      "erro_horas": 0.004,
       "duracao_horas": 2.3,
-      "queda_ppm": 18408.8,
+      "queda_ppm": 18369.8,
       "util": true
     },
     {
-      "orbita": 793,
-      "meio_btjd": 4418.97053,
-      "meio_utc": "2027-01-13T11:10:30+00:00",
-      "de_utc": "2027-01-13T11:08:36+00:00",
-      "ate_utc": "2027-01-13T11:12:24+00:00",
-      "erro_horas": 0.011,
+      "orbita": 430,
+      "meio_btjd": 4418.97089,
+      "meio_utc": "2027-01-13T11:11:01+00:00",
+      "de_utc": "2027-01-13T11:10:23+00:00",
+      "ate_utc": "2027-01-13T11:11:39+00:00",
+      "erro_horas": 0.004,
       "duracao_horas": 2.3,
-      "queda_ppm": 18408.8,
+      "queda_ppm": 18369.8,
       "util": true
     },
     {
-      "orbita": 794,
-      "meio_btjd": 4421.64313,
-      "meio_utc": "2027-01-16T03:18:56+00:00",
-      "de_utc": "2027-01-16T03:17:02+00:00",
-      "ate_utc": "2027-01-16T03:20:50+00:00",
-      "erro_horas": 0.011,
+      "orbita": 431,
+      "meio_btjd": 4421.64349,
+      "meio_utc": "2027-01-16T03:19:27+00:00",
+      "de_utc": "2027-01-16T03:18:49+00:00",
+      "ate_utc": "2027-01-16T03:20:05+00:00",
+      "erro_horas": 0.004,
       "duracao_horas": 2.3,
-      "queda_ppm": 18408.8,
+      "queda_ppm": 18369.8,
       "util": true
     }
   ]
