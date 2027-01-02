@@ -31,7 +31,7 @@ export async function viajar(m) {
   const quadro = (agora) => {
     const l = tela.clientWidth, a = tela.clientHeight, p = Math.min(1, (agora - inicio) / TEMPO), s = p < 0.5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2, feito = m.anos * s;
     if (tela.width !== Math.round(l * e)) { tela.width = Math.round(l * e); tela.height = Math.round(a * e); }
-    g.setTransform(e, 0, 0, e, 0, 0); g.fillStyle = '#05070f'; g.fillRect(0, 0, l, a);
+    g.setTransform(e, 0, 0, e, 0, 0); g.fillStyle = '#030303'; g.fillRect(0, 0, l, a);
     const foco = Math.max(l, a) * 0.62;
     for (const o of astros) {
       const z = o.z - feito;

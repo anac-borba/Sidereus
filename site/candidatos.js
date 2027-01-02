@@ -20,7 +20,7 @@ else {
   const f = v.funil, maior = f.lidas;
   por('funil').innerHTML = ETAPAS.map(([k, t]) => `<li><strong>${numero(f[k])}</strong><span>${t}</span><i style="width:${Math.max(0.2, f[k] / maior * 100)}%"></i></li>`).join('');
   const k = v.controle;
-  if (k?.lidas) por('controle').textContent = L(`Para testar a peneira, misturamos ${k.lidas} estrelas com planetas confirmados. ${k.voltaram_em_dados_novos} chegaram até o fim. Ou seja, ela também deixa planetas de verdade para trás.`, `To test the sieve, we mixed in ${k.lidas} stars with confirmed planets. ${k.voltaram_em_dados_novos} made it to the end. So it also leaves real planets behind.`);
+  if (k?.lidas) por('controle').textContent = L(`Para testar a busca, misturamos ${k.lidas} estrelas com planetas confirmados. ${k.voltaram_em_dados_novos} chegaram até o fim. Ou seja, ela também deixa planetas de verdade para trás.`, `To test the search, we mixed in ${k.lidas} stars with confirmed planets. ${k.voltaram_em_dados_novos} made it to the end. So it also leaves real planets behind.`);
   const voltou = v.candidatos.filter((c) => c.outros_setores?.voltou), sobrou = voltou.filter((c) => !c.ja_vista), vistas = voltou.filter((c) => c.ja_vista);
   const situacao = { CONFIRMED: L('planeta confirmado', 'confirmed planet'), CANDIDATE: L('candidato a planeta', 'planet candidate'), 'FALSE POSITIVE': L('falso planeta', 'false positive') };
   por('achados').hidden = !sobrou.length;
@@ -33,7 +33,7 @@ else {
     const tela = por(`c${i}`), e = devicePixelRatio || 1, l = tela.clientWidth, a = 260, g = tela.getContext('2d'), d = c.dobrada, todos = d.map((x) => x[1]), b = Math.min(...todos), t = Math.max(...todos);
     tela.width = l * e; tela.height = a * e; tela.style.height = `${a}px`; g.scale(e, e); g.fillStyle = tom('destaque');
     for (const [h, q] of d) { g.beginPath(); g.arc((h - d[0][0]) / (d.at(-1)[0] - d[0][0]) * (l - 12) + 6, 14 + (t - q) / (t - b) * (a - 64), 4, 0, 7); g.fill(); }
-    g.fillStyle = tom('tinta'); g.font = '500 15px Archivo'; g.fillText(`${numero(d[0][0], 1)} h`, 0, a - 6); g.textAlign = 'right'; g.fillText(`${numero(d.at(-1)[0], 1)} h`, l, a - 6);
+    g.fillStyle = tom('tinta'); g.font = '500 15px Hanken'; g.fillText(`${numero(d[0][0], 1)} h`, 0, a - 6); g.textAlign = 'right'; g.fillText(`${numero(d.at(-1)[0], 1)} h`, l, a - 6);
   });
-  if (sobrou.length) { await document.fonts.load('500 15px Archivo'); desenhar(); addEventListener('resize', desenhar); }
+  if (sobrou.length) { await document.fonts.load('500 15px Hanken'); desenhar(); addEventListener('resize', desenhar); }
 }

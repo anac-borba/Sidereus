@@ -12,7 +12,7 @@ function tela(id) {
   const c = por(id), e = devicePixelRatio || 1, l = c.clientWidth;
   c.dataset.a ??= c.getAttribute('height');
   const a = Number(c.dataset.a), g = c.getContext('2d');
-  c.width = l * e; c.height = a * e; c.style.height = `${a}px`; g.scale(e, e); g.font = '500 15px Archivo'; g.fillStyle = tom('tinta');
+  c.width = l * e; c.height = a * e; c.style.height = `${a}px`; g.scale(e, e); g.font = '500 15px Hanken'; g.fillStyle = tom('tinta');
   return { g, l, a };
 }
 function mostrar(d) {
@@ -47,7 +47,7 @@ function desenhar(d) {
     g.fillStyle = tom('tinta'); g.fillText(L('dia 0', 'day 0'), 0, a - 6); g.textAlign = 'right'; g.fillText(`${L('dia', 'day')} ${numero(t1 - t0)}`, l, a - 6); }
 }
 if (!cru) { por('nome').textContent = L('Estrela não encontrada', 'Star not found'); por('resumo').innerHTML = L('Esta estrela ainda não tem página. Veja o <a href="catalogo.html">catálogo</a>.', 'This star has no page yet. See the <a href="catalogo.html">catalogue</a>.'); document.querySelector('.conteudo').hidden = true; } else {
-  const d = JSON.parse(cru); await document.fonts.load('500 15px Archivo'); mostrar(d); addEventListener('resize', () => desenhar(d));
+  const d = JSON.parse(cru); await document.fonts.load('500 15px Hanken'); mostrar(d); addEventListener('resize', () => desenhar(d));
   const sons = [['ouvir-queda', 'queda', d.dobrada.map((v) => v[1]), 7], ['ouvir-luz', 'luz', d.luz.map((v) => v[1]), 16]];
   for (const [botao, tela, valores, tempo] of sons) {
     const b = por(botao), nome = b.textContent, agulha = document.createElement('span'); let parar = null;

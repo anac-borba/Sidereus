@@ -9,13 +9,14 @@
 <link rel="icon" href="../icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../estilo.css">
 <script src="../tema.js"></script>
+<script type="module" src="../surge.js"></script>
 <script type="module" src="../previsoes.js"></script>
 </head>
-<body class="previsoes">
+<body class="com-capa previsoes">
 <a class="pular" href="#conteudo">Skip to content</a>
-<header class="topo"><a class="marca" href="index.html">Sidereus</a><nav aria-label="Main"><a href="index.html">Home</a><a href="ache.html">Find a Planet</a><a href="ceu.html">The Sky</a><a href="catalogo.html">Catalogue</a><a href="candidatos.html">Candidates</a><a href="provas.html">Tests</a><a href="previsoes.html" aria-current="page">Predictions</a><a href="../previsoes.html" lang="pt-BR" hreflang="pt-BR">Português</a></nav></header>
-<main class="conteudo" id="conteudo"><h1 class="grande">We Said It Before It Happened.</h1><p class="lide">Each prediction is published with a date and a seal that exposes any change. Then the sky answers, and the result stays here, right or wrong.</p>
-<p class="espera" id="estado" style="margin-top:40px"></p><ul class="lista" id="lista"></ul><button type="button" class="mais" id="mais" hidden></button></main>
-<footer class="fim"><p>Inspired by ExoMiner++, the artificial intelligence from NASA’s Ames Research Center. Made with open data from the TESS telescope.</p><p>Independent project, not affiliated with NASA. <a href="https://github.com/anac-borba/Sidereus">Code on GitHub</a>. <a href="https://doi.org/10.5281/zenodo.25898303">Record with DOI</a>.</p></footer>
+<header class="topo"><a class="marca" href="index.html">Sidereus</a><nav aria-label="Main"><a href="index.html">Home</a><a href="ache.html">Find a planet</a><a href="ceu.html">The sky</a><a href="catalogo.html">Catalogue</a><a href="candidatos.html">Candidates</a><a href="provas.html">Tests</a><a href="previsoes.html" aria-current="page">Predictions</a><a href="../previsoes.html" lang="pt-BR" hreflang="pt-BR">Português</a></nav></header>
+<main id="conteudo"><div class="capa c-terra"><img src="../fotos/terra.webp" alt=""><div><h1 class="grande">Predictions with a date.</h1><p class="lide">Sidereus publishes the time of each dip before it happens. Then the telescope shows whether it was right.</p></div></div>
+<div class="conteudo"><p class="espera" id="estado"></p><ul class="lista" id="lista"></ul><button type="button" class="mais" id="mais" hidden></button></div></main>
+<footer class="fim"><div><p>Inspired by ExoMiner++, from NASA’s Ames Research Center, and made with open data from the TESS telescope.</p><p>Independent project, not affiliated with NASA. <a href="https://github.com/anac-borba/Sidereus">Code on GitHub</a>. <a href="https://doi.org/10.5281/zenodo.25898303">Record with DOI</a>.</p></div><div><p>Earth: NASA, Apollo 17.</p></div></footer>
 </body>
 </html>

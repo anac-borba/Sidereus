@@ -29,7 +29,7 @@ if (i) {
     tela.width = l * e; tela.height = a * e; tela.style.height = `${a}px`; g.scale(e, e);
     const fundo = Math.min(...d.map((v) => v[1])), x = (h) => (h - d[0][0]) / (d.at(-1)[0] - d[0][0]) * (l - 12) + 6, y = (q) => 20 + q / fundo * (a - 70);
     g.fillStyle = tom('destaque'); for (const [h, q] of d) { g.beginPath(); g.arc(x(h), y(q), 4, 0, 7); g.fill(); }
-    g.fillStyle = tom('tinta'); g.font = '500 15px Archivo'; g.fillText(`${numero(d[0][0], 1)} h`, 0, a - 6); g.textAlign = 'right'; g.fillText(`${numero(d.at(-1)[0], 1)} h`, l, a - 6); g.textAlign = 'center'; g.fillText(`${L('a luz cai', 'the light dips')} ${numero(-fundo / 1e4, 1)}%`, l / 2, a - 6);
+    g.fillStyle = tom('tinta'); g.font = '500 15px Hanken'; g.fillText(`${numero(d[0][0], 1)} h`, 0, a - 6); g.textAlign = 'right'; g.fillText(`${numero(d.at(-1)[0], 1)} h`, l, a - 6); g.textAlign = 'center'; g.fillText(`${L('a luz cai', 'the light dips')} ${numero(-fundo / 1e4, 1)}%`, l / 2, a - 6);
   };
   desenhar(); addEventListener('resize', desenhar);
 }

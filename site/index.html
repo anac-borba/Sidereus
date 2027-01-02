@@ -9,24 +9,22 @@
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilo.css">
 <script src="tema.js"></script>
+<script type="module" src="surge.js"></script>
 <script type="module" src="inicio.js"></script>
 </head>
-<body class="">
+<body class="com-capa inicio">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<div class="inicio" id="pagina" style="--fundo-estrela:#f0642f;--estrela:#ffb585">
-<div class="sol" aria-hidden="true"><div class="planeta" id="planeta" style="width:27px;height:27px"></div></div>
-<header class="topo"><a class="marca" href="index.html">Sidereus</a><nav aria-label="Principal"><a href="index.html" aria-current="page">Início</a><a href="ache.html">Ache um Planeta</a><a href="ceu.html">O Céu</a><a href="catalogo.html">Catálogo</a><a href="candidatos.html">Candidatos</a><a href="provas.html">Provas</a><a href="previsoes.html">Previsões</a><a href="en/index.html" lang="en" hreflang="en">English</a></nav></header>
+<header class="topo"><a class="marca" href="index.html">Sidereus</a><nav aria-label="Principal"><a href="index.html" aria-current="page">Início</a><a href="ache.html">Ache um planeta</a><a href="ceu.html">O céu</a><a href="catalogo.html">Catálogo</a><a href="candidatos.html">Candidatos</a><a href="provas.html">Provas</a><a href="previsoes.html">Previsões</a><a href="en/index.html" lang="en" hreflang="en">English</a></nav></header>
 <main id="conteudo">
-<h1 class="grande">O Ponto Preto<br>É um Planeta.</h1>
-<p class="lide" style="max-width:460px">Quando ele passa na frente da estrela, a luz cai <strong id="queda">0,07%</strong>. O Sidereus lê a luz das estrelas e procura essa queda.</p>
-<div class="vazio"></div>
-<div class="linha"><dl class="ficha"><div><dt>Planeta</dt><dd id="nome">TOI-700 d</dd></div><div><dt>Temperatura da Estrela</dt><dd id="temp">3.460 K</dd></div><div><dt>Um Ano Dura</dt><dd id="ano">37 dias</dd></div></dl>
-<a class="acao" href="ache.html">Procurar um Planeta</a></div>
-<div class="trocar" role="group" aria-label="Trocar de estrela" id="trocar"></div>
-<p class="nota">Estrela e planeta em escala real, com medidas publicadas. A cor vem da temperatura da estrela.</p>
-<p class="inspira">Inspirado no ExoMiner++, a inteligência artificial do Centro Ames, da NASA. Feito com os dados abertos do telescópio TESS.</p>
-<p class="nota" style="margin-top:8px">Projeto independente, sem vínculo com a NASA. <a href="https://github.com/anac-borba/Sidereus">Código no GitHub</a>.</p>
-</main></div>
-
+<section class="alto" id="zoom"><div class="fixo"><img class="sol" id="sol" src="fotos/sol-menor.webp" srcset="fotos/sol-menor.webp 1700w, fotos/sol.webp 3600w" sizes="(max-width:700px) 1700px, 3600px" alt="O Sol com Vênus passando na frente, um pequeno disco preto">
+<div class="fala" id="fala-1"><h1 class="grande">Um planeta passa. A estrela escurece.</h1><p class="lide">O Sidereus usa essa sombra para procurar planetas em outras estrelas.</p></div>
+<div class="fala" id="fala-2"><h2 class="titulo">O ponto preto é Vênus.</h2><p class="lide">Em junho de 2012, ele passou entre a Terra e o Sol. Esta é a foto, feita por um telescópio da NASA.</p></div></div></section>
+<section class="alto" id="travessia"><div class="fixo"><div class="janela"><img src="fotos/caminho.webp" srcset="fotos/caminho-menor.webp 1500w, fotos/caminho.webp 3200w" sizes="160vh" alt="Vênus em várias posições, formando uma linha de pontos pretos na frente do Sol"><div><h2 class="titulo">A travessia durou quase sete horas.</h2><p class="lide">Nesse tempo, o Sol ficou cerca de 0,1% menos brilhante para quem olhava daqui.</p></div></div></div></section>
+<section class="alto" id="medida"><div class="fixo miolo"><h2 class="titulo">Nas outras estrelas, só dá para medir a luz.</h2><canvas id="curva" role="img" aria-label="Brilho da estrela WASP-121 caindo enquanto o planeta passa"></canvas><p class="nota">O planeta WASP-121 b passando na frente da estrela dele. Cada ponto é luz medida pelo telescópio TESS. A queda é de <span id="funda">1,6%</span>.</p></div></section>
+<section class="miolo bloco-alto"><div class="numeros"><div><strong id="n-lidas">16.644</strong><p>estrelas sem planeta conhecido, já examinadas</p></div><div><strong id="n-precisao">95%</strong><p>dos sinais que ele aponta como planeta são mesmo planetas, nos testes</p></div><div><strong id="n-sinais">1</strong><p>sinal resistiu até o fim. O telescópio Kepler já o conhecia: <a href="candidatos.html">KOI-531.01</a></p></div></div></section>
+<section class="miolo bloco-alto"><h2 class="titulo">Da Terra a Júpiter.</h2><p class="lide">Ele procura planetas desses tamanhos. As fotos estão na mesma escala.</p><div class="mundos"><figure><img src="fotos/terra.webp" alt="">Terra</figure><figure><img src="fotos/netuno.webp" alt="">Netuno</figure><figure><img src="fotos/jupiter.webp" alt="">Júpiter</figure></div></section>
+<section class="escuro"><div class="miolo bloco-alto lado-a-lado"><img src="fotos/hr.webp" alt="Quatro pontos de luz, os planetas b, c, d e e, em volta da posição da estrela HR 8799"><div><h2 class="titulo">Quatro planetas de outra estrela.</h2><p class="lide">Esta foto é do telescópio Webb. Mesmo para ele, são só pontos de luz. Por isso a maioria dos planetas é descoberta pela sombra.</p></div></div></section>
+</main>
+<footer class="fim"><div><p>Inspirado no ExoMiner++, do Centro Ames da NASA, e feito com dados abertos do telescópio TESS.</p><p>Projeto independente, sem vínculo com a NASA. <a href="https://github.com/anac-borba/Sidereus">Código no GitHub</a>. <a href="https://doi.org/10.5281/zenodo.25898303">Registro com DOI</a>.</p></div><div><p>Sol e Vênus: NASA/SDO, AIA, <a href="https://creativecommons.org/licenses/by/2.0/deed.pt-br">CC BY 2.0</a>, com cor suavizada ou em preto e branco.</p><p>Terra: NASA, Apollo 17. Netuno: NASA/JPL, Voyager 2. Júpiter: NASA, ESA e A. Simon (Goddard).</p><p>HR 8799: NASA, ESA, CSA, STScI, W. Balmer (JHU), L. Pueyo (STScI), M. Perrin (STScI).</p></div></footer>
 </body>
 </html>

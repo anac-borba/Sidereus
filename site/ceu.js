@@ -47,7 +47,7 @@ function texto(t, x, y, cor, fonte, lado = 'left') {
   g.font = fonte; g.textAlign = lado;
   const w = g.measureText(t).width, x0 = lado === 'center' ? x - w / 2 : x, c = [x0 - 4, y - 15, x0 + w + 4, y + 5];
   if (c[2] > larg || ocupado.some((o) => c[0] < o[2] && c[2] > o[0] && c[1] < o[3] && c[3] > o[1])) return;
-  ocupado.push(c); g.lineWidth = 4; g.strokeStyle = '#050810'; g.strokeText(t, x, y); g.fillStyle = cor; g.fillText(t, x, y);
+  ocupado.push(c); g.lineWidth = 4; g.strokeStyle = '#030303'; g.strokeText(t, x, y); g.fillStyle = cor; g.fillText(t, x, y);
 }
 
 function pintar() {
@@ -56,7 +56,7 @@ function pintar() {
   for (const a of via) { g.beginPath(); tracar(a); g.fill(); }
   if (camada.grade) { g.strokeStyle = '#1e2c46'; g.lineWidth = 1; g.beginPath(); grade.forEach(tracar); g.stroke(); }
   if (camada.linhas) { g.strokeStyle = '#4a628b'; g.lineWidth = 1.1; g.beginPath(); linhas.forEach(tracar); g.stroke(); }
-  if (camada.zona) { g.beginPath(); tracar(zona); g.fillStyle = 'rgba(255,138,76,.07)'; g.fill(); g.strokeStyle = '#ff8a4c'; g.lineWidth = 1.5; g.setLineDash([7, 6]); g.stroke(); g.setLineDash([]); }
+  if (camada.zona) { g.beginPath(); tracar(zona); g.fillStyle = 'rgba(255,138,76,.07)'; g.fill(); g.strokeStyle = '#e7a876'; g.lineWidth = 1.5; g.setLineDash([7, 6]); g.stroke(); g.setLineDash([]); }
   const limite = 7 - Math.log2(campo / 20) * 0.45, zoom = Math.min(1.7, (90 / campo) ** 0.25);
   for (const e of estrelas) {
     if (e.m > limite) break;
@@ -71,17 +71,17 @@ function pintar() {
       g.beginPath(); borda.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p)));
       const u = borda.at(-1), q = borda[0]; g.lineTo(u[0] + larg, u[1] + 4 * alto); g.lineTo(q[0] - larg, q[1] + 4 * alto); g.closePath();
       g.fillStyle = 'rgba(13,21,38,.93)'; g.fill(); g.beginPath(); borda.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.strokeStyle = '#7d93b8'; g.lineWidth = 1.5; g.stroke();
-      for (let a = 0; a < 360; a += 15) { const v = [0, 1, 2].map((i) => Math.cos(a * R) * M.norte[i] + Math.sin(a * R) * M.leste[i]), p = proj(v); if (!visivel(p, -24)) continue; const n = { 0: L('Norte', 'North'), 90: L('Leste', 'East'), 180: L('Sul', 'South'), 270: L('Oeste', 'West') }[a]; g.fillStyle = '#c5d1e8'; g.font = `${n ? 750 : 500} 14px Archivo`; g.textAlign = 'center'; g.fillText(n ?? `${a}°`, p[0], p[1] + 24); }
+      for (let a = 0; a < 360; a += 15) { const v = [0, 1, 2].map((i) => Math.cos(a * R) * M.norte[i] + Math.sin(a * R) * M.leste[i]), p = proj(v); if (!visivel(p, -24)) continue; const n = { 0: L('Norte', 'North'), 90: L('Leste', 'East'), 180: L('Sul', 'South'), 270: L('Oeste', 'West') }[a]; g.fillStyle = '#c5d1e8'; g.font = `${n ? 750 : 500} 14px Hanken`; g.textAlign = 'center'; g.fillText(n ?? `${a}°`, p[0], p[1] + 24); }
     }
   }
   for (const m of [escolhida, ...mundos.filter((x) => x !== escolhida)]) {
     const p = proj(m.v); if (!visivel(p)) continue; const e = m === escolhida;
-    g.strokeStyle = e ? '#ff8a4c' : '#ffd34d'; g.lineWidth = e ? 2.5 : 1.8;
-    if (e) { g.beginPath(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { g.moveTo(p[0] + a * 14, p[1] + b * 14); g.lineTo(p[0] + a * 34, p[1] + b * 34); } g.stroke(); g.fillStyle = '#ff8a4c'; g.beginPath(); g.arc(p[0], p[1], 3.5, 0, 7); g.fill(); texto(m.nome, p[0] + 40, p[1] - 10, '#fff', '750 20px Archivo'); }
-    else { g.strokeRect(p[0] - 6, p[1] - 6, 12, 12); texto(m.nome, p[0] + 13, p[1] + 5, '#ffd34d', '600 14px Archivo'); }
+    g.strokeStyle = e ? '#e7a876' : '#ffd34d'; g.lineWidth = e ? 2.5 : 1.8;
+    if (e) { g.beginPath(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { g.moveTo(p[0] + a * 14, p[1] + b * 14); g.lineTo(p[0] + a * 34, p[1] + b * 34); } g.stroke(); g.fillStyle = '#e7a876'; g.beginPath(); g.arc(p[0], p[1], 3.5, 0, 7); g.fill(); texto(m.nome, p[0] + 40, p[1] - 10, '#fff', '750 20px Hanken'); }
+    else { g.strokeRect(p[0] - 6, p[1] - 6, 12, 12); texto(m.nome, p[0] + 13, p[1] + 5, '#ffd34d', '600 14px Hanken'); }
   }
-  for (const n of nomes) { const p = proj(n.v); if (visivel(p, -10) && acima(n.v)) texto(n.nome, p[0] + 10, p[1] + 5, '#d7e0f2', '550 14px Archivo'); }
-  if (camada.linhas) for (const c of constelacoes) { const p = proj(c.v); if (visivel(p, -30) && acima(c.v)) texto(c.n.toUpperCase(), p[0], p[1], '#8499bd', '500 12px Archivo', 'center'); }
+  for (const n of nomes) { const p = proj(n.v); if (visivel(p, -10) && acima(n.v)) texto(n.nome, p[0] + 10, p[1] + 5, '#d7e0f2', '550 14px Hanken'); }
+  if (camada.linhas) for (const c of constelacoes) { const p = proj(c.v); if (visivel(p, -30) && acima(c.v)) texto(c.n.toUpperCase(), p[0], p[1], '#8499bd', '500 12px Hanken', 'center'); }
   por('relogio').textContent = new Date(instante()).toLocaleString(local, lugar.fuso ? { timeZone: lugar.fuso } : {});
   por('campo').textContent = `${L('Campo de', 'Field of')} ${numero(campo)}°`;
   const h = altura(escolhida.v), d = por('altura'); if (d) d.textContent = h > 0 ? `${numero(h)}° ${L('acima do horizonte', 'above the horizon')}` : L('Abaixo do horizonte', 'Below the horizon');
@@ -116,7 +116,7 @@ function sistema(t) {
   const corpos = escolhida.planetas.map((p, i) => { const a = i * 2.4 + 0.9 + (calmo ? 0 : 2 * Math.PI * t / 6000 * rapido / (p.periodo ?? rapido)); return { p, x: w / 2 + Math.sin(a) * p.eixo * k, y: h / 2 + Math.cos(a) * p.eixo * k * 0.52, frente: Math.cos(a) > 0 }; });
   s.strokeStyle = '#46597d'; s.lineWidth = 1.2;
   for (const { p } of corpos) { s.beginPath(); s.ellipse(w / 2, h / 2, p.eixo * k, p.eixo * k * 0.52, 0, 0, 7); s.stroke(); }
-  const planeta = ({ p, x, y }) => { const r = 2.6 + Math.sqrt(p.raio ?? 11) * 1.9; s.fillStyle = '#9fc0ff'; s.beginPath(); s.arc(x, y, r, 0, 7); s.fill(); s.fillStyle = '#fff'; s.font = '650 14px Archivo'; s.textAlign = 'center'; s.fillText(p.letra, x, y - r - 5); };
+  const planeta = ({ p, x, y }) => { const r = 2.6 + Math.sqrt(p.raio ?? 11) * 1.9; s.fillStyle = '#9fc0ff'; s.beginPath(); s.arc(x, y, r, 0, 7); s.fill(); s.fillStyle = '#fff'; s.font = '650 14px Hanken'; s.textAlign = 'center'; s.fillText(p.letra, x, y - r - 5); };
   corpos.filter((c) => !c.frente).forEach(planeta);
   s.fillStyle = corDaEstrela(escolhida.temp); s.beginPath(); s.arc(w / 2, h / 2, estrela, 0, 7); s.fill();
   corpos.filter((c) => c.frente).forEach(planeta);

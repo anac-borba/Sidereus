@@ -9,16 +9,17 @@
 <link rel="icon" href="../icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../estilo.css">
 <script src="../tema.js"></script>
+<script type="module" src="../surge.js"></script>
 <script type="module" src="../estrela.js"></script>
 </head>
-<body class="ficha-estrela">
+<body class="com-capa ficha-estrela">
 <a class="pular" href="#conteudo">Skip to content</a>
-<header class="topo"><a class="marca" href="index.html">Sidereus</a><nav aria-label="Main"><a href="index.html">Home</a><a href="ache.html">Find a Planet</a><a href="ceu.html">The Sky</a><a href="catalogo.html">Catalogue</a><a href="candidatos.html">Candidates</a><a href="provas.html">Tests</a><a href="previsoes.html">Predictions</a><a href="../estrela.html" lang="pt-BR" hreflang="pt-BR">Português</a></nav></header>
-<main id="conteudo"><div class="capa-estrela" id="capa"><div class="sol-ficha" aria-hidden="true"><div id="ponto"></div></div><h1 class="grande" id="nome">…</h1><p class="lide" id="resumo" style="max-width:600px"></p></div>
-<div class="conteudo"><section><h2 class="bloco">The Dip</h2><p class="nota" id="legenda" style="font-size:17px"></p><div class="tocavel"><canvas id="queda" height="300" role="img" aria-label="Star brightness during the transit"></canvas></div><button type="button" class="mais" id="ouvir-queda">Hear the Dip</button><p class="nota">Each sound is one measurement of light: the brighter, the higher the pitch. There is no sound in space, so this is light turned into music.</p></section>
-<section class="duas"><div><h2 class="bloco">What Was Tested</h2><ul class="testes" id="testes"></ul></div><div><h2 class="bloco">The Three Judges</h2><ul class="testes juizes" id="juizes"></ul><p class="nota" id="discordam" style="font-size:17px"></p></div></section>
-<section><h2 class="bloco">One Month of Light</h2><p class="nota" id="mes" style="font-size:17px"></p><div class="tocavel"><canvas id="luz" height="220" role="img" aria-label="Star brightness over one month"></canvas></div><button type="button" class="mais" id="ouvir-luz">Hear the Month</button></section>
-<section class="duas"><div><h2 class="bloco">Next Dips</h2><ul class="testes" id="quedas"></ul><p class="nota" id="volta"></p></div><div><h2 class="bloco">Where It Comes From</h2><dl class="testes" id="origem"></dl></div></section></div></main>
-<footer class="fim"><p>Inspired by ExoMiner++, the artificial intelligence from NASA’s Ames Research Center. Made with open data from the TESS telescope.</p><p>Independent project, not affiliated with NASA. <a href="https://github.com/anac-borba/Sidereus">Code on GitHub</a>. <a href="https://doi.org/10.5281/zenodo.25898303">Record with DOI</a>.</p></footer>
+<header class="topo"><a class="marca" href="index.html">Sidereus</a><nav aria-label="Main"><a href="index.html">Home</a><a href="ache.html">Find a planet</a><a href="ceu.html">The sky</a><a href="catalogo.html">Catalogue</a><a href="candidatos.html">Candidates</a><a href="provas.html">Tests</a><a href="previsoes.html">Predictions</a><a href="../estrela.html" lang="pt-BR" hreflang="pt-BR">Português</a></nav></header>
+<main id="conteudo"><div class="capa" id="capa"><div class="sol-ficha" aria-hidden="true"><div id="ponto"></div></div><div><h1 class="grande" id="nome">…</h1><p class="lide" id="resumo"></p></div></div>
+<div class="conteudo"><section><h2 class="bloco">The dip</h2><p class="nota" id="legenda" style="font-size:17px"></p><div class="tocavel"><canvas id="queda" height="300" role="img" aria-label="Star brightness during the transit"></canvas></div><button type="button" class="mais" id="ouvir-queda">Hear the dip</button><p class="nota">Each sound is one measurement of light: the brighter, the higher the pitch. There is no sound in space, so this is light turned into music.</p></section>
+<section class="duas"><div><h2 class="bloco">What was tested</h2><ul class="testes" id="testes"></ul></div><div><h2 class="bloco">Three assessments</h2><ul class="testes juizes" id="juizes"></ul><p class="nota" id="discordam" style="font-size:17px"></p></div></section>
+<section><h2 class="bloco">One month of light</h2><p class="nota" id="mes" style="font-size:17px"></p><div class="tocavel"><canvas id="luz" height="220" role="img" aria-label="Star brightness over one month"></canvas></div><button type="button" class="mais" id="ouvir-luz">Hear the month</button></section>
+<section class="duas"><div><h2 class="bloco">Next dips</h2><ul class="testes" id="quedas"></ul><p class="nota" id="volta"></p></div><div><h2 class="bloco">Where the data comes from</h2><dl class="testes" id="origem"></dl></div></section></div></main>
+<footer class="fim"><div><p>Inspired by ExoMiner++, from NASA’s Ames Research Center, and made with open data from the TESS telescope.</p><p>Independent project, not affiliated with NASA. <a href="https://github.com/anac-borba/Sidereus">Code on GitHub</a>. <a href="https://doi.org/10.5281/zenodo.25898303">Record with DOI</a>.</p></div><div><p>The star’s disc is an illustration. Its colour comes from its temperature.</p></div></footer>
 </body>
 </html>

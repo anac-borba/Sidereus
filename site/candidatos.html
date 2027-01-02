@@ -9,15 +9,16 @@
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilo.css">
 <script src="tema.js"></script>
+<script type="module" src="surge.js"></script>
 <script type="module" src="candidatos.js"></script>
 </head>
-<body class="candidatos">
+<body class="com-capa candidatos">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<header class="topo"><a class="marca" href="index.html">Sidereus</a><nav aria-label="Principal"><a href="index.html">Início</a><a href="ache.html">Ache um Planeta</a><a href="ceu.html">O Céu</a><a href="catalogo.html">Catálogo</a><a href="candidatos.html" aria-current="page">Candidatos</a><a href="provas.html">Provas</a><a href="previsoes.html">Previsões</a><a href="en/candidatos.html" lang="en" hreflang="en">English</a></nav></header>
-<main class="conteudo" id="conteudo"><h1 class="grande">Onde Ninguém Achou Nada.</h1><p class="lide">O Sidereus sorteou estrelas sem nenhum planeta conhecido e procurou em todas. Cada etapa joga fora o que parece planeta e não é.</p>
-<p class="espera" id="estado" style="margin-top:40px"></p><ol class="funil" id="funil"></ol>
-<section id="achados" hidden><h2 class="bloco">O Que Sobrou</h2><p class="lide" style="margin:10px 0 0;font-size:18px">São candidatos, não planetas. Só viram planeta se outros telescópios confirmarem.</p><div id="lista"></div></section>
-<section class="folha"><h2 class="bloco">Como a Peneira Funciona</h2><p class="lide" style="margin:10px 0 0;font-size:18px">A busca olha três meses de luz de cada estrela e guarda os outros meses. No fim, a queda precisa aparecer de novo nos meses guardados, com a mesma profundidade. O telescópio Gaia ajuda a descartar quedas que vêm de uma estrela vizinha.</p><p class="lide" id="controle" style="margin:14px 0 0;font-size:18px"></p></section></main>
-<footer class="fim"><p>Inspirado no ExoMiner++, a inteligência artificial do Centro Ames, da NASA. Feito com os dados abertos do telescópio TESS.</p><p>Projeto independente, sem vínculo com a NASA. <a href="https://github.com/anac-borba/Sidereus">Código no GitHub</a>. <a href="https://doi.org/10.5281/zenodo.25898303">Registro com DOI</a>.</p></footer>
+<header class="topo"><a class="marca" href="index.html">Sidereus</a><nav aria-label="Principal"><a href="index.html">Início</a><a href="ache.html">Ache um planeta</a><a href="ceu.html">O céu</a><a href="catalogo.html">Catálogo</a><a href="candidatos.html" aria-current="page">Candidatos</a><a href="provas.html">Provas</a><a href="previsoes.html">Previsões</a><a href="en/candidatos.html" lang="en" hreflang="en">English</a></nav></header>
+<main id="conteudo"><div class="capa c-ceu"><img src="fotos/ceu.webp" alt=""><div><h1 class="grande">A busca por planetas novos.</h1><p class="lide">O Sidereus sorteou estrelas sem planeta conhecido e examinou a luz de cada uma. Cada etapa descarta o que só parece planeta.</p></div></div>
+<div class="conteudo"><p class="espera" id="estado"></p><ol class="funil" id="funil"></ol>
+<section id="achados" hidden><h2 class="bloco">Os candidatos</h2><p class="lide" style="margin:10px 0 0;font-size:18px">São candidatos, não planetas. Só viram planeta se outros telescópios confirmarem.</p><div id="lista"></div></section>
+<section class="folha"><h2 class="bloco">Como a busca funciona</h2><p class="lide" style="margin:10px 0 0;font-size:18px">A busca olha três meses de luz de cada estrela e guarda os outros meses. No fim, a queda precisa aparecer de novo nos meses guardados, com a mesma profundidade. O telescópio Gaia ajuda a descartar quedas que vêm de uma estrela vizinha.</p><p class="lide" id="controle" style="margin:14px 0 0;font-size:18px"></p></section></div></main>
+<footer class="fim"><div><p>Inspirado no ExoMiner++, do Centro Ames da NASA, e feito com dados abertos do telescópio TESS.</p><p>Projeto independente, sem vínculo com a NASA. <a href="https://github.com/anac-borba/Sidereus">Código no GitHub</a>. <a href="https://doi.org/10.5281/zenodo.25898303">Registro com DOI</a>.</p></div><div><p>Céu do sul: NASA/MIT/TESS e Ethan Kruse (USRA).</p></div></footer>
 </body>
 </html>

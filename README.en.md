@@ -60,4 +60,4 @@ Conceived and directed by Ana Clara Alcântara.
 
 ## Data and licences
 
-MIT for the code. TESS light curves from NASA via MAST. Map stars from [d3-celestial](https://github.com/ofrohn/d3-celestial), BSD. Fonts under the Open Font License.
+MIT for the code. TESS light curves from NASA via MAST. Map stars from [d3-celestial](https://github.com/ofrohn/d3-celestial), BSD. Hanken Grotesk typeface, under the Open Font License. Photos: Sun and Venus, NASA/SDO, AIA, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/); HR 8799, NASA, ESA, CSA, STScI, W. Balmer, L. Pueyo, M. Perrin; southern sky, NASA/MIT/TESS and Ethan Kruse (USRA); Earth, NASA; Neptune, NASA/JPL; Jupiter, NASA, ESA and A. Simon. The photos are not covered by the MIT license.

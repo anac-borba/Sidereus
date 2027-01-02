@@ -9,24 +9,22 @@
 <link rel="icon" href="../icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../estilo.css">
 <script src="../tema.js"></script>
+<script type="module" src="../surge.js"></script>
 <script type="module" src="../inicio.js"></script>
 </head>
-<body class="">
+<body class="com-capa inicio">
 <a class="pular" href="#conteudo">Skip to content</a>
-<div class="inicio" id="pagina" style="--fundo-estrela:#f0642f;--estrela:#ffb585">
-<div class="sol" aria-hidden="true"><div class="planeta" id="planeta" style="width:27px;height:27px"></div></div>
-<header class="topo"><a class="marca" href="index.html">Sidereus</a><nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="ache.html">Find a Planet</a><a href="ceu.html">The Sky</a><a href="catalogo.html">Catalogue</a><a href="candidatos.html">Candidates</a><a href="provas.html">Tests</a><a href="previsoes.html">Predictions</a><a href="../index.html" lang="pt-BR" hreflang="pt-BR">Português</a></nav></header>
+<header class="topo"><a class="marca" href="index.html">Sidereus</a><nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="ache.html">Find a planet</a><a href="ceu.html">The sky</a><a href="catalogo.html">Catalogue</a><a href="candidatos.html">Candidates</a><a href="provas.html">Tests</a><a href="previsoes.html">Predictions</a><a href="../index.html" lang="pt-BR" hreflang="pt-BR">Português</a></nav></header>
 <main id="conteudo">
-<h1 class="grande">The Black Dot<br>Is a Planet.</h1>
-<p class="lide" style="max-width:460px">When it passes in front of the star, the light dips by <strong id="queda">0.07%</strong>. Sidereus reads starlight and looks for that dip.</p>
-<div class="vazio"></div>
-<div class="linha"><dl class="ficha"><div><dt>Planet</dt><dd id="nome">TOI-700 d</dd></div><div><dt>Star Temperature</dt><dd id="temp">3,460 K</dd></div><div><dt>One Year Lasts</dt><dd id="ano">37 days</dd></div></dl>
-<a class="acao" href="ache.html">Look for a Planet</a></div>
-<div class="trocar" role="group" aria-label="Change star" id="trocar"></div>
-<p class="nota">Star and planet to true scale, from published measurements. The colour comes from the star’s temperature.</p>
-<p class="inspira">Inspired by ExoMiner++, the artificial intelligence from NASA’s Ames Research Center. Made with open data from the TESS telescope.</p>
-<p class="nota" style="margin-top:8px">Independent project, not affiliated with NASA. <a href="https://github.com/anac-borba/Sidereus">Code on GitHub</a>.</p>
-</main></div>
-
+<section class="alto" id="zoom"><div class="fixo"><img class="sol" id="sol" src="../fotos/sol-menor.webp" srcset="../fotos/sol-menor.webp 1700w, ../fotos/sol.webp 3600w" sizes="(max-width:700px) 1700px, 3600px" alt="The Sun with Venus passing in front, a small black disc">
+<div class="fala" id="fala-1"><h1 class="grande">A planet passes. The star dims.</h1><p class="lide">Sidereus uses that shadow to look for planets around other stars.</p></div>
+<div class="fala" id="fala-2"><h2 class="titulo">The black dot is Venus.</h2><p class="lide">In June 2012, it passed between Earth and the Sun. This is the photo, taken by a NASA telescope.</p></div></div></section>
+<section class="alto" id="travessia"><div class="fixo"><div class="janela"><img src="../fotos/caminho.webp" srcset="../fotos/caminho-menor.webp 1500w, ../fotos/caminho.webp 3200w" sizes="160vh" alt="Venus in several positions, forming a line of black dots in front of the Sun"><div><h2 class="titulo">The crossing took almost seven hours.</h2><p class="lide">During that time, the Sun looked about 0.1% dimmer from here.</p></div></div></div></section>
+<section class="alto" id="medida"><div class="fixo miolo"><h2 class="titulo">With other stars, all we can measure is light.</h2><canvas id="curva" role="img" aria-label="Brightness of the star WASP-121 falling as the planet passes"></canvas><p class="nota">The planet WASP-121 b passing in front of its star. Each dot is light measured by the TESS telescope. The dip is <span id="funda">1.6%</span>.</p></div></section>
+<section class="miolo bloco-alto"><div class="numeros"><div><strong id="n-lidas">16,644</strong><p>stars with no known planet, already examined</p></div><div><strong id="n-precisao">95%</strong><p>of the signals it calls planets really are planets, in testing</p></div><div><strong id="n-sinais">1</strong><p>signal survived to the end. The Kepler telescope already knew it: <a href="candidatos.html">KOI-531.01</a></p></div></div></section>
+<section class="miolo bloco-alto"><h2 class="titulo">From Earth to Jupiter.</h2><p class="lide">It looks for planets of these sizes. The photos are to the same scale.</p><div class="mundos"><figure><img src="../fotos/terra.webp" alt="">Earth</figure><figure><img src="../fotos/netuno.webp" alt="">Neptune</figure><figure><img src="../fotos/jupiter.webp" alt="">Jupiter</figure></div></section>
+<section class="escuro"><div class="miolo bloco-alto lado-a-lado"><img src="../fotos/hr.webp" alt="Four points of light, planets b, c, d and e, around the position of the star HR 8799"><div><h2 class="titulo">Four planets of another star.</h2><p class="lide">This photo is from the Webb telescope. Even for it, they are only points of light. That is why most planets are discovered by their shadow.</p></div></div></section>
+</main>
+<footer class="fim"><div><p>Inspired by ExoMiner++, from NASA’s Ames Research Center, and made with open data from the TESS telescope.</p><p>Independent project, not affiliated with NASA. <a href="https://github.com/anac-borba/Sidereus">Code on GitHub</a>. <a href="https://doi.org/10.5281/zenodo.25898303">Record with DOI</a>.</p></div><div><p>Sun and Venus: NASA/SDO, AIA, <a href="https://creativecommons.org/licenses/by/2.0/deed.pt-br">CC BY 2.0</a>, with softened colour or in black and white.</p><p>Earth: NASA, Apollo 17. Neptune: NASA/JPL, Voyager 2. Jupiter: NASA, ESA and A. Simon (Goddard).</p><p>HR 8799: NASA, ESA, CSA, STScI, W. Balmer (JHU), L. Pueyo (STScI), M. Perrin (STScI).</p></div></footer>
 </body>
 </html>
