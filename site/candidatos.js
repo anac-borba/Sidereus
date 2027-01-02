@@ -1,5 +1,6 @@
 import { L } from './lingua.js';
 import { duracao, numero, pegar, tom } from './mundos.js';
+import { criarPeneira } from './peneira.js';
 
 const por = (id) => document.getElementById(id);
 const v = JSON.parse(await pegar('varredura.json') ?? 'null');
@@ -19,8 +20,24 @@ if (!v) por('estado').textContent = L('A varredura está rodando. O resultado ap
 else {
   const f = v.funil, maior = f.lidas;
   por('funil').innerHTML = ETAPAS.map(([k, t]) => `<li><strong>${numero(f[k])}</strong><span>${t}</span><i style="width:${Math.max(0.2, f[k] / maior * 100)}%"></i></li>`).join('');
+  const cena = por('peneira'), pintar = matchMedia('(prefers-reduced-motion:reduce)').matches ? null : criarPeneira(por('pontos'), f.lidas);
+  if (pintar) {
+    por('funil').classList.add('fora'); cena.hidden = false;
+    const passos = ETAPAS.map(([c]) => Math.max(f[c], 0.001)), suave = (x) => x * x * (3 - 2 * x), prende = (x) => Math.min(1, Math.max(0, x)), sobra = f.voltaram_em_dados_novos > 0;
+    const unica = v.candidatos.filter((c) => c.outros_setores?.voltou), fecho = unica.length === 1 && unica[0].ja_vista ? L(`O telescópio Kepler já conhecia este sinal: ${koi(unica[0].ja_vista.nome)}.`, `The Kepler telescope already knew this signal: ${koi(unica[0].ja_vista.nome)}.`) : ETAPAS.at(-1)[1];
+    let pedido = 0, perto = false, mostrado = -1;
+    const quadro = (agora) => {
+      const r = cena.getBoundingClientRect(), a = prende(-r.top / (r.height - innerHeight)), onde = prende(a / 0.86) * (passos.length - 1), i = Math.min(passos.length - 2, Math.floor(onde)), s = suave(prende((onde - i - 0.35) / 0.55));
+      const vivos = Math.exp(Math.log(passos[i]) * (1 - s) + Math.log(passos[i + 1]) * s), z = sobra ? suave(prende((a - 0.86) / 0.12)) : 0, qual = z > 0.5 ? passos.length : s > 0.5 ? i + 1 : i;
+      pintar(vivos, Math.exp(Math.log(70) * z), agora);
+      por('pn-numero').textContent = numero(Math.round(vivos));
+      if (qual !== mostrado) { mostrado = qual; por('pn-texto').textContent = ETAPAS[qual]?.[1] ?? fecho; por('pn-texto').animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'ease-out' }); }
+      if (perto) pedido = requestAnimationFrame(quadro);
+    };
+    new IntersectionObserver(([x]) => { perto = x.isIntersecting; cancelAnimationFrame(pedido); if (perto) pedido = requestAnimationFrame(quadro); }, { rootMargin: '20% 0px' }).observe(cena);
+  }
   const k = v.controle;
-  if (k?.lidas) por('controle').textContent = L(`Para testar a peneira, misturamos ${k.lidas} estrelas com planetas confirmados. ${k.voltaram_em_dados_novos} chegaram até o fim. Ou seja, ela também deixa planetas de verdade para trás.`, `To test the sieve, we mixed in ${k.lidas} stars with confirmed planets. ${k.voltaram_em_dados_novos} made it to the end. So it also leaves real planets behind.`);
+  if (k?.lidas) por('controle').textContent = L(`Para testar a busca, misturamos ${k.lidas} estrelas com planetas confirmados. ${k.voltaram_em_dados_novos} chegaram até o fim. Ou seja, ela também deixa planetas de verdade para trás.`, `To test the search, we mixed in ${k.lidas} stars with confirmed planets. ${k.voltaram_em_dados_novos} made it to the end. So it also leaves real planets behind.`);
   const voltou = v.candidatos.filter((c) => c.outros_setores?.voltou), sobrou = voltou.filter((c) => !c.ja_vista), vistas = voltou.filter((c) => c.ja_vista);
   const situacao = { CONFIRMED: L('planeta confirmado', 'confirmed planet'), CANDIDATE: L('candidato a planeta', 'planet candidate'), 'FALSE POSITIVE': L('falso planeta', 'false positive') };
   por('achados').hidden = !sobrou.length;
@@ -33,7 +50,7 @@ else {
     const tela = por(`c${i}`), e = devicePixelRatio || 1, l = tela.clientWidth, a = 260, g = tela.getContext('2d'), d = c.dobrada, todos = d.map((x) => x[1]), b = Math.min(...todos), t = Math.max(...todos);
     tela.width = l * e; tela.height = a * e; tela.style.height = `${a}px`; g.scale(e, e); g.fillStyle = tom('destaque');
     for (const [h, q] of d) { g.beginPath(); g.arc((h - d[0][0]) / (d.at(-1)[0] - d[0][0]) * (l - 12) + 6, 14 + (t - q) / (t - b) * (a - 64), 4, 0, 7); g.fill(); }
-    g.fillStyle = tom('tinta'); g.font = '500 15px Archivo'; g.fillText(`${numero(d[0][0], 1)} h`, 0, a - 6); g.textAlign = 'right'; g.fillText(`${numero(d.at(-1)[0], 1)} h`, l, a - 6);
+    g.fillStyle = tom('tinta'); g.font = '500 15px Hanken'; g.fillText(`${numero(d[0][0], 1)} h`, 0, a - 6); g.textAlign = 'right'; g.fillText(`${numero(d.at(-1)[0], 1)} h`, l, a - 6);
   });
-  if (sobrou.length) { await document.fonts.load('500 15px Archivo'); desenhar(); addEventListener('resize', desenhar); }
+  if (sobrou.length) { await document.fonts.load('500 15px Hanken'); desenhar(); addEventListener('resize', desenhar); }
 }

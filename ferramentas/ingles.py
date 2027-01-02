@@ -8,15 +8,15 @@ FRASES = json.loads((Path(__file__).parent / "ingles.json").read_text(encoding="
 PAGINAS = ("index", "ache", "ceu", "catalogo", "candidatos", "provas", "previsoes", "estrela")
 MENU = (
     ("index", "Início"),
-    ("ache", "Ache um Planeta"),
-    ("ceu", "O Céu"),
+    ("ache", "Ache um planeta"),
+    ("ceu", "O céu"),
     ("catalogo", "Catálogo"),
     ("candidatos", "Candidatos"),
     ("provas", "Provas"),
     ("previsoes", "Previsões"),
 )
 IGUAIS = re.compile(r"^(?:[^\w]*|\d{1,2}|Sidereus|TOI-700 d)$")
-PEDACO = re.compile(r"(<title>|>)([^<>]+)(?=<)|((?:aria-label|placeholder|content)=\")([^\"]+)(?=\")")
+PEDACO = re.compile(r"(<title>|>)([^<>]+)(?=<)|((?:aria-label|placeholder|content|alt)=\")([^\"]+)(?=\")")
 
 
 def menu(pagina):
@@ -40,6 +40,7 @@ def traduzir(pagina, texto, faltando):
     texto = texto.replace('<html lang="pt-BR">', '<html lang="en">').replace(
         f'<a href="en/{pagina}.html" lang="en" hreflang="en">English</a>', f'<a href="../{pagina}.html" lang="pt-BR" hreflang="pt-BR">Português</a>'
     )
+    texto = re.sub(r'(?<=["\s])fotos/', "../fotos/", texto)
     return re.sub(r'(href|src)="(icone\.svg|estilo\.css|[a-z]+\.js)"', r'\1="../\2"', texto)
 
 

@@ -1,6 +1,7 @@
 import { lerFits, simular } from './luz.js';
 import { en, L } from './lingua.js';
 import { duracao, numero, tom } from './mundos.js';
+import { criarPassagem } from './passagem.js';
 const por = (id) => document.getElementById(id);
 const estrelas = [
   { nome: L('Estrela simulada 1', 'Simulated star 1'), periodo: 3.7, razao: 0.045, semente: 11 },
@@ -16,7 +17,7 @@ function medida(id) {
   const a = Number(c.dataset.base), e = devicePixelRatio || 1, l = c.clientWidth;
   c.width = l * e; c.height = a * e; c.style.height = `${a}px`;
   const g = c.getContext('2d');
-  g.scale(e, e); g.font = '15px Archivo, sans-serif';
+  g.scale(e, e); g.font = '15px Hanken, sans-serif';
   return { g, l, a };
 }
 const fase = (t, a) => ((t - a.t0 + a.periodo / 2) % a.periodo + a.periodo) % a.periodo - a.periodo / 2;
@@ -40,8 +41,8 @@ function desenharDetalhes() {
     const x = (p) => Math.log(p / 0.5) / Math.log(periodos[0] / 0.5) * l, colunas = new Float32Array(Math.ceil(l) + 1);
     periodos.forEach((p, i) => { const c = Math.round(x(p)); colunas[c] = Math.max(colunas[c], forca[i]); });
     g.fillStyle = tom('tinta'); colunas.forEach((v, c) => g.fillRect(c, a - 28 - v / m * (a - 52), 1.2, v / m * (a - 52)));
-    if (achado) { g.fillStyle = tom('destaque'); const c = x(achado.periodo); g.fillRect(c - 2, 14, 4, a - 42); g.textAlign = c > l / 2 ? 'right' : 'left'; g.font = '600 16px Archivo, sans-serif'; g.fillText(duracao(achado.periodo), c + (c > l / 2 ? -10 : 10), 28); }
-    g.font = '15px Archivo, sans-serif'; g.fillStyle = tom('tinta'); g.textAlign = 'left'; g.fillText(L('12 horas', '12 hours'), 0, a - 6); g.textAlign = 'right'; g.fillText(duracao(periodos[0]), l, a - 6); }
+    if (achado) { g.fillStyle = tom('destaque'); const c = x(achado.periodo); g.fillRect(c - 2, 14, 4, a - 42); g.textAlign = c > l / 2 ? 'right' : 'left'; g.font = '600 16px Hanken, sans-serif'; g.fillText(duracao(achado.periodo), c + (c > l / 2 ? -10 : 10), 28); }
+    g.font = '15px Hanken, sans-serif'; g.fillStyle = tom('tinta'); g.textAlign = 'left'; g.fillText(L('12 horas', '12 hours'), 0, a - 6); g.textAlign = 'right'; g.fillText(duracao(periodos[0]), l, a - 6); }
   if (!achado) return;
   const { g, l, a } = medida('dobra'), faixa = Math.min(achado.duracao * 2.5, achado.periodo / 2), d = achado.queda;
   const y = (v) => 24 + (1 - v) / d * (a - 110) + 22, soma = new Float64Array(60), conta = new Float64Array(60);
@@ -50,23 +51,32 @@ function desenharDetalhes() {
   g.fillStyle = tom('destaque'); soma.forEach((s, k) => { if (conta[k]) { g.beginPath(); g.arc((k + 0.5) / 60 * l, y(s / conta[k]), 4, 0, 7); g.fill(); } });
   g.fillStyle = tom('tinta'); g.fillText(`${numero(-faixa * 24, 1)} h`, 0, a - 6); g.textAlign = 'right'; g.fillText(`${numero(faixa * 24, 1)} h`, l, a - 6);
 }
+function encenar(a) {
+  const velha = por('passagem'), nova = velha.cloneNode(), faixa = Math.min(a.duracao * 2, a.periodo / 2), n = 70, soma = new Float64Array(n), conta = new Float64Array(n), { limpa } = resultado;
+  limpa.tempo.forEach((t, i) => { const f = fase(t, a), k = Math.floor((f + faixa) / (2 * faixa) * n); if (k >= 0 && k < n) { soma[k] += limpa.fluxo[i]; conta[k]++; } });
+  const pontos = [...soma].map((v, k) => [((k + 0.5) / n * 2 - 1) * faixa * 24, (v / conta[k] - 1) * 1e6]).filter((p) => Number.isFinite(p[1]));
+  velha.replaceWith(nova); por('cena').hidden = false;
+  criarPassagem(nova, { pontos, razao: Math.sqrt(a.queda), duracao: a.duracao * 24, cor: '#ffd9a0', tempo: 6500 });
+  por('cena').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+}
 function mostrar() {
   desenharLuz();
   const a = resultado?.achado;
   for (const id of ['detalhes', 'ressalva']) por(id).hidden = !resultado;
   por('achado').hidden = !a;
+  if (!a) por('cena').hidden = true;
   por('dobra').parentElement.hidden = !a;
   if (!resultado) return;
   desenharDetalhes();
-  por('titulo').textContent = a ? `${L('A Luz Cai a Cada', 'The Light Dips Every')} ${duracao(a.periodo)}.` : L('Nada Aqui. E Tudo Bem.', 'Nothing Here. And That Is Fine.');
+  por('titulo').textContent = a ? `${L('A luz cai a cada', 'The light dips every')} ${duracao(a.periodo)}.` : L('Nenhum sinal de planeta aqui.', 'No sign of a planet here.');
   por('aviso').textContent = a ? '' : L('Nenhuma queda se repete com força suficiente. A maioria das estrelas termina assim.', 'No dip repeats strongly enough. Most stars end up like this.');
-  if (a) por('achado').innerHTML = [[L('Período', 'Period'), `${numero(a.periodo, 3)} ${L('dias', 'days')}`], [L('A Luz Cai', 'The Light Dips'), `${numero(a.queda * 100, 3)}%`], [L('Tamanho', 'Size'), `${numero(Math.sqrt(a.queda) * raio / 0.0091577, 1)} ${L('Terras', 'Earths')}`], [L('Quedas Vistas', 'Dips Seen'), numero(a.quedas)], [L('Força do Sinal', 'Signal Strength'), `${numero(a.forca)} ${L('vezes o ruído', 'times the noise')}`]].map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('');
+  if (a) por('achado').innerHTML = [[L('Período', 'Period'), `${numero(a.periodo, 3)} ${L('dias', 'days')}`], [L('A luz cai', 'The light dips'), `${numero(a.queda * 100, 3)}%`], [L('Tamanho', 'Size'), `${numero(Math.sqrt(a.queda) * raio / 0.0091577, 1)} ${L('Terras', 'Earths')}`], [L('Quedas vistas', 'Dips seen'), numero(a.quedas)], [L('Força do sinal', 'Signal strength'), `${numero(a.forca)} ${L('vezes o ruído', 'times the noise')}`]].map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('');
 }
 function abrir(nova, origem, r) {
   trabalho?.terminate(); trabalho = null;
   curva = nova; resultado = null; raio = r ?? 1;
   por('procurar').disabled = false; por('procurar').textContent = L('Procurar', 'Search'); por('aviso').textContent = '';
-  por('titulo').textContent = simulada ? L('Tem um Planeta Escondido Nesta Luz?', 'Is There a Planet Hidden in This Light?') : L('Uma Estrela de Verdade.', 'A Real Star.');
+  por('titulo').textContent = L('Encontre um planeta.', 'Find a planet.');
   por('origem').textContent = origem;
   mostrar();
 }
@@ -83,6 +93,7 @@ por('procurar').onclick = () => {
     if (data.parte !== undefined) { por('procurar').textContent = data.parte === 1 ? L('Conferindo', 'Checking') : `${L('Procurando', 'Searching')}, ${Math.floor(data.parte * 100)}%`; return; }
     resultado = data; trabalho.terminate(); trabalho = null;
     por('procurar').disabled = false; por('procurar').textContent = L('Procurar', 'Search'); mostrar();
+    if (data.achado) encenar(data.achado);
   };
   trabalho.onerror = () => { por('procurar').disabled = false; por('procurar').textContent = L('Procurar', 'Search'); por('aviso').textContent = L('A busca parou. Tente de novo.', 'The search stopped. Try again.'); };
   trabalho.postMessage(curva);

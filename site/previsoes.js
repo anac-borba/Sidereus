@@ -1,5 +1,6 @@
 import { L, local } from './lingua.js';
-import { numero, pegar } from './mundos.js';
+import { corDaEstrela, numero, pegar } from './mundos.js';
+import { orbitar } from './orbita.js';
 const por = (id) => document.getElementById(id);
 const livro = (await pegar('previsoes.jsonl') ?? '').split('\n').filter(Boolean).map((l) => ({ texto: l, ...JSON.parse(l) }));
 const quedasVistas = JSON.parse(await pegar('conferidas.json') ?? '{"quedas":[]}').quedas;
@@ -26,6 +27,8 @@ else {
   const quedas = livro.flatMap(({ previsao: p, lacre }) => p.quedas.filter((q) => q.util).map((q) => ({ ...q, resposta: respostas.get(`${lacre}${q.orbita}`), tic: p.tic, nome: p.nome?.replace('pi Men', 'Pi Mensae'), hora: Date.parse(q.meio_utc) }))).sort((a, b) => a.hora - b.hora);
   const futuras = quedas.filter((q) => q.hora > agora), passadas = quedas.filter((q) => q.hora <= agora).reverse();
   const escrever = (lista) => { por('lista').innerHTML = lista.map((q) => `<li><strong><a href="estrela.html?tic=${Number(q.tic)}">${q.nome ?? `TIC ${Number(q.tic)}`}</a></strong><span>${L('A luz cai em', 'The light dips on')} ${data.format(q.hora)}, ${L('com margem de', 'give or take')} ${Math.max(1, Math.ceil(q.erro_horas * 60))} min.</span><span>${q.hora > agora ? L('Lacrada, aguardando', 'Sealed, waiting') : julgamento(q.resposta)}</span></li>`).join(''); };
+  const proxima = futuras.find((q) => q.nome), ficha = proxima && JSON.parse(await pegar(`estrelas/${Number(proxima.tic)}.json`) ?? 'null');
+  if (ficha) { por('px-nome').textContent = proxima.nome ?? `TIC ${Number(proxima.tic)}`; orbitar({ hora: proxima.hora, periodo: ficha.sinal.periodo * 864e5, razao: Math.sqrt(ficha.sinal.profundidade), cor: corDaEstrela(ficha.temperatura) }); }
   escrever([...futuras.slice(0, 10), ...passadas.slice(0, 4)]);
   if (quedas.length > 14) { por('mais').hidden = false; por('mais').textContent = L(`Ver as ${quedas.length} quedas`, `See all ${quedas.length} dips`); por('mais').onclick = () => { escrever([...futuras, ...passadas]); por('mais').hidden = true; }; }
 }

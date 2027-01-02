@@ -31,7 +31,7 @@ export function duracao(dias) {
   return `${numero(dias, casas)} ${L('dias', 'days')}`;
 }
 export function corDaEstrela(t) {
-  if (t < 3800) return '#ffb585';
+  if (t < 3800) return '#e7a876';
   if (t < 5200) return '#ffd29a';
   if (t < 6200) return '#fff1bd';
   if (t < 7500) return '#fbf8ee';

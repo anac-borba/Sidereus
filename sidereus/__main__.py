@@ -176,7 +176,7 @@ def comando_pequenos(a):
 
 
 def comando_varrer(a):
-    varrer(CRU, ORIGEM, f"saida/varredura-{a.parte:02d}.jsonl.gz", a.quantas, a.semente, a.parte, a.partes)
+    varrer(CRU, ORIGEM, f"saida/varredura-{a.parte:02d}.jsonl.gz", a.quantas, a.semente, a.parte, a.partes, feitas=a.feitas)
 
 
 def comando_peneirar(a):
@@ -265,6 +265,7 @@ def principal(argumentos=None):
     s.add_argument("--semente", type=int, default=2027)
     s.add_argument("--parte", type=int, default=0)
     s.add_argument("--partes", type=int, default=1)
+    s.add_argument("--feitas")
     s = novo("peneirar", comando_peneirar, "junta as partes da varredura e fica só com o que resiste")
     s.add_argument("--semente", type=int, default=2027)
     novo("vigiar", comando_vigiar, "compara as previsões com os dados novos do TESS")

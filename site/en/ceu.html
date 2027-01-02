@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>The Sky, Sidereus</title>
+<title>The sky, Sidereus</title>
 <meta name="description" content="The sky with the stars that have planets.">
 <link rel="icon" href="../icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../estilo.css">
@@ -13,14 +13,15 @@
 </head>
 <body class="operacoes">
 <a class="pular" href="#conteudo">Skip to content</a>
-<header class="topo"><a class="marca" href="index.html">Sidereus</a><nav aria-label="Main"><a href="index.html">Home</a><a href="ache.html">Find a Planet</a><a href="ceu.html" aria-current="page">The Sky</a><a href="catalogo.html">Catalogue</a><a href="candidatos.html">Candidates</a><a href="provas.html">Tests</a><a href="previsoes.html">Predictions</a><a href="../ceu.html" lang="pt-BR" hreflang="pt-BR">Português</a></nav></header>
-<div class="mesa"><main class="visor" id="conteudo"><div class="barra"><label class="fora" for="busca">Search for a star</label><input type="search" id="busca" list="nomes" placeholder="Star name" autocomplete="off"><datalist id="nomes"></datalist>
-<button type="button" data-camada="linhas" aria-pressed="true">Constellations</button><button type="button" data-camada="grade" aria-pressed="true">Grid</button><button type="button" data-camada="zona" aria-pressed="true">TESS Zone</button><button type="button" data-camada="chao" aria-pressed="true">Horizon</button></div>
-<div class="ceu"><canvas id="ceu" tabindex="0" role="application" aria-label="Sky map. Use the arrow keys to move and plus or minus to zoom."></canvas></div>
-<div class="barra baixo"><button type="button" id="agora">Now</button><label class="fora" for="hora">Time</label><input type="range" id="hora" min="-720" max="720" value="0" step="1"><strong id="relogio"></strong><button type="button" id="lugar">Sky over Goiânia</button><span id="campo"></span></div></main>
-<aside class="lado" aria-label="Selected star"><div><h1 id="nome"></h1><p class="sub" id="resumo"></p></div><div class="ir"><button type="button" class="perto" id="viajar">Travel There</button><button type="button" id="perto">See Up Close</button></div><dl class="dados" id="ficha"></dl>
-<div><h2>The System</h2><canvas id="sistema" height="250" role="img" aria-label="Planets around the star"></canvas><p class="miudo" id="escala" style="margin-top:8px"></p></div>
-<div><h2>Planets</h2><dl class="dados" id="planetas"></dl></div><p class="miudo" id="fonte" style="margin-top:auto"></p></aside></div>
+<header class="topo"><a class="marca" href="index.html">Sidereus</a><nav aria-label="Main"><a href="index.html">Home</a><a href="ache.html">Find a planet</a><a href="ceu.html" aria-current="page">The sky</a><a href="catalogo.html">Catalogue</a><a href="candidatos.html">Candidates</a><a href="provas.html">Tests</a><a href="previsoes.html">Predictions</a><a href="../ceu.html" lang="pt-BR" hreflang="pt-BR">Português</a></nav></header>
+<div class="mesa"><main class="visor" id="conteudo"><div class="ceu"><canvas id="foto-ceu" aria-hidden="true"></canvas><canvas id="ceu" tabindex="0" role="application" aria-label="Sky map. Use the arrow keys to move and plus or minus to zoom."></canvas></div>
+<div class="barra alta"><label class="fora" for="busca">Search for a star</label><input type="search" id="busca" list="nomes" placeholder="Star name" autocomplete="off"><datalist id="nomes"></datalist>
+<button type="button" data-camada="linhas" aria-pressed="false">Constellations</button><button type="button" data-camada="zona" aria-pressed="false">TESS Zone</button><button type="button" data-camada="chao" aria-pressed="false">Horizon</button></div>
+<div class="baixo"><h2>Where do you want to go?</h2><div class="destinos" id="destinos"></div>
+<div class="barra"><button type="button" id="agora">Now</button><label class="fora" for="hora">Time</label><input type="range" id="hora" min="-720" max="720" value="0" step="1"><strong id="relogio"></strong><button type="button" id="lugar">Sky over Goiânia</button><span id="campo" class="fora"></span></div></div></main>
+<aside class="lado" aria-label="Selected star"><div><h1 id="nome"></h1><p class="sub" id="resumo"></p></div><div class="ir"><button type="button" class="perto" id="viajar">Travel there</button><button type="button" id="perto">See up close</button></div>
+<div><canvas id="sistema" height="250" role="img" aria-label="Planets around the star"></canvas><p class="miudo" id="escala" style="margin-top:8px"></p></div>
+<dl class="dados" id="planetas"></dl><details><summary>More data</summary><dl class="dados" id="ficha"></dl></details><p class="miudo" id="fonte" style="margin-top:auto"></p></aside></div>
 
 </body>
 </html>
