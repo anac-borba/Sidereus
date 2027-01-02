@@ -174,3 +174,34 @@ def perguntar(servico, adql, corpo=False):
     if texto.lstrip().startswith("<"):
         raise SemAcesso(f"{servico} recusou a consulta: {' '.join(texto.split())[:400]}")
     return list(csv.DictReader(io.StringIO(texto)))
+
+
+def _enviar(url, campos, arquivo=None):
+    marca, corpo = "sidereus-7e1f", b""
+    for nome, valor in campos.items():
+        corpo += f'--{marca}\r\nContent-Disposition: form-data; name="{nome}"\r\n\r\n{valor}\r\n'.encode()
+    if arquivo:
+        corpo += f'--{marca}\r\nContent-Disposition: form-data; name="tabela"; filename="tabela.vot"\r\nContent-Type: application/x-votable+xml\r\n\r\n{arquivo}\r\n'.encode()
+    pedido = urllib.request.Request(url, data=corpo + f"--{marca}--\r\n".encode(), headers={"User-Agent": AGENTE, "Content-Type": f"multipart/form-data; boundary={marca}"})
+    try:
+        with urllib.request.urlopen(pedido, timeout=120) as resposta:
+            return resposta.geturl()
+    except (urllib.error.URLError, TimeoutError, ConnectionError) as erro:
+        detalhe = erro.read().decode(errors="replace")[:400] if isinstance(erro, urllib.error.HTTPError) else ""
+        raise SemAcesso(f"{url}: {erro} {detalhe}") from erro
+
+
+def perguntar_em_lote(adql, estrelas, espera=10, limite=1800):
+    linhas = "".join(f"<TR><TD>{int(e['tic'])}</TD><TD>{float(e['ra'])!r}</TD><TD>{float(e['dec'])!r}</TD></TR>" for e in estrelas)
+    campos = '<FIELD name="tic" datatype="long"/><FIELD name="alvo_ra" datatype="double" unit="deg"/><FIELD name="alvo_dec" datatype="double" unit="deg"/>'
+    tabela = f'<?xml version="1.0" encoding="UTF-8"?><VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3"><RESOURCE><TABLE name="alvos">{campos}<DATA><TABLEDATA>{linhas}</TABLEDATA></DATA></TABLE></RESOURCE></VOTABLE>'
+    pedido = {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "PHASE": "RUN", "QUERY": " ".join(adql.split()), "UPLOAD": "alvos,param:tabela"}
+    tarefa = _enviar(SERVICOS["gaia"].replace("/sync", "/async"), pedido, tabela)
+    for _ in range(limite // espera):
+        fase = _abrir(f"{tarefa}/phase").decode().strip()
+        if fase == "COMPLETED":
+            return list(csv.DictReader(io.StringIO(_abrir(f"{tarefa}/results/result", prazo=300).decode("utf-8"))))
+        if fase in ("ERROR", "ABORTED"):
+            raise SemAcesso(f"o Gaia não terminou: {_abrir(f'{tarefa}/error').decode(errors='replace')[:600]}")
+        time.sleep(espera)
+    raise SemAcesso("o Gaia demorou demais")

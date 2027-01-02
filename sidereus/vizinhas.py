@@ -1,16 +1,16 @@
 import gzip
 import json
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
 
 from .curva import PIXEL
-from .fontes import SemAcesso, perguntar
+from .fontes import perguntar, perguntar_em_lote
 
 ARQUIVO = Path("dados/vizinhas.json.gz")
 RAIO = 63.0
 ESPALHA = 1.0
+MAIS_FRACA = 18.5
 CAMPOS = ("leste", "norte", "brilho", "ruwe", "velocidade", "dupla", "frequencia", "paralaxe", "cor")
 
 
@@ -21,22 +21,22 @@ def _numero(v):
         return None
 
 
-def buscar(ra, dec):
-    linhas = perguntar(
-        "gaia",
-        f"""SELECT source_id, ra, dec, phot_rp_mean_mag, phot_g_mean_mag, ruwe, rv_amplitude_robust, non_single_star, parallax, bp_rp
-        FROM gaiadr3.gaia_source WHERE CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {ra}, {dec}, {RAIO / 3600})) = 1""",
+def buscar(estrelas):
+    linhas = perguntar_em_lote(
+        f"""SELECT a.tic, a.alvo_ra, a.alvo_dec, g.source_id, g.ra, g.dec, g.phot_rp_mean_mag, g.phot_g_mean_mag, g.ruwe, g.rv_amplitude_robust, g.non_single_star, g.parallax, g.bp_rp
+        FROM tap_upload.alvos AS a JOIN gaiadr3.gaia_source AS g
+        ON 1 = CONTAINS(POINT('ICRS', g.ra, g.dec), CIRCLE('ICRS', a.alvo_ra, a.alvo_dec, {RAIO / 3600})) WHERE g.phot_g_mean_mag < {MAIS_FRACA}""",
+        estrelas,
     )
-    saida = []
+    saida = {int(e["tic"]): [] for e in estrelas}
     for x in linhas:
         brilho = _numero(x["phot_rp_mean_mag"]) or _numero(x["phot_g_mean_mag"])
-        if brilho is None:
-            continue
-        leste = (_numero(x["ra"]) - ra) * np.cos(np.radians(dec)) * 3600 / PIXEL
-        norte = (_numero(x["dec"]) - dec) * 3600 / PIXEL
+        dec = _numero(x["alvo_dec"])
+        leste = (_numero(x["ra"]) - _numero(x["alvo_ra"]) + 180) % 360 - 180
         ruwe, velocidade, dupla, paralaxe, cor = (_numero(x[c]) for c in ("ruwe", "rv_amplitude_robust", "non_single_star", "parallax", "bp_rp"))
-        numeros = [None if v is None else round(v, 5) for v in (leste, norte, brilho, ruwe, velocidade, dupla, None, paralaxe, cor)]
-        saida.append([x["source_id"], numeros])
+        dupla = {"true": 1.0, "false": 0.0}.get(str(x["non_single_star"]).lower(), dupla)
+        numeros = (leste * np.cos(np.radians(dec)) * 3600 / PIXEL, (_numero(x["dec"]) - dec) * 3600 / PIXEL, brilho, ruwe, velocidade, dupla, None, paralaxe, cor)
+        saida[int(float(x["tic"]))].append([x["source_id"], [None if v is None else round(v, 5) for v in numeros]])
     return saida
 
 
@@ -56,27 +56,14 @@ def ler(caminho=ARQUIVO):
         return {int(k): v for k, v in json.load(arquivo).items()}
 
 
-def guardar(estrelas, caminho=ARQUIVO, trabalhadores=6):
+def guardar(estrelas, caminho=ARQUIVO, por_vez=500):
     tudo = ler(caminho)
     faltam = [e for e in estrelas if e["tic"] not in tudo and e.get("ra") is not None and np.isfinite(e["ra"])]
-
-    def uma(e):
-        try:
-            return e["tic"], buscar(e["ra"], e["dec"])
-        except (SemAcesso, UnicodeDecodeError) as erro:
-            print(e["tic"], "sem resposta do Gaia:", str(erro)[:120], flush=True)
-            return e["tic"], None
-
     novas = {}
-    for quantos in (trabalhadores, 3, 2):
-        faltam = [e for e in faltam if e["tic"] not in novas]
-        with ThreadPoolExecutor(quantos) as grupo:
-            for n, (tic, achadas) in enumerate(grupo.map(uma, faltam), 1):
-                if achadas is not None:
-                    novas[tic] = achadas
-                if n % 200 == 0:
-                    print(n, "de", len(faltam), flush=True)
-    duplas = ritmos(sorted({codigo for estrela in novas.values() for codigo, _ in estrela}))
+    for i in range(0, len(faltam), por_vez):
+        novas |= buscar(faltam[i : i + por_vez])
+        print(len(novas), "de", len(faltam), flush=True)
+    duplas = ritmos(sorted({codigo for achadas in novas.values() for codigo, v in achadas}))
     for tic, achadas in novas.items():
         tudo[tic] = [[*v[:6], duplas.get(codigo), *v[7:]] for codigo, v in achadas]
     Path(caminho).parent.mkdir(parents=True, exist_ok=True)

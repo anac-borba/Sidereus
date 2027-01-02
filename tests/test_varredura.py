@@ -156,9 +156,7 @@ def test_consulta_ao_gaia_junta_as_duas_tabelas(tmp_path, monkeypatch):
         "bp_rp": "0.8",
     }
 
-    def perguntar(servico, adql, corpo=False):
-        return [{"source_id": "7", "frequency": "0.25"}] if "eclipsing" in adql else [estrela]
-
-    monkeypatch.setattr(vizinhas, "perguntar", perguntar)
+    monkeypatch.setattr(vizinhas, "perguntar", lambda servico, adql, corpo: [{"source_id": "7", "frequency": "0.25"}])
+    monkeypatch.setattr(vizinhas, "perguntar_em_lote", lambda adql, estrelas: [{"tic": "9", "alvo_ra": "84.3", "alvo_dec": "-80.5", **estrela}])
     r = vizinhas.guardar([{"tic": 9, "ra": 84.3, "dec": -80.5}], tmp_path / "v.gz")
     assert r[9] == [[0.0, 0.0, 10.0, 1.0, None, 0.0, 0.25, 5.0, 0.8]] == vizinhas.ler(tmp_path / "v.gz")[9]
