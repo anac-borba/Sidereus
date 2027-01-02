@@ -1,0 +1,200 @@
+{
+ "cofia": {
+  "titulo": "File:Cofia Falcon 9 TESS 03.jpg",
+  "tam": [
+   4480,
+   6720
+  ],
+  "licenca": "Public domain",
+  "autor": "NASA/Frankie Martin"
+ },
+ "via": {
+  "titulo": "File:ESO - Milky Way.jpg",
+  "tam": [
+   6000,
+   3000
+  ],
+  "licenca": "CC BY 4.0",
+  "autor": "ESO/S. Brunier"
+ },
+ "lua": {
+  "titulo": "File:FullMoon2010.jpg",
+  "tam": [
+   2580,
+   2452
+  ],
+  "licenca": "CC BY-SA 3.0",
+  "autor": "Gregory H. Revera"
+ },
+ "proeminencia": {
+  "titulo": "File:Giant prominence on the sun erupted.jpg",
+  "tam": [
+   1920,
+   1080
+  ],
+  "licenca": "Public domain",
+  "autor": "NASA/SDO/AIA/Goddard Space Flight Center"
+ },
+ "hubble": {
+  "titulo": "File:HST-SM4.jpeg",
+  "tam": [
+   2022,
+   1518
+  ],
+  "licenca": "Public domain",
+  "autor": "Ruffnax (Crew of STS-125)"
+ },
+ "campo": {
+  "titulo": "File:Hubble ultra deep field high rez edit1.jpg",
+  "tam": [
+   6200,
+   6200
+  ],
+  "licenca": "Public domain",
+  "autor": "NASA and the European Space Agency. Edited by Noodle snacks"
+ },
+ "mercurio": {
+  "titulo": "File:Mercury in true color.jpg",
+  "tam": [
+   1040,
+   1040
+  ],
+  "licenca": "Public domain",
+  "autor": "NASA/Johns Hopkins University Applied Physics Laboratory/Arizona State University/Carnegie Institution of Washington"
+ },
+ "nascer": {
+  "titulo": "File:NASA-Apollo8-Dec24-Earthrise.jpg",
+  "tam": [
+   2400,
+   2400
+  ],
+  "licenca": "Public domain",
+  "autor": "NASA/Bill Anders"
+ },
+ "carina": {
+  "titulo": "File:NASA’s Webb Reveals Cosmic Cliffs, Glittering Landscape of Star Birth.jpg",
+  "tam": [
+   14575,
+   8441
+  ],
+  "licenca": "Public domain",
+  "autor": "Image: \n\nNational Aeronautics and Space Administration  (a U.S. federal government agency; https://www.nasa.gov/)\nEuropean space agency (https://www.esa.int/),"
+ },
+ "marte": {
+  "titulo": "File:OSIRIS Mars true color.jpg",
+  "tam": [
+   2205,
+   2205
+  ],
+  "licenca": "CC BY-SA 3.0 igo",
+  "autor": "ESA &amp; MPS for OSIRIS Team MPS/UPD/LAM/IAA/RSSD/INTA/UPM/DASP/IDA, CC BY-SA 3.0 IGO"
+ },
+ "omega": {
+  "titulo": "File:Omega Centauri by ESO.jpg",
+  "tam": [
+   8040,
+   7560
+  ],
+  "licenca": "CC BY 4.0",
+  "autor": "ESO"
+ },
+ "juno": {
+  "titulo": "File:PIA22946-Jupiter-RedSpot-JunoSpacecraft-20190212.jpg",
+  "tam": [
+   3000,
+   3000
+  ],
+  "licenca": null,
+  "autor": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill"
+ },
+ "venus2": {
+  "titulo": "File:PIA23791-Venus-RealAndEnhancedContrastViews-20200608 (cropped2).jpg",
+  "tam": [
+   1047,
+   1047
+  ],
+  "licenca": "Public domain",
+  "autor": "NASA/JPL-Caltech"
+ },
+ "pontinho": {
+  "titulo": "File:Pale Blue Dot.png",
+  "tam": [
+   453,
+   614
+  ],
+  "licenca": "Public domain",
+  "autor": "Voyager 1"
+ },
+ "pleiades": {
+  "titulo": "File:Pleiades large.jpg",
+  "tam": [
+   4877,
+   3515
+  ],
+  "licenca": "Public domain",
+  "autor": "NASA, ESA, AURA/Caltech, Palomar Observatory\n\nThe science team consists of: D. Soderblom and E. Nelan (STScI), F. Benedict and B. Arthur (U. Texas), and B. Jone"
+ },
+ "sagitario": {
+  "titulo": "File:Sagittarius Star Cloud.jpg",
+  "tam": [
+   747,
+   737
+  ],
+  "licenca": "Public domain",
+  "autor": "Hubble Heritage Team (AURA/ STScI/ NASA)"
+ },
+ "saturno": {
+  "titulo": "File:Saturn during Equinox.jpg",
+  "tam": [
+   4613,
+   2233
+  ],
+  "licenca": "Public domain",
+  "autor": "NASA / JPL / Space Science Institute"
+ },
+ "coroa": {
+  "titulo": "File:Solar eclipse 1999 4 NR.jpg",
+  "tam": [
+   3543,
+   3489
+  ],
+  "licenca": "CC BY-SA 3.0",
+  "autor": "Luc Viatour"
+ },
+ "limbo": {
+  "titulo": "File:Top of Atmosphere.jpg",
+  "tam": [
+   3027,
+   2010
+  ],
+  "licenca": "Public domain",
+  "autor": "NASA Earth Observatory"
+ },
+ "urano": {
+  "titulo": "File:Uranus2.jpg",
+  "tam": [
+   1720,
+   1720
+  ],
+  "licenca": "Public domain",
+  "autor": "NASA/JPL-Caltech"
+ },
+ "urano2": {
+  "titulo": "File:Uranus as seen by NASA's Voyager 2 (remastered) - JPEG converted.jpg",
+  "tam": [
+   1720,
+   1720
+  ],
+  "licenca": "Public domain",
+  "autor": "NASA"
+ },
+ "venus": {
+  "titulo": "File:Venus-real color.jpg",
+  "tam": [
+   480,
+   480
+  ],
+  "licenca": "Public domain",
+  "autor": "NASA or Ricardo Nunes"
+ }
+}
