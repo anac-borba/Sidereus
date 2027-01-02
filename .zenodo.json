@@ -10,7 +10,7 @@
       "name": "Alcântara, Ana Clara"
     }
   ],
-  "description": "<p>Open-source pipeline that searches TESS 2-minute light curves for transiting planets and explains each decision, with its result files, a technical paper (docs/artigo/sidereus.pdf) and transit predictions sealed before they happen. The paper has not been peer reviewed. Independent student project, not affiliated with NASA. Conceived and directed by the author; code and text were written with the help of Claude, by Anthropic.</p>",
+  "description": "<p>Open-source pipeline that searches TESS 2-minute light curves for transiting planets and explains each decision, with its result files, a technical paper (docs/artigo/sidereus.pdf) and transit predictions sealed before they happen. The paper has not been peer reviewed. Independent student project, not affiliated with NASA.</p>",
   "keywords": [
     "exoplanets",
     "transit",
